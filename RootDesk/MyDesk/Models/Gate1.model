@@ -19,7 +19,8 @@
       "Id": "737e761b-f586-429b-87a8-33d247c7000d",
       "Components": [
         "MOD.Core.TransformComponent",
-        "MOD.Core.SpriteRendererComponent"
+        "MOD.Core.SpriteRendererComponent",
+        "MOD.Core.PortalComponent"
       ],
       "Properties": [],
       "Values": [
