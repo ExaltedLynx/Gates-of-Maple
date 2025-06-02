@@ -1,0 +1,45 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "model://maplestorymapobject$a994873163444240967d48dca4f7e13c",
+  "ContentType": "x-mod/model",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "Type": "MODLazyModel",
+      "Name": "FinalGateOpen",
+      "Id": "maplestorymapobject$a994873163444240967d48dca4f7e13c",
+      "ModelId": "MapObject",
+      "DataSetId": "MapObjectDataSet",
+      "DataId": "a994873163444240967d48dca4f7e13c",
+      "Target": {
+        "Version": 1,
+        "Name": "FinalGateOpen",
+        "BaseModelId": "mapobject",
+        "Id": "maplestorymapobject$a994873163444240967d48dca4f7e13c",
+        "Components": [],
+        "Properties": [],
+        "Values": [
+          {
+            "TargetType": null,
+            "Name": "renderguid",
+            "ValueType": {
+              "$type": "MODNativeType",
+              "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+            },
+            "Value": "ef6a68deb6694719a1e051bf1f722f6f"
+          }
+        ],
+        "EventLinks": [],
+        "Children": []
+      }
+    }
+  }
+}
