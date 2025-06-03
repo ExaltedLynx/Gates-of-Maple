@@ -1,0 +1,10 @@
+@Component
+script CraftableItem extends Item
+
+	@Sync
+	property SyncTable<MaterialItem> recipeItems
+
+	@Sync
+	property string ItemType = "CraftableItem"
+
+end

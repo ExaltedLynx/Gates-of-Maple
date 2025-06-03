@@ -1,0 +1,33 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "codeblock://d83b1f15-8922-41fc-ab6c-e68d2101bca3",
+  "ContentType": "x-mod/codeblock",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "CoreVersion": {
+        "Major": 0,
+        "Minor": 2
+      },
+      "ScriptVersion": {
+        "Major": 1,
+        "Minor": 1
+      },
+      "Description": "",
+      "Id": "d83b1f15-8922-41fc-ab6c-e68d2101bca3",
+      "Language": 1,
+      "Name": "CraftableItem",
+      "Type": 1,
+      "Source": 0,
+      "Target": "codeblock://d719e04e-40b6-4bdc-ab85-3bed5eb5e026"
+    }
+  }
+}

@@ -2550,6 +2550,103 @@
           ],
           "@version": 1
         }
+      },
+      {
+        "id": "daefb2d8-c3e3-4e91-909b-ae150edf12b7",
+        "path": "/maps/map01/Gate1",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent",
+        "jsonString": {
+          "name": "Gate1",
+          "path": "/maps/map01/Gate1",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 4,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "cc2a18b3-5a3d-4044-8b48-4773d96cc9db",
+            "sub_entity_id": null
+          },
+          "modelId": "cc2a18b3-5a3d-4044-8b48-4773d96cc9db",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 3.80078173,
+                "y": 1.06202221,
+                "z": 999.998047
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "RenderSetting": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.PortalComponent",
+              "IsLegacy": false,
+              "PortalEntityRef": {
+                "tempEntityId": null,
+                "IsRelative": false,
+                "EntityId": "085cf859-2df5-4b5a-9252-f63e9b01484d"
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "86c1e0c9-8260-4c1e-a540-fcd210231039",
+        "path": "/maps/map01/Gate1/Gate1Back",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "jsonString": {
+          "name": "Gate1Back",
+          "path": "/maps/map01/Gate1/Gate1Back",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 0,
+          "pathConstraints": "////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "cc2a18b3-5a3d-4044-8b48-4773d96cc9db",
+            "sub_entity_id": "18514f03-e63f-4f0e-b2cb-cc51c8318be7"
+          },
+          "modelId": "18514f03-e63f-4f0e-b2cb-cc51c8318be7",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "RenderSetting": 0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
       }
     ]
   }

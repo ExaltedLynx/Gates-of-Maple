@@ -1,0 +1,54 @@
+@Component
+script PlayerStats extends Component
+
+	@Sync
+	property number Strength = 0
+
+	@Sync
+	property number Dexterity = 0
+
+	@Sync
+	property number Intellect = 0
+
+	@Sync
+	property number Defense = 0
+
+	method void AddToStat(string statType, number amount)
+		if statType == "Strength" then
+			self.Strength += amount
+		elseif statType == "Dexterity" then
+			self.Dexterity += amount
+		elseif statType == "Intellect" then
+			self.Intellect += amount
+		elseif statType == "Defense" then
+			self.Defense += amount
+		end
+	end
+
+	method void RemoveFromStat(string statType, number amount)
+		if statType == "Strength" then
+			self.Strength -= amount
+		elseif statType == "Dexterity" then
+			self.Dexterity -= amount
+		elseif statType == "Intellect" then
+			self.Intellect -= amount
+		elseif statType == "Defense" then
+			self.Defense -= amount
+		end
+	end
+
+	method number DetermineStatFromWeapon(WeaponItem weapon)
+		local buffingStat
+		if weapon.BuffingStat == "Strength" then
+			buffingStat = self.Strength
+		elseif weapon.BuffingStat == "Dexterity" then
+			buffingStat = self.Dexterity
+		elseif weapon.BuffingStat == "Intellect" then
+			buffingStat = self.Intellect
+		elseif weapon.BuffingStat == "Defense" then
+			buffingStat = self.Defense
+		end
+		return buffingStat
+	end
+
+end

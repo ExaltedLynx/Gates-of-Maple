@@ -7,6 +7,15 @@ script PlayerSkill extends AttackComponent
 
 	property ImageComponent SkillButtonImage = "8705e648-c52a-4744-b52e-6ed7b80acc75"
 
+	@Sync
+	property WeaponItem ParentWeapon = nil
+
+	@Sync
+	property integer BaseDamage = 0
+
+	@Sync
+	property number StatScalePercentage = 0
+
 	method void OnBeginPlay()
 		if self.Entity ~= _UserService.LocalPlayer then
 			return
@@ -69,7 +78,8 @@ script PlayerSkill extends AttackComponent
 	end
 
 	method int CalcDamage(Entity attacker, Entity defender, string attackInfo)
-		return 100
+		local finalDamage = self.BaseDamage + (attacker.PlayerStats:DetermineStatFromWeapon(self.ParentWeapon) * self.StatScalePercentage)
+		return math.clamp(finalDamage, 0, finalDamage)
 	end
 
 	@ExecSpace("Client")

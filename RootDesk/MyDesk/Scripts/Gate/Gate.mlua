@@ -1,0 +1,21 @@
+@Component
+script Gate extends Component
+
+	@Sync
+	property integer Tier = 0
+
+	@Sync
+	property boolean Unlocked = false
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		if self.Tier == 1 then
+			self.Unlocked = true
+		end
+	end
+
+	method void UnlockGate()
+		
+	end
+
+end

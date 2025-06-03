@@ -1,0 +1,10 @@
+@Component
+script Item extends Component
+
+	@Sync
+	property integer Tier = 0
+
+	@Sync
+	property string ItemType = ""
+
+end

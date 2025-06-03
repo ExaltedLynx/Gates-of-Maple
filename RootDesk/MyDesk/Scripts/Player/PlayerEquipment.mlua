@@ -1,0 +1,19 @@
+@Component
+script PlayerEquipment extends Component
+
+	@Sync
+	property ArmorItem Helmet = nil
+
+	@Sync
+	property ArmorItem Chestplate = nil
+
+	@Sync
+	property ArmorItem Leggings = nil
+
+	@Sync
+	property ArmorItem Boots = nil
+
+	@Sync
+	property WeaponItem Weapon = nil
+
+end

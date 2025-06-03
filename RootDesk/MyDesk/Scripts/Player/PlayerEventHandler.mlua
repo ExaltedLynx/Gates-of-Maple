@@ -1,0 +1,18 @@
+@Component
+script PlayerEventHandler extends Component
+
+	@Sync
+	property boolean isInsideGate = false
+
+	@ExecSpace("ServerOnly")
+	method void OnMapEnter(Entity enteredMap)
+		if enteredMap.MapComponent.TileMapMode == TileMapMode.RectTile then
+			self.isInsideGate = false
+			self.Entity.MovementComponent.InputSpeed = 2
+		else --MapleTile
+			self.isInsideGate = true
+			self.Entity.MovementComponent.InputSpeed = 1
+		end 
+	end
+
+end

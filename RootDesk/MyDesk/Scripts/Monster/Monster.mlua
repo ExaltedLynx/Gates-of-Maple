@@ -20,6 +20,9 @@ script Monster extends Component
 	@Sync
 	property number DestroyDelay = 0.6
 
+	@Sync
+	property SyncTable<MaterialItem, number> DropTable
+
 	method void OnBeginPlay()
 		self.Hp = self.MaxHp
 	end

@@ -1,0 +1,15 @@
+@Item
+script Material extends Item
+
+	@Sync
+	property string Name = ""
+
+	@Sync
+	property integer MaxStackSize = 0
+
+	method void OnCreate()
+		self.Name = self.ItemTableData:GetItem("Name")
+		self.MaxStackSize = tonumber(self.ItemTableData:GetItem("MaxStackSize"))
+	end
+
+end

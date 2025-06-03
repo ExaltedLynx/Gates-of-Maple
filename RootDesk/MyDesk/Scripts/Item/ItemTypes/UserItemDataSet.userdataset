@@ -1,0 +1,22 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "userdataset://b5eba65c-9a2f-4973-9fe8-b48c562db401",
+  "ContentType": "x-mod/userdataset",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "name": "UserItemDataSet",
+      "id": "b5eba65c-9a2f-4973-9fe8-b48c562db401",
+      "serveronly": false,
+      "dynamicloading": 0
+    }
+  }
+}

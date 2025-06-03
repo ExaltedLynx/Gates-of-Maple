@@ -1,0 +1,7 @@
+@Component
+script MaterialItem extends Item
+
+	@Sync
+	property string ItemType = "Material"
+
+end
