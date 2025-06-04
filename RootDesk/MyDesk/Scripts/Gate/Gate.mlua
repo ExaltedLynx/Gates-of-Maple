@@ -1,20 +1,27 @@
 @Component
 script Gate extends Component
 
-	@Sync
-	property integer Tier = 0
+	@MinValue(1)
+	@MaxValue(9)
+	property integer Tier = 1
 
 	@Sync
-	property boolean Unlocked = false
-
-	@ExecSpace("ServerOnly")
-	method void OnBeginPlay()
-		if self.Tier == 1 then
-			self.Unlocked = true
-		end
-	end
+	property boolean isUnlocked = false
 
 	method void UnlockGate()
+		
+	end
+
+	@EventSender("Self")
+	handler HandlePortalUseEvent(PortalUseEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: PortalComponent
+		-- Space: Client
+		---------------------------------------------------------
+		local PortalUser = event.PortalUser
+		if PortalUser.PlayerHandler.isInsideGate then
+			_UIToast:ShowMessage("A mysterious force stops you from using the portal.")
+		end
 		
 	end
 

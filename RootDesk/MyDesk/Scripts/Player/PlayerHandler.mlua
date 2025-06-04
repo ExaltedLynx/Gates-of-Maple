@@ -1,7 +1,8 @@
 @Component
-script PlayerEventHandler extends Component
+script PlayerHandler extends Component
 
 	@Sync
+	@HideFromInspector
 	property boolean isInsideGate = false
 
 	@ExecSpace("ServerOnly")

@@ -833,6 +833,12 @@
           "@components": [
             {
               "@type": "MOD.Core.BackgroundComponent",
+              "SolidColor": {
+                "r": 0.5019608,
+                "g": 0.5019608,
+                "b": 0.5019608,
+                "a": 0.7058824
+              },
               "TemplateRUID": "794ad8421e2543d8a6d2c70307637450",
               "Type": 1,
               "Enable": true
@@ -2016,7 +2022,7 @@
       {
         "id": "085cf859-2df5-4b5a-9252-f63e9b01484d",
         "path": "/maps/map02/Gate1",
-        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent,script.Gate",
         "jsonString": {
           "name": "Gate1",
           "path": "/maps/map02/Gate1",
@@ -2037,8 +2043,8 @@
             {
               "@type": "MOD.Core.TransformComponent",
               "Position": {
-                "x": -5.30629969,
-                "y": 1.1500001,
+                "x": -5.29701757,
+                "y": 1.15,
                 "z": 999.999
               },
               "QuaternionRotation": {
@@ -2059,6 +2065,10 @@
               "@type": "MOD.Core.PortalComponent",
               "IsLegacy": false,
               "PortalEntityRef": null,
+              "Enable": true
+            },
+            {
+              "@type": "script.Gate",
               "Enable": true
             }
           ],

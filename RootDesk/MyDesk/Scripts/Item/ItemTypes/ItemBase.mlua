@@ -1,5 +1,5 @@
 @Component
-script Item extends Component
+script ItemBase extends Component
 
 	@Sync
 	property integer Tier = 0

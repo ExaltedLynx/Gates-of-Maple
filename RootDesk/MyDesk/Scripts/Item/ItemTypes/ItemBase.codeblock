@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://a59c1d95-4735-453f-a157-c254fda44915",
+  "EntryKey": "codeblock://d719e04e-40b6-4bdc-ab85-3bed5eb5e026",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,9 +22,9 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "a59c1d95-4735-453f-a157-c254fda44915",
+      "Id": "d719e04e-40b6-4bdc-ab85-3bed5eb5e026",
       "Language": 1,
-      "Name": "PlayerEventHandler",
+      "Name": "ItemBase",
       "Type": 1,
       "Source": 0,
       "Target": null

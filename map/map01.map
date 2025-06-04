@@ -2554,7 +2554,7 @@
       {
         "id": "daefb2d8-c3e3-4e91-909b-ae150edf12b7",
         "path": "/maps/map01/Gate1",
-        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent,script.Gate",
         "jsonString": {
           "name": "Gate1",
           "path": "/maps/map01/Gate1",
@@ -2601,6 +2601,10 @@
                 "IsRelative": false,
                 "EntityId": "085cf859-2df5-4b5a-9252-f63e9b01484d"
               },
+              "Enable": true
+            },
+            {
+              "@type": "script.Gate",
               "Enable": true
             }
           ],

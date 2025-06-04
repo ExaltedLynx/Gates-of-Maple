@@ -19,7 +19,8 @@
       "Id": "defaultplayer",
       "Components": [
         "script.PlayerHit",
-        "script.PlayerAttack"
+        "script.PlayerAttack",
+        "script.PlayerHandler"
       ],
       "Properties": [],
       "Values": [
