@@ -2044,7 +2044,7 @@
               "@type": "MOD.Core.TransformComponent",
               "Position": {
                 "x": -5.29701757,
-                "y": 1.15,
+                "y": 1.17,
                 "z": 999.999
               },
               "QuaternionRotation": {
