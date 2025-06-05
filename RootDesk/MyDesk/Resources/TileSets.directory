@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "directory://c809cc36b19f4a908bf4d5f45774bef5",
+  "ContentType": "x-mod/directory",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "entry_id": "directory://c809cc36b19f4a908bf4d5f45774bef5",
+      "name": "TileSets",
+      "lock": false,
+      "folding": false,
+      "nameEditable": true
+    }
+  }
+}

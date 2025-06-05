@@ -19,7 +19,7 @@ script Gate extends Component
 		-- Space: Client
 		---------------------------------------------------------
 		local PortalUser = event.PortalUser
-		if PortalUser.PlayerHandler.isInsideGate then
+		if PortalUser.Player.IsInsideGate then
 			_UIToast:ShowMessage("A mysterious force stops you from using the portal.")
 		end
 		

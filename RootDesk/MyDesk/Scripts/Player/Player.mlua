@@ -1,19 +1,29 @@
 @Component
-script PlayerHandler extends Component
+script Player extends Component
 
 	@Sync
 	@HideFromInspector
-	property boolean isInsideGate = false
+	property boolean IsInsideGate = false
+
+	@Sync
+	property boolean IsDevMode = false
 
 	@ExecSpace("ServerOnly")
 	method void OnMapEnter(Entity enteredMap)
 		if enteredMap.MapComponent.TileMapMode == TileMapMode.RectTile then
-			self.isInsideGate = false
+			self.IsInsideGate = false
 			self.Entity.MovementComponent.InputSpeed = 2
 		else --MapleTile
-			self.isInsideGate = true
+			self.IsInsideGate = true
 			self.Entity.MovementComponent.InputSpeed = 1
 		end 
+	end
+
+	@ExecSpace("ServerOnly")
+	method void OnInitialize()
+		if Environment:IsMakerPlay() then
+			self.IsDevMode = true
+		end
 	end
 
 end

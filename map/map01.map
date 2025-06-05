@@ -238,7 +238,7 @@
             {
               "@type": "MOD.Core.RectTileMapComponent",
               "SortingLayer": "MapLayer0",
-              "TileSetRUID": "tileset://36b7fb09-28a5-4cf6-91ea-797cdb95d550",
+              "TileSetRUID": "tileset://325cf053-3a96-419c-85db-054828d4db43",
               "Enable": true,
               "tileMap": [
                 {
@@ -2575,8 +2575,8 @@
             {
               "@type": "MOD.Core.TransformComponent",
               "Position": {
-                "x": 3.80078173,
-                "y": 1.06202221,
+                "x": -0.260935783,
+                "y": 1.83785629,
                 "z": 999.998047
               },
               "QuaternionRotation": {

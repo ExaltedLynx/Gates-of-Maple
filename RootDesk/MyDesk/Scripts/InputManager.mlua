@@ -1,0 +1,20 @@
+@Logic
+script InputManager extends Logic
+
+	property Entity Player = nil
+
+	property UIInventory Inventory = "b46353dd-cee4-4399-905e-73ac8ddf282c"
+
+	@EventSender("Service", "InputService")
+	handler HandleKeyDownEvent(KeyDownEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: InputService
+		-- Space: Client
+		---------------------------------------------------------
+		local key = event.key
+		if key == KeyboardKey.E then
+			self.Inventory:ToggleInventory(not self.Inventory.Entity.Enable)
+		end
+	end
+
+end

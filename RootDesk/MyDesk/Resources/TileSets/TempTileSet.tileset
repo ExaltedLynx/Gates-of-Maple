@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "tileset://36b7fb09-28a5-4cf6-91ea-797cdb95d550",
+  "EntryKey": "tileset://325cf053-3a96-419c-85db-054828d4db43",
   "ContentType": "x-mod/tileset",
   "Content": "",
   "Usage": 0,
@@ -13,8 +13,8 @@
   "ContentProto": {
     "Use": "Json",
     "Json": {
-      "name": "NewTileSet_1",
-      "id": "tileset://36b7fb09-28a5-4cf6-91ea-797cdb95d550",
+      "name": "TempTileSet",
+      "id": "tileset://325cf053-3a96-419c-85db-054828d4db43",
       "datas": [
         {
           "Id": "78c67278b813445694cb31f146271ed3",

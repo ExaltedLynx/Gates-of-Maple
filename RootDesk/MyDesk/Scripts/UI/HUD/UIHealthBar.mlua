@@ -1,0 +1,21 @@
+@Component
+script UIHealthBar extends Component
+
+	property SliderComponent myHP = "ea331635-4cb0-4233-83e6-dc0228e5555f"
+
+	property TextComponent myHPText = "32f644cb-2c26-4c4f-9b89-09ac79017980"
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		if _UserService.LocalPlayer == nil then
+			return
+		end
+		local player = _UserService.LocalPlayer.PlayerComponent
+		if player == nil then
+			return
+		end
+		self.myHP.Value = player.Hp / player.MaxHp
+		self.myHPText.Text =  player.Hp .. " / " .. player.MaxHp
+	end
+
+end

@@ -18,9 +18,9 @@
       "BaseModelId": "player",
       "Id": "defaultplayer",
       "Components": [
-        "script.PlayerHit",
         "script.PlayerAttack",
-        "script.PlayerHandler"
+        "script.PlayerHandler",
+        "script.PlayerHit"
       ],
       "Properties": [],
       "Values": [
