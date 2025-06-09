@@ -12,7 +12,7 @@ script InputManager extends Logic
 		-- Space: Client
 		---------------------------------------------------------
 		local key = event.key
-		if key == KeyboardKey.E then
+		if key == KeyboardKey.Tab then
 			self.Inventory:ToggleInventory(not self.Inventory.Entity.Enable)
 		end
 	end

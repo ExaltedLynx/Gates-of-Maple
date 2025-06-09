@@ -9,21 +9,21 @@ script Player extends Component
 	property boolean IsDevMode = false
 
 	@ExecSpace("ServerOnly")
+	method void OnInitialize()
+		if Environment:IsMakerPlay() then
+			self.IsDevMode = true
+		end
+	end
+
+	@ExecSpace("ServerOnly")
 	method void OnMapEnter(Entity enteredMap)
 		if enteredMap.MapComponent.TileMapMode == TileMapMode.RectTile then
 			self.IsInsideGate = false
 			self.Entity.MovementComponent.InputSpeed = 2
 		else --MapleTile
 			self.IsInsideGate = true
-			self.Entity.MovementComponent.InputSpeed = 1
+			self.Entity.MovementComponent.InputSpeed = 1.1
 		end 
-	end
-
-	@ExecSpace("ServerOnly")
-	method void OnInitialize()
-		if Environment:IsMakerPlay() then
-			self.IsDevMode = true
-		end
 	end
 
 end

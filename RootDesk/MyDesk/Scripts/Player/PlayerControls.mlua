@@ -1,0 +1,10 @@
+@Component
+script PlayerControls extends Component
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		local playerController = self.Entity.PlayerControllerComponent
+		playerController:RemoveActionKey(KeyboardKey.LeftControl)
+	end
+
+end

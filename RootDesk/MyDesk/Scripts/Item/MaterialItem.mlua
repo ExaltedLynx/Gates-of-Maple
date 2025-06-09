@@ -1,7 +1,6 @@
 @Component
 script MaterialItem extends ItemBase
 
-	@Sync
 	property string ItemType = "Material"
 
 end

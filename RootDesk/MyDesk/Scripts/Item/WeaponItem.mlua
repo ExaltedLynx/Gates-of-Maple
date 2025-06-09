@@ -1,7 +1,6 @@
 @Component
 script WeaponItem extends CraftableItem
 
-	@Sync
 	property string ItemType = "Weapon"
 
 	@Sync
