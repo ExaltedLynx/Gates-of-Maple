@@ -4,4 +4,16 @@ script MaterialItem extends ItemBase
 	@HideFromInspector
 	property string ItemType = "Material"
 
+	@EventSender("Self")
+	handler HandleTriggerEnterEvent(TriggerEnterEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: TriggerComponent
+		-- Space: Server, Client
+		---------------------------------------------------------
+		local TriggerBodyEntity = event.TriggerBodyEntity
+		if TriggerBodyEntity.Player ~= nil then
+			
+		end
+	end
+
 end

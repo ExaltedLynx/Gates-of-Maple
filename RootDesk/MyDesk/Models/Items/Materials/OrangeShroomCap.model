@@ -24,7 +24,9 @@
         "Name": "OrangeShroomCap",
         "BaseModelId": "itemasset",
         "Id": "maplestoryitem$431a9a2224f34cf9b56eef178d55a5e3",
-        "Components": [],
+        "Components": [
+          "script.MaterialItem"
+        ],
         "Properties": [],
         "Values": [
           {

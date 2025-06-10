@@ -7,8 +7,8 @@
   "Usage": 0,
   "UsePublish": 1,
   "UseService": 0,
-  "CoreVersion": "",
-  "StudioVersion": "",
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
   "DynamicLoading": 0,
   "ContentProto": {
     "Use": "Json",
@@ -45,13 +45,15 @@
         {
           "Id": "8992acd1e8cd45838db6f10a7b41df09",
           "Name": "Monster"
+        },
+        {
+          "Id": "93af787b5f494211943d53e02d003b81",
+          "Name": "Item"
         }
       ],
       "Matrix": {
         "73017cc2ca884dfcb9fb98db7cc44848": [
-          "73017cc2ca884dfcb9fb98db7cc44848",
-          "0639c22a20d34ec88be45b43fee3e333",
-          "8992acd1e8cd45838db6f10a7b41df09"
+          "73017cc2ca884dfcb9fb98db7cc44848"
         ],
         "MOD@TriggerBox": [
           "MOD@TriggerBox"
@@ -69,11 +71,13 @@
           "MOD@Climbable"
         ],
         "0639c22a20d34ec88be45b43fee3e333": [
-          "73017cc2ca884dfcb9fb98db7cc44848",
-          "8992acd1e8cd45838db6f10a7b41df09"
+          "8992acd1e8cd45838db6f10a7b41df09",
+          "93af787b5f494211943d53e02d003b81"
         ],
         "8992acd1e8cd45838db6f10a7b41df09": [
-          "73017cc2ca884dfcb9fb98db7cc44848",
+          "0639c22a20d34ec88be45b43fee3e333"
+        ],
+        "93af787b5f494211943d53e02d003b81": [
           "0639c22a20d34ec88be45b43fee3e333"
         ]
       }

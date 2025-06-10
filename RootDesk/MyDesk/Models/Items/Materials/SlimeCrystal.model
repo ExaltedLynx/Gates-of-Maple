@@ -19,7 +19,8 @@
       "Id": "325c1dd1-3384-4be9-a2e8-251d277fc135",
       "Components": [
         "MOD.Core.TransformComponent",
-        "MOD.Core.SpriteRendererComponent"
+        "MOD.Core.SpriteRendererComponent",
+        "script.MaterialItem"
       ],
       "Properties": [],
       "Values": [
