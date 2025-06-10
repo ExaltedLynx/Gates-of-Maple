@@ -1,13 +1,14 @@
 @Component
 script WeaponItem extends CraftableItem
 
-	property string ItemType = "Weapon"
-
 	@Sync
 	property SyncTable<PlayerSkill> Skills
 
 	@Sync
 	property string BuffingStat = ""
+
+	@HideFromInspector
+	property string ItemType = "Weapon"
 
 	method PlayerSkill GetSkill(integer index)
 		return self.Skills[index]

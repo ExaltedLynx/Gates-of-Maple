@@ -21,10 +21,15 @@ script Monster extends Component
 	property number DestroyDelay = 0.6
 
 	@Sync
-	property SyncTable<MaterialItem, number> DropTable
+	property SyncTable<string, number> DropTable
 
 	method void OnBeginPlay()
 		self.Hp = self.MaxHp
+		local allDrops = _DataService:GetTable("MonsterDropTable"):FindRow("Monster", self.Entity.Model.Name):GetItem("Drops")
+		local drops = _UtilLogic:Split(allDrops, ",")
+		for i = 1, #drops - 1, 2 do
+			self.DropTable[drops[i]] = tonumber(drops[i+1])
+		end
 	end
 
 	@ExecSpace("ServerOnly")
@@ -59,6 +64,16 @@ script Monster extends Component
 		local stateComponent = self.Entity.StateComponent
 		if stateComponent then
 			stateComponent:ChangeState("IDLE")
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	method void OnDestroy()
+		local worldPos = self.Entity.TransformComponent.WorldPosition
+		for drop, amount in pairs(self.DropTable) do
+			for i=1, amount do
+				_SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(drop), drop, worldPos, self.Entity.Parent)
+			end
 		end
 	end
 

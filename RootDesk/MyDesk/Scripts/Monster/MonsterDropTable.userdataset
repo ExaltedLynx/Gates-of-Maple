@@ -1,0 +1,22 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "userdataset://3a294b72-9f73-4afe-875a-86b561c757c9",
+  "ContentType": "x-mod/userdataset",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 1,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "name": "MonsterDropTable",
+      "id": "3a294b72-9f73-4afe-875a-86b561c757c9",
+      "serveronly": true,
+      "dynamicloading": 0
+    }
+  }
+}

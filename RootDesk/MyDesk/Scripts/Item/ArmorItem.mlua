@@ -1,8 +1,6 @@
 @Component
 script ArmorItem extends CraftableItem
 
-	property string ItemType = "Armor"
-
 	@Sync
 	property number Strength = 0
 
@@ -14,5 +12,8 @@ script ArmorItem extends CraftableItem
 
 	@Sync
 	property number Defense = 0
+
+	@HideFromInspector
+	property string ItemType = "Armor"
 
 end

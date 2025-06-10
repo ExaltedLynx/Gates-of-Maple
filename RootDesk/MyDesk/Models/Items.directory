@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "directory://d61be254ea76463c870df18eadaf9151",
+  "EntryKey": "directory://c0f23b87becf4d8685e6b9126049077d",
   "ContentType": "x-mod/directory",
   "Content": "",
   "Usage": 0,
@@ -13,8 +13,8 @@
   "ContentProto": {
     "Use": "Json",
     "Json": {
-      "entry_id": "directory://d61be254ea76463c870df18eadaf9151",
-      "name": "World",
+      "entry_id": "directory://c0f23b87becf4d8685e6b9126049077d",
+      "name": "Items",
       "lock": false,
       "folding": false,
       "nameEditable": true

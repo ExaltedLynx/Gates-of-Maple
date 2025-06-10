@@ -2,8 +2,11 @@
 script ItemBase extends Component
 
 	@Sync
-	property integer Tier = 0
+	@MinValue(1)
+	@MaxValue(9)
+	property integer Tier = 1
 
+	@HideFromInspector
 	property string ItemType = ""
 
 end

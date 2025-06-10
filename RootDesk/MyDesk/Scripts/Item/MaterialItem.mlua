@@ -1,6 +1,7 @@
 @Component
 script MaterialItem extends ItemBase
 
+	@HideFromInspector
 	property string ItemType = "Material"
 
 end

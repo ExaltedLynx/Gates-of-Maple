@@ -1,0 +1,45 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "model://maplestoryitem$431a9a2224f34cf9b56eef178d55a5e3",
+  "ContentType": "x-mod/model",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "Type": "MODLazyModel",
+      "Name": "OrangeShroomCap",
+      "Id": "maplestoryitem$431a9a2224f34cf9b56eef178d55a5e3",
+      "ModelId": "ItemAsset",
+      "DataSetId": "ItemDataSet",
+      "DataId": "431a9a2224f34cf9b56eef178d55a5e3",
+      "Target": {
+        "Version": 1,
+        "Name": "OrangeShroomCap",
+        "BaseModelId": "itemasset",
+        "Id": "maplestoryitem$431a9a2224f34cf9b56eef178d55a5e3",
+        "Components": [],
+        "Properties": [],
+        "Values": [
+          {
+            "TargetType": null,
+            "Name": "renderguid",
+            "ValueType": {
+              "$type": "MODNativeType",
+              "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+            },
+            "Value": "0ed1b7cbeece48fa87e5f9ea37096d8d"
+          }
+        ],
+        "EventLinks": [],
+        "Children": []
+      }
+    }
+  }
+}

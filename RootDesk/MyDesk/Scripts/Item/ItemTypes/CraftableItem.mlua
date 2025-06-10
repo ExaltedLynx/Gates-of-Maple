@@ -4,6 +4,7 @@ script CraftableItem extends ItemBase
 	@Sync
 	property SyncTable<MaterialItem> recipeItems
 
+	@HideFromInspector
 	property string ItemType = "CraftableItem"
 
 end
