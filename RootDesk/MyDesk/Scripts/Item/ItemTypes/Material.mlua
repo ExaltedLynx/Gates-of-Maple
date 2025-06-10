@@ -2,13 +2,17 @@
 script Material extends Item
 
 	@Sync
-	property string Name = ""
+	property string ID = ""
+
+	@Sync
+	property string DisplayName = ""
 
 	@Sync
 	property integer MaxStackSize = 0
 
 	method void OnCreate()
-		self.Name = self.ItemTableData:GetItem("Name")
+		self.ID = self.ItemTableData:GetItem("ID")
+		self.DisplayName = self.ItemTableData:GetItem("DisplayName")
 		self.MaxStackSize = tonumber(self.ItemTableData:GetItem("MaxStackSize"))
 	end
 

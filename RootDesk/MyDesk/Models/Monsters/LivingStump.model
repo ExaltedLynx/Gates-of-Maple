@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "model://7c782741-661b-4e2b-a7b4-003939b7fb54",
+  "EntryKey": "model://0a80a3f5-9f6f-4b4c-a7ca-97db14afd11c",
   "ContentType": "x-mod/model",
   "Content": "",
   "Usage": 0,
@@ -14,9 +14,9 @@
     "Use": "Json",
     "Json": {
       "Version": 1,
-      "Name": "GreenShroomMonster",
+      "Name": "LivingStump",
       "BaseModelId": null,
-      "Id": "7c782741-661b-4e2b-a7b4-003939b7fb54",
+      "Id": "0a80a3f5-9f6f-4b4c-a7ca-97db14afd11c",
       "Components": [
         "MOD.Core.TransformComponent",
         "MOD.Core.StateAnimationComponent",
@@ -41,8 +41,8 @@
           },
           "Value": {
             "$type": "MOD.Core.MODVector3, MOD.Core",
-            "x": 5.65613556,
-            "y": 1.27500021,
+            "x": 26.9675217,
+            "y": 6.675,
             "z": 999.999
           }
         },
@@ -93,11 +93,13 @@
           },
           "Value": {
             "$type": "MOD.Core.MODSyncDictionary`2[[System.String, mscorlib],[System.String, mscorlib]], MOD.Core",
-            "move": "7dc99047c46d4b2e85ec6a1e4252d0a8",
-            "stand": "7863066dbf184f06886ce96b69fea4ee",
-            "attack": "91804a0917634cc198238d4cda1dd735",
-            "hit": "a16e83f471684ef4a2543263caca7799",
-            "die": "f45adb12126f4167bddcfece10ddf6e3"
+            "stand": "97bb8c3fad0841d09a5023eab24a2109",
+            "move": "aed5eb71651d4c97be149991dcd67c1b",
+            "attack": "acebbb7f37714b189421dedd56a6a66f",
+            "attack2": "92d0149c923e4db8b1ca153e453c12eb",
+            "attack3": "fd31f4e551ae4345aa553648ce1872e1",
+            "hit": "60fd335d730f4ad29bb8e12b04778d18",
+            "die": "8bfdd53ecf904f36bbc9d8e9889b7226"
           }
         },
         {
@@ -163,7 +165,7 @@
             "$type": "MODNativeType",
             "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
           },
-          "Value": "7863066dbf184f06886ce96b69fea4ee"
+          "Value": "aed5eb71651d4c97be149991dcd67c1b"
         },
         {
           "TargetType": "MOD.Core.SpriteRendererComponent",
@@ -281,8 +283,8 @@
           },
           "Value": {
             "$type": "MOD.Core.MODVector2, MOD.Core",
-            "x": 0.56,
-            "y": 0.52
+            "x": 0.97,
+            "y": 1.54
           }
         },
         {
@@ -294,8 +296,8 @@
           },
           "Value": {
             "$type": "MOD.Core.MODVector2, MOD.Core",
-            "x": 0.00999999,
-            "y": 0.26
+            "x": 0.0450000167,
+            "y": 0.76
           }
         },
         {

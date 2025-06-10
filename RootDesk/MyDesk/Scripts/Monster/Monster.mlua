@@ -20,15 +20,12 @@ script Monster extends Component
 	@Sync
 	property number DestroyDelay = 0.6
 
-	@Sync
-	property SyncTable<string, number> DropTable
+	property table DropTable = {}
 
 	method void OnBeginPlay()
 		self.Hp = self.MaxHp
-		local allDrops = _DataService:GetTable("MonsterDropTable"):FindRow("Monster", self.Entity.Model.Name):GetItem("Drops")
-		local drops = _UtilLogic:Split(allDrops, ",")
-		for i = 1, #drops - 1, 2 do
-			self.DropTable[drops[i]] = tonumber(drops[i+1])
+		if self:IsServer() then
+			self.DropTable = _DropTableHelper:GetAllDrops(self.Entity.Model.Name)
 		end
 	end
 
@@ -70,9 +67,12 @@ script Monster extends Component
 	@ExecSpace("ServerOnly")
 	method void OnDestroy()
 		local worldPos = self.Entity.TransformComponent.WorldPosition
-		for drop, amount in pairs(self.DropTable) do
-			for i=1, amount do
-				_SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(drop), drop, worldPos, self.Entity.Parent)
+		for drop in self.DropTable do
+			for i = 1, drop.maxDropAmount, 1 do
+				--Always drops at least one then rolls on the remaining drops
+				if i == 1 or (_UtilLogic:RandomIntegerRange(0, 100) / 100) >= drop.dropChance then
+					_SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(drop.itemID), drop.itemID, worldPos, self.Entity.Parent)
+				end
 			end
 		end
 	end

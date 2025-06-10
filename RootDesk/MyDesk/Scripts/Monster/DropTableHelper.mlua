@@ -1,0 +1,19 @@
+@Logic
+script DropTableHelper extends Logic
+
+	@ExecSpace("ServerOnly")
+	method table GetAllDrops(string enemyName)
+		local dropsRow = _DataService:GetTable("MonsterDropTable"):FindRow("Monster", enemyName):GetItem("Drops")
+		log(dropsRow)
+		local dropsStrTable = _UtilLogic:StringToTable(dropsRow) --Switch to jsondecode
+		log(dropsStrTable)
+		
+		local dropData = {}
+		for dropStr in dropsStrTable do
+			local tokens = _UtilLogic:Split(dropStr, ",")
+			table.insert(dropData, DropData():Create(tokens[1], tonumber(tokens[2]), tonumber(tokens[3])))
+		end
+		return dropData
+	end
+
+end
