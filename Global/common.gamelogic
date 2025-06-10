@@ -16,7 +16,7 @@
       {
         "id": "b447311c-6f03-4ba1-aad0-8f0fe58df5c1",
         "path": "/common",
-        "componentNames": "",
+        "componentNames": "script.AutoDepthSort",
         "jsonString": {
           "name": "common",
           "path": "/common",
@@ -28,7 +28,12 @@
           "pathConstraints": "/",
           "revision": 0,
           "modelId": null,
-          "@components": [],
+          "@components": [
+            {
+              "@type": "script.AutoDepthSort",
+              "Enable": true
+            }
+          ],
           "@version": 1
         }
       }

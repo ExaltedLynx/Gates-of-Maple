@@ -7,8 +7,8 @@
   "Usage": 0,
   "UsePublish": 1,
   "UseService": 0,
-  "CoreVersion": "",
-  "StudioVersion": "",
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
   "DynamicLoading": 0,
   "ContentProto": {
     "Use": "Json",
@@ -45,13 +45,15 @@
         {
           "Id": "8992acd1e8cd45838db6f10a7b41df09",
           "Name": "Monster"
+        },
+        {
+          "Id": "b1facdcb5b004e878956c20d7e4b440f",
+          "Name": "Collidable"
         }
       ],
       "Matrix": {
         "73017cc2ca884dfcb9fb98db7cc44848": [
-          "73017cc2ca884dfcb9fb98db7cc44848",
-          "0639c22a20d34ec88be45b43fee3e333",
-          "8992acd1e8cd45838db6f10a7b41df09"
+          "73017cc2ca884dfcb9fb98db7cc44848"
         ],
         "MOD@TriggerBox": [
           "MOD@TriggerBox"
@@ -69,12 +71,17 @@
           "MOD@Climbable"
         ],
         "0639c22a20d34ec88be45b43fee3e333": [
-          "73017cc2ca884dfcb9fb98db7cc44848",
-          "8992acd1e8cd45838db6f10a7b41df09"
+          "8992acd1e8cd45838db6f10a7b41df09",
+          "b1facdcb5b004e878956c20d7e4b440f"
         ],
         "8992acd1e8cd45838db6f10a7b41df09": [
-          "73017cc2ca884dfcb9fb98db7cc44848",
-          "0639c22a20d34ec88be45b43fee3e333"
+          "0639c22a20d34ec88be45b43fee3e333",
+          "b1facdcb5b004e878956c20d7e4b440f"
+        ],
+        "b1facdcb5b004e878956c20d7e4b440f": [
+          "0639c22a20d34ec88be45b43fee3e333",
+          "8992acd1e8cd45838db6f10a7b41df09",
+          "b1facdcb5b004e878956c20d7e4b440f"
         ]
       }
     }

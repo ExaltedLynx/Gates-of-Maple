@@ -21,7 +21,8 @@
         "MOD.Core.TransformComponent",
         "MOD.Core.SpriteRendererComponent",
         "MOD.Core.PortalComponent",
-        "script.Gate"
+        "script.Gate",
+        "MOD.Core.TagComponent"
       ],
       "Properties": [],
       "Values": [
@@ -262,6 +263,20 @@
             "type": "System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
           },
           "Value": true
+        },
+        {
+          "TargetType": "MOD.Core.TagComponent",
+          "Name": "Tags",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "MOD.Core.MODSyncList`1[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], MOD.Core, Version=1.24.0.0, Culture=neutral, PublicKeyToken=null"
+          },
+          "Value": {
+            "$type": "MOD.Core.MODSyncList`1[[System.String, mscorlib]], MOD.Core",
+            "$values": [
+              "Sortable"
+            ]
+          }
         }
       ],
       "EventLinks": [],
