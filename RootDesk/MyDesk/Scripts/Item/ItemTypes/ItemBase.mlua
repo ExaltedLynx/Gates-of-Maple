@@ -2,6 +2,9 @@
 script ItemBase extends Component
 
 	@Sync
+	property string Name = ""
+
+	@Sync
 	@MinValue(1)
 	@MaxValue(9)
 	property integer Tier = 1

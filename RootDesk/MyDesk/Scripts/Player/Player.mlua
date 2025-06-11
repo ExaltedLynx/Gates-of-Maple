@@ -20,9 +20,11 @@ script Player extends Component
 		if enteredMap.MapComponent.TileMapMode == TileMapMode.RectTile then
 			self.IsInsideGate = false
 			self.Entity.MovementComponent.InputSpeed = 2
+			self.Entity:AddComponent(HandleEntityCollision)
 		else --MapleTile
 			self.IsInsideGate = true
 			self.Entity.MovementComponent.InputSpeed = 1.1
+			self.Entity:RemoveComponent(HandleEntityCollision)
 		end 
 	end
 

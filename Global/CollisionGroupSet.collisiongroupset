@@ -49,11 +49,16 @@
         {
           "Id": "b1facdcb5b004e878956c20d7e4b440f",
           "Name": "Collidable"
+        },
+        {
+          "Id": "47485dcfcc5d49b6b9b62fced7fa08da",
+          "Name": "Item"
         }
       ],
       "Matrix": {
         "73017cc2ca884dfcb9fb98db7cc44848": [
-          "73017cc2ca884dfcb9fb98db7cc44848"
+          "73017cc2ca884dfcb9fb98db7cc44848",
+          "47485dcfcc5d49b6b9b62fced7fa08da"
         ],
         "MOD@TriggerBox": [
           "MOD@TriggerBox"
@@ -72,16 +77,26 @@
         ],
         "0639c22a20d34ec88be45b43fee3e333": [
           "8992acd1e8cd45838db6f10a7b41df09",
-          "b1facdcb5b004e878956c20d7e4b440f"
+          "b1facdcb5b004e878956c20d7e4b440f",
+          "47485dcfcc5d49b6b9b62fced7fa08da"
         ],
         "8992acd1e8cd45838db6f10a7b41df09": [
           "0639c22a20d34ec88be45b43fee3e333",
-          "b1facdcb5b004e878956c20d7e4b440f"
+          "b1facdcb5b004e878956c20d7e4b440f",
+          "47485dcfcc5d49b6b9b62fced7fa08da"
         ],
         "b1facdcb5b004e878956c20d7e4b440f": [
           "0639c22a20d34ec88be45b43fee3e333",
           "8992acd1e8cd45838db6f10a7b41df09",
-          "b1facdcb5b004e878956c20d7e4b440f"
+          "b1facdcb5b004e878956c20d7e4b440f",
+          "47485dcfcc5d49b6b9b62fced7fa08da"
+        ],
+        "47485dcfcc5d49b6b9b62fced7fa08da": [
+          "73017cc2ca884dfcb9fb98db7cc44848",
+          "0639c22a20d34ec88be45b43fee3e333",
+          "8992acd1e8cd45838db6f10a7b41df09",
+          "b1facdcb5b004e878956c20d7e4b440f",
+          "47485dcfcc5d49b6b9b62fced7fa08da"
         ]
       }
     }

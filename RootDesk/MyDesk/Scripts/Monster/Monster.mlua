@@ -24,9 +24,7 @@ script Monster extends Component
 
 	method void OnBeginPlay()
 		self.Hp = self.MaxHp
-		if self:IsServer() then
-			self.DropTable = _DropTableHelper:GetAllDrops(self.Entity.Model.Name)
-		end
+		_DropTableHelper:GetAllDrops(self.Entity.Model.Name, self.DropTable)
 	end
 
 	@ExecSpace("ServerOnly")
@@ -67,7 +65,7 @@ script Monster extends Component
 	@ExecSpace("ServerOnly")
 	method void OnDestroy()
 		local worldPos = self.Entity.TransformComponent.WorldPosition
-		for drop in self.DropTable do
+		for _,drop in ipairs(self.DropTable) do
 			for i = 1, drop.maxDropAmount, 1 do
 				--Always drops at least one then rolls on the remaining drops
 				if i == 1 or (_UtilLogic:RandomIntegerRange(0, 100) / 100) >= drop.dropChance then

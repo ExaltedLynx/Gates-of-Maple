@@ -2,18 +2,23 @@
 script DropTableHelper extends Logic
 
 	@ExecSpace("ServerOnly")
-	method table GetAllDrops(string enemyName)
+	method void GetAllDrops(string enemyName, table output)
 		local dropsRow = _DataService:GetTable("MonsterDropTable"):FindRow("Monster", enemyName):GetItem("Drops")
-		log(dropsRow)
-		local dropsStrTable = _UtilLogic:StringToTable(dropsRow) --Switch to jsondecode
-		log(dropsStrTable)
-		
-		local dropData = {}
-		for dropStr in dropsStrTable do
-			local tokens = _UtilLogic:Split(dropStr, ",")
-			table.insert(dropData, DropData():Create(tokens[1], tonumber(tokens[2]), tonumber(tokens[3])))
+		local dropsStrTable = {}
+		self:DropsRowToTable(dropsRow, dropsStrTable)
+		for _,dropStr in ipairs(dropsStrTable) do
+			local tokens = _UtilLogic:Split(dropStr, ",") --Splits drop data into the item name, max drop count, and drop chance
+			table.insert(output, DropData():Create(tokens[1], tonumber(tokens[2]), tonumber(tokens[3])))
 		end
-		return dropData
+	end
+
+	@ExecSpace("ServerOnly")
+	method void DropsRowToTable(string dropsRow, table dropsTable)
+		--Matches anything contained inside '{}'
+		for dropStr in string.gmatch(dropsRow, "%b{}") do
+			local dropDataStr = _UtilLogic:Trim(dropStr, "{}") --Removes the curly braces
+			table.insert(dropsTable, dropDataStr)
+		end
 	end
 
 end

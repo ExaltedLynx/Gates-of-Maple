@@ -4,6 +4,12 @@ script MaterialItem extends ItemBase
 	@HideFromInspector
 	property string ItemType = "Material"
 
+	@ExecSpace("ServerOnly")
+	method void PickupItem(InventoryComponent inventory)
+		_ItemService:CreateItem(Material, self.Name, inventory)
+		self.Entity:Destroy()
+	end
+
 	@EventSender("Self")
 	handler HandleTriggerEnterEvent(TriggerEnterEvent event)
 		--------------- Native Event Sender Info ----------------
@@ -12,7 +18,7 @@ script MaterialItem extends ItemBase
 		---------------------------------------------------------
 		local TriggerBodyEntity = event.TriggerBodyEntity
 		if TriggerBodyEntity.Player ~= nil then
-			
+			self:PickupItem(TriggerBodyEntity.InventoryComponent)
 		end
 	end
 

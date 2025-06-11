@@ -1,5 +1,5 @@
 ﻿Monster,Drops
-GreenMushroom,"{""GreenShroomCap,2,1.0""}"
-GreenSlime,"{""SlimeAntenna,2,1.0""}"
-LivingStump,"{""RoughPlank,2,1.0""}"
-Pig,"{""ScrapLeather,2,1.0""}"
+GreenMushroom,"{GreenShroomCap,2,1.0}"
+GreenSlime,"{SlimeAntenna,2,1.0}"
+LivingStump,"{RoughPlank,2,1.0}"
+Pig,"{ScrapLeather,2,1.0}"

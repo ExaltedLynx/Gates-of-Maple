@@ -72,7 +72,7 @@ script HandleEntityCollision extends Component
 		-- Space: Server, Client
 		---------------------------------------------------------
 		local collidedEntityTags = event.TriggerBodyEntity.TagComponent.Tags
-		if collidedEntityTags:Contains("Collidable") then
+		if  collidedEntityTags:Contains("Collidable") then
 			local colliderComponent = event.TriggerBodyEntity.TriggerComponent
 			local colliderPoints = colliderComponent.PolygonPoints
 			local colliderOffset = colliderComponent.ColliderOffset
