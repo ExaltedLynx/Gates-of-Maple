@@ -14,6 +14,9 @@ script ArmorItem extends CraftableItem
 	property number Defense = 0
 
 	@HideFromInspector
+	property integer EquipmentType = 0
+
+	@HideFromInspector
 	property string ItemType = "Armor"
 
 end

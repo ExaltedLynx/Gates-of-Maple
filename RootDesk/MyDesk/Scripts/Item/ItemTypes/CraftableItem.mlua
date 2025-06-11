@@ -5,6 +5,9 @@ script CraftableItem extends ItemBase
 	property SyncTable<MaterialItem> recipeItems
 
 	@HideFromInspector
+	property integer EquipmentType = 0
+
+	@HideFromInspector
 	property string ItemType = "CraftableItem"
 
 end

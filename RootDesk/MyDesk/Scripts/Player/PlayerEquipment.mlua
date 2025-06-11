@@ -5,7 +5,7 @@ script PlayerEquipment extends Component
 	property ArmorItem Helmet = nil
 
 	@Sync
-	property ArmorItem Chestplate = nil
+	property ArmorItem ChestPlate = nil
 
 	@Sync
 	property ArmorItem Leggings = nil
@@ -15,5 +15,30 @@ script PlayerEquipment extends Component
 
 	@Sync
 	property WeaponItem Weapon = nil
+
+	property any equipmentTypes = nil
+
+	@ExecSpace("ServerOnly")
+	method void OnInitialize()
+		self.equipmentTypes = EquipmentTypeEnum()
+	end
+
+	@ExecSpace("Server")
+	method void EquipArmor(ArmorItem armor)
+		if armor.EquipmentType == self.equipmentTypes.Helmet then
+			self.Helmet = armor
+		elseif armor.EquipmentType == self.equipmentTypes.ChestPlate then
+			self.ChestPlate = armor
+		elseif armor.EquipmentType == self.equipmentTypes.Leggings then
+			self.Leggings = armor
+		elseif armor.EquipmentType == self.equipmentTypes.Boots then
+			self.Boots = armor
+		end
+	end
+
+	@ExecSpace("Server")
+	method void EquipWeapon(WeaponItem weapon)
+		self.Weapon = weapon
+	end
 
 end

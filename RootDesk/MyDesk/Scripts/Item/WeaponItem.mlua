@@ -8,6 +8,9 @@ script WeaponItem extends CraftableItem
 	property string BuffingStat = ""
 
 	@HideFromInspector
+	property integer EquipmentType = 0
+
+	@HideFromInspector
 	property string ItemType = "Weapon"
 
 	method PlayerSkill GetSkill(integer index)

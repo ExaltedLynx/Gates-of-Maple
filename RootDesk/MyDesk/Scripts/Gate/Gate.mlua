@@ -8,8 +8,16 @@ script Gate extends Component
 	@Sync
 	property boolean isUnlocked = false
 
+	@Sync
+	property Vector3 HubSpawnPos = Vector3(0,0,0)
+
 	method void UnlockGate()
 		
+	end
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		self.HubSpawnPos = _EntityService:GetEntityByPath("/maps/map01/SpawnLocation").TransformComponent.WorldPosition
 	end
 
 	@EventSender("Self")
@@ -18,9 +26,14 @@ script Gate extends Component
 		-- Sender: PortalComponent
 		-- Space: Client
 		---------------------------------------------------------
-		local PortalUser = event.PortalUser
-		if PortalUser.Player.IsInsideGate then
-			_UIToast:ShowMessage("A mysterious force stops you from using the portal.")
+		local player = event.PortalUser.Player
+		
+		if player.IsInsideGate then
+			if player.IsDevMode then
+				_TeleportService:TeleportToMapPosition(player.Entity, self.HubSpawnPos, "map01")
+			else
+				_UIToast:ShowMessage("A mysterious force stops you from using the portal.")
+			end
 		end
 		
 	end
