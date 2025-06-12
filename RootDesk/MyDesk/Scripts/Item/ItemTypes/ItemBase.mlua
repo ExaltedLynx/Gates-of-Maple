@@ -9,6 +9,9 @@ script ItemBase extends Component
 	@MaxValue(9)
 	property integer Tier = 1
 
+	@Sync
+	property integer StackSize = 0
+
 	@HideFromInspector
 	property string ItemType = ""
 

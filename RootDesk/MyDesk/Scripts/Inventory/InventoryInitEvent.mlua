@@ -1,0 +1,6 @@
+@Event
+script InventoryInitEvent extends EventType
+
+	property table ItemStacks = {}
+
+end

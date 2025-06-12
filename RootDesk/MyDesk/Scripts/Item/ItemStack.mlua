@@ -1,0 +1,20 @@
+@Struct
+script ItemStack
+
+	property integer SlotIndex = 0
+
+	property string ItemID = ""
+
+	property integer Size = 0
+
+	method table ToTable()
+		return { SlotIndex = self.SlotIndex, ItemID = self.ItemID, Size = self.Size}
+	end
+
+	method void FromTable(table data)
+		self.SlotIndex = data.SlotIndex
+		self.ItemID = data.ItemID
+		self.Size = data.Size
+	end
+
+end

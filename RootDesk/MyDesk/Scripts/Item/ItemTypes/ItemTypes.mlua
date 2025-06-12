@@ -1,0 +1,23 @@
+@Logic
+script ItemTypes extends Logic
+
+	property integer Material = 0
+
+	property integer Armor = 0
+
+	property integer Weapon = 0
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		self._T.enumStrings = {
+			[self.Material] = "Material",
+			[self.Armor] = "Armor",
+			[self.Weapon] = "Weapon"
+		}
+	end
+
+	method string ToString(integer value)
+		return self._T.enumStrings[value]
+	end
+
+end

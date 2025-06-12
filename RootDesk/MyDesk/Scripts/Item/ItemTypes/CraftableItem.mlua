@@ -10,4 +10,6 @@ script CraftableItem extends ItemBase
 	@HideFromInspector
 	property string ItemType = "CraftableItem"
 
+	property integer stackSize = 1
+
 end

@@ -1,0 +1,8 @@
+@Event
+script ItemStackRemovedEvent extends EventType
+
+	property integer SlotIndex = 0
+
+	property string ItemID = ""
+
+end

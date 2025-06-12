@@ -1,0 +1,277 @@
+@Component
+script Inventory extends Component
+
+	property table ItemStacks = {}
+
+	@Sync
+	property integer Capacity = 32
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		--Load player inventory from data storage
+		local userID = self.Entity.PlayerComponent.UserId
+		local userDataStorage = _DataStorageService:GetUserDataStorage(userID)
+		local errorCode, invData = userDataStorage:GetAndWait("InventoryData")
+		
+		if errorCode ~= 0 then
+			log_error("Failed to load inventory data:" .. tostring(errorCode))
+			return
+		end
+		
+		--Read inventory from loaded data string
+		if invData ~= nil then
+			self:Deserialize(invData)
+		end
+		
+		self:SendInitEvent()
+	end
+
+	method void Deserialize(string invDataStr)
+		if invDataStr == nil or invDataStr == "" then
+			return
+		end
+		
+		local invDataTable = _HttpService:JSONDecode(invDataStr)
+		local stacks = invDataTable.ItemStacks
+		
+		if stacks ~= nil then
+			for _, stackData in pairs(stacks) do
+				local stack = ItemStack()
+				stack:FromTable(stackData)
+				self.ItemStacks[stack.SlotIndex] = stack
+			end
+		end
+	end
+
+	method string Serialize()
+		local dataTable = {}
+		local itemStacks = {}
+		
+		for _, stack in pairs(self.ItemStacks) do
+		    local stackData = stack:ToTable()
+		    table.insert(itemStacks, stackData)
+		end
+		
+		if #itemStacks > 0 then
+		    dataTable.ItemStacks = itemStacks
+		end
+		
+		return _HttpService:JSONEncode(dataTable)
+	end
+
+	@ExecSpace("ServerOnly")
+	method integer AddItem(string itemID, integer itemCount)
+		local itemData = _ItemDataService.ItemTable[itemID]
+		
+		if itemData == nil then
+			log_error("Item ID error when adding item:" .. itemID)
+			return
+		end
+		
+		if itemCount <= 0 then
+			log_error("Item stack size can't be less than 1:" .. itemID)
+			return
+		end
+		
+		local maxStackSize = itemData.MaxStackSize
+		local amountToAdd = itemCount
+		
+		for i = 1, self.Capacity do
+			if amountToAdd <= 0 then
+				break
+			end
+			
+			--ItemStack
+			local stack = self.ItemStacks[i]
+			if stack == nil then
+				continue
+			end
+			
+			if itemID == stack.ItemID then
+				local addedToStack = math.min(maxStackSize - stack.Size, amountToAdd)
+				stack.Size += addedToStack
+				amountToAdd -= addedToStack
+				self:SendItemStackModifiedEvent(stack)
+			end
+		end
+		
+		--Unneccesary for loop, try to add remaining stack amount into a new slot if space is available, otherwise leave remaining amount in the originating item
+		for i = 1, self.Capacity do
+		    if amountToAdd <= 0 then
+		    	break
+		    end
+		
+		    if self.ItemStacks[i] ~= nil then
+		    	continue
+		    end
+		
+		    local addCount = math.min(maxStackSize, amountToAdd)
+		
+		    local newStack = ItemStack()
+		    newStack.SlotIndex = i
+		    newStack.ItemID = itemID
+		    newStack.Size = addCount
+		    self.ItemStacks[i] = newStack
+		
+		    amountToAdd -= addCount
+			self:SendItemStackAddedEvent(newStack)
+		end
+		
+		return amountToAdd
+	end
+
+	@ExecSpace("ServerOnly")
+	method boolean RemoveItemAt(integer slotIndex, integer itemCount)
+		if slotIndex < 1 or slotIndex > self.Capacity then
+			log_error("Slot index is not in inventory bounds: " .. slotIndex)
+			return false
+		end
+		
+		if itemCount < 1 then
+			log_error("Item count is less than 1: " .. itemCount)
+			return false
+		end
+		
+		local stack = self.ItemStacks[slotIndex]
+		
+		if stack == nil then
+			log_error("There is no item in this inventory slot.")
+			return false
+		end
+		
+		if stack.Size < itemCount then
+			log_error("Not enough items to remove from the stack.")
+			return false
+		end
+		
+		stack.Size -= itemCount
+		
+		if stack.Size > 0 then
+			self:SendItemStackModifiedEvent(stack)
+		else
+			self.ItemStacks[slotIndex] = nil
+			self:SendItemStackRemovedEvent(stack)
+		end
+		
+		return true
+	end
+
+	@ExecSpace("ServerOnly")
+	method boolean HasSpaceFor(string itemID, integer itemCount)
+		local itemData = _ItemDataService.ItemTable[itemID]
+		
+		if itemData == nil then
+			log_error("Item ID does not exist: " .. itemID)
+			return
+		end
+		
+		if itemCount <= nil then
+			log_error("stack size can't be less than 1: " .. itemID)
+			return
+		end
+		
+		local maxStackSize = itemData.MaxStackSize
+		local amountToRemove = itemCount
+		for i = 1, self.Capacity do
+			if amountToRemove <= 0 then
+				break
+			end
+			local stack = self.ItemStacks[i]
+			if stack == nil then
+				amountToRemove -= maxStackSize
+			elseif stack.ItemID == itemID then
+				amountToRemove -= math.min(maxStackSize - stack.Size, amountToRemove)
+			end
+		end
+		return (amountToRemove <= 0)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void SendInitEvent()
+		local event = InventoryInitEvent()
+		event.ItemStacks = self.ItemStacks
+		self.Entity:SendEvent(event)
+		self:SendInitEventToClient(event, self.Entity.PlayerComponent.UserId)
+	end
+
+	@ExecSpace("Client")
+	method void SendInitEventToClient(InventoryInitEvent event)
+		self.ItemStacks = event.ItemStacks
+		self.Entity:SendEvent(event)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void SendItemStackAddedEvent(ItemStack stack)
+		local event = ItemStackAddedEvent()
+		event.SlotIndex = stack.SlotIndex
+		event.ItemID = stack.ItemID
+		event.ItemCount = stack.Size
+		self.Entity:SendEvent(event)
+		self:SendItemStackAddedEventToClient(event, self.Entity.PlayerComponent.UserId)
+	end
+
+	@ExecSpace("Client")
+	method void SendItemStackAddedEventToClient(ItemStackAddedEvent event)
+		local stack = ItemStack()
+		stack.SlotIndex = event.SlotIndex
+		stack.ItemID = event.ItemID
+		stack.Size = event.ItemCount
+		self.ItemStacks[event.SlotIndex] = stack
+		self.Entity:SendEvent(event)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void SendItemStackModifiedEvent(ItemStack stack)
+		local event = ItemStackModifiedEvent()
+		event.SlotIndex = stack.SlotIndex
+		event.ItemID = stack.ItemID
+		event.ItemCount = stack.Size
+		self.Entity:SendEvent(event)
+		self:SendItemStackModifiedEventToClient(event, self.Entity.PlayerComponent.UserId)
+	end
+
+	@ExecSpace("Client")
+	method void SendItemStackModifiedEventToClient(ItemStackModifiedEvent event)
+		local stack = self.ItemStacks[event.SlotIndex]
+		stack.SlotIndex = event.SlotIndex
+		stack.ItemID = event.ItemID
+		stack.Size = event.ItemCount
+		self.Entity:SendEvent(event)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void SendItemStackRemovedEvent(ItemStack stack)
+		local event = ItemStackRemovedEvent()
+		event.SlotIndex = stack.SlotIndex
+		event.ItemID = stack.ItemID
+		self.Entity:SendEvent(event)
+		self:SendItemStackRemovedEventToClient(event, self.Entity.PlayerComponent.UserId)
+	end
+
+	@ExecSpace("Client")
+	method void SendItemStackRemovedEventToClient(ItemStackRemovedEvent event)
+		self.ItemStacks[event.SlotIndex] = nil
+		self.Entity:SendEvent(event)
+	end
+
+	@EventSender("Service", "UserService")
+	handler HandleUserLeaveEvent(UserLeaveEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: UserService
+		-- Space: Server
+		---------------------------------------------------------
+		local UserId = event.UserId
+		local thisUserId = self.Entity.PlayerComponent.UserId 
+		if thisUserId ~= UserId then
+		    return
+		end
+		
+		-- Save inventory data info when play is over
+		local userDataStorage = _DataStorageService:GetUserDataStorage(thisUserId)
+		if userDataStorage ~= nil then
+		    local saveData = self:Serialize()
+		    userDataStorage:SetAndWait("SimpleInventoryData", saveData)
+		end
+	end
+
+end

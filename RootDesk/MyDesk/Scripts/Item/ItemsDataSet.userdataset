@@ -13,7 +13,7 @@
   "ContentProto": {
     "Use": "Json",
     "Json": {
-      "name": "UserItemDataSet",
+      "name": "ItemsDataSet",
       "id": "b5eba65c-9a2f-4973-9fe8-b48c562db401",
       "serveronly": false,
       "dynamicloading": 0

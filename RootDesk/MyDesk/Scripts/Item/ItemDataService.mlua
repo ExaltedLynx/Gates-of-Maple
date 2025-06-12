@@ -1,0 +1,48 @@
+@Logic
+script ItemDataService extends Logic
+
+	property table ItemTable = {}
+
+	property integer ItemsDataSetRowCount = 0
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		local itemsDataSet = _DataService:GetTable("ItemsDataSet")
+		local rowCount = itemsDataSet:GetRowCount()
+		
+		for i = 1, rowCount do
+			local id = itemsDataSet:GetCell(i, "ID")
+			local itemType = itemsDataSet:GetCell(i, "ItemType")
+			local name = itemsDataSet:GetCell(i, "Name")
+			local iconRUID = itemsDataSet:GetCell(i, "IconRUID")
+			local maxStackSize = tonumber(itemsDataSet:GetCell(i, "MaxStackSize"))
+			local tier = tonumber(itemsDataSet:GetCell(i, "Tier"))
+			local skills = itemsDataSet:GetCell(i, "Skills")
+			local stats = itemsDataSet:GetCell(i, "Stats")
+			
+			local data = ItemData()
+			data.Index = i
+			data.ID = id
+			data.Name = name
+			data.IconRUID = iconRUID 
+			data.MaxStackSize = maxStackSize
+			data.Tier = tier
+			
+			if skills ~= "" then
+				--parse str to table
+			end
+			if stats ~= "" then
+				--parse str to table
+			end
+			
+			if self.ItemTable[id] ~= nil then
+				log_warning("Duplicated Item ID:" .. id)
+			end
+			
+			self.ItemTable[id] = data
+			
+		end
+		self.ItemsDataSetRowCount = rowCount
+	end
+
+end

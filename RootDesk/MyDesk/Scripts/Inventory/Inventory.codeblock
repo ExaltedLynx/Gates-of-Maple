@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://c06e2449-72db-41ed-b003-86c6b4c462b9",
+  "EntryKey": "codeblock://15677f36-1a83-4214-ad6a-06a4e64d90e1",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,10 +22,10 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "c06e2449-72db-41ed-b003-86c6b4c462b9",
+      "Id": "15677f36-1a83-4214-ad6a-06a4e64d90e1",
       "Language": 1,
-      "Name": "Weapon",
-      "Type": 6,
+      "Name": "Inventory",
+      "Type": 1,
       "Source": 0,
       "Target": null
     }

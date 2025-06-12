@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://006fd340-5267-4b4f-bd37-da4d47599f0d",
+  "EntryKey": "codeblock://51a33ec7-04c7-441d-ba30-db81942f1b7a",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,10 +22,10 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "006fd340-5267-4b4f-bd37-da4d47599f0d",
+      "Id": "51a33ec7-04c7-441d-ba30-db81942f1b7a",
       "Language": 1,
-      "Name": "Armor",
-      "Type": 6,
+      "Name": "InventoryInitEvent",
+      "Type": 3,
       "Source": 0,
       "Target": null
     }
