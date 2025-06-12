@@ -1,18 +1,41 @@
 @Component
 script ItemBase extends Component
 
-	@Sync
 	property string Name = ""
 
-	@Sync
+	@HideFromInspector
+	property string ItemID = ""
+
 	@MinValue(1)
 	@MaxValue(9)
 	property integer Tier = 1
 
-	@Sync
+	@HideFromInspector
 	property integer StackSize = 0
 
-	@HideFromInspector
-	property string ItemType = ""
+	@ExecSpace("ServerOnly")
+	method void PickupItem(Inventory inventory)
+		
+		if inventory:HasSpaceFor(self.ItemID, self.StackSize) then
+			local remainingStackSize = inventory:AddItem(self.ItemID, self.StackSize)
+			if remainingStackSize == 0 then
+				self.Entity:Destroy()
+			else
+				self.StackSize = remainingStackSize
+			end
+		end
+	end
+
+	@EventSender("Self")
+	handler HandleTriggerEnterEvent(TriggerEnterEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: TriggerComponent
+		-- Space: Server, Client
+		---------------------------------------------------------
+		local TriggerBodyEntity = event.TriggerBodyEntity
+		if TriggerBodyEntity.Player ~= nil then
+			self:PickupItem(TriggerBodyEntity.Inventory)
+		end
+	end
 
 end

@@ -24,7 +24,7 @@
       "Description": "",
       "Id": "1effd604-74ee-404d-b4e5-a79b3554b7a6",
       "Language": 1,
-      "Name": "UIItemSlot",
+      "Name": "UIInventoryItemSlot",
       "Type": 1,
       "Source": 0,
       "Target": null

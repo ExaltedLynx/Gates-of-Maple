@@ -3,7 +3,7 @@ script ItemData
 
 	property integer Index = 0
 
-	property string ID = ""
+	property string ItemID = ""
 
 	property string ItemType = ""
 

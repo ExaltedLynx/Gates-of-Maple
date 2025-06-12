@@ -5,11 +5,11 @@ script ItemDataService extends Logic
 
 	property integer ItemsDataSetRowCount = 0
 
-	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		local itemsDataSet = _DataService:GetTable("ItemsDataSet")
 		local rowCount = itemsDataSet:GetRowCount()
 		
+		log("Filling ItemTable")
 		for i = 1, rowCount do
 			local id = itemsDataSet:GetCell(i, "ID")
 			local itemType = itemsDataSet:GetCell(i, "ItemType")
@@ -22,7 +22,7 @@ script ItemDataService extends Logic
 			
 			local data = ItemData()
 			data.Index = i
-			data.ID = id
+			data.ItemID = id
 			data.Name = name
 			data.IconRUID = iconRUID 
 			data.MaxStackSize = maxStackSize
@@ -40,9 +40,10 @@ script ItemDataService extends Logic
 			end
 			
 			self.ItemTable[id] = data
-			
+			log(self.ItemTable[id].ItemID)
 		end
 		self.ItemsDataSetRowCount = rowCount
+		log(rowCount)
 	end
 
 end

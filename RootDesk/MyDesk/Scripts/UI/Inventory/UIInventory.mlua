@@ -9,6 +9,8 @@ script UIInventory extends Component
 
 	property string inventoryBtnPath = "/ui/DefaultGroup/RPGButtons/btn_inventory"
 
+	property table SlotList = {}
+
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		self.itemUI =_EntityService:GetEntityByPath(self.Entity.Path .. "/InventoryPanel/Inventory_ScrollView/item_slot")
@@ -34,6 +36,13 @@ script UIInventory extends Component
 		end
 		
 		closeButton:ConnectEvent(ButtonClickEvent, closeFunc)
+		
+		local capacity = _UserService.LocalPlayer.Inventory.Capacity
+		for i = 1, capacity do
+			local itemSlot = _SpawnService:SpawnByEntity(self.itemUI, "Slot", Vector3.zero, self.scrollView)
+			itemSlot.UIInventoryItemSlot:Clear()
+			self.SlotList[i] = itemSlot
+		end
 	end
 
 	@ExecSpace("ClientOnly")
@@ -41,57 +50,59 @@ script UIInventory extends Component
 		self.Entity.Enable = toggle
 	end
 
+	@ExecSpace("ClientOnly")
+	method void SetSlot(integer slotIndex, string itemID, integer itemCount)
+		local slot = self.SlotList[slotIndex]
+		slot.UIInventoryItemSlot:SetData(slotIndex, itemID, itemCount)
+	end
+
+	method void ClearSlot(integer slotIndex)
+		local slot = self.SlotList[slotIndex]
+		slot.UIInventoryItemSlot:Clear()
+	end
+
 	@EventSender("LocalPlayer")
-	handler HandleInventoryItemInitEvent(InventoryItemInitEvent event)
-		-- Parameters
-		local Entity = event.Entity
-		local Items = event.Items
-		--------------------------------------------------------
+	handler HandleInventoryInitEvent(InventoryInitEvent event)
+		local ItemStacks = event.ItemStacks
 		
-		for i, item in pairs(Items) do
-			local itemslot = _SpawnService:SpawnByEntity(self.itemUI, "Item", Vector3.zero, self.scrollView)
-			itemslot.UIItemSlot:SetData(item)
-			self.SlotItems[item.GUID] = itemslot
-		end
-	end
-
-	@EventSender("LocalPlayer")
-	handler HandleInventoryItemAddedEvent(InventoryItemAddedEvent event)
-		-- Parameters
-		local Entity = event.Entity
-		local Items = event.Items
-		--------------------------------------------------------
-		for i, item in pairs(Items) do
-			local itemslot = _SpawnService:SpawnByEntity(self.itemUI, "Item", Vector3.zero, self.scrollView)
-			itemslot.UIItemSlot:SetData(item)
-			self.SlotItems[item.GUID] = itemslot
-		end
-	end
-
-	@EventSender("LocalPlayer")
-	handler HandleInventoryItemRemovedEvent(InventoryItemRemovedEvent event)
-		-- Parameters
-		local Entity = event.Entity
-		local Items = event.Items
-		--------------------------------------------------------
-		for	i,item in pairs(Items) do
-			if self.SlotItems[item.GUID] ~= nil then
-				self.SlotItems[item.GUID]:Destroy()
+		for _, stack in pairs(ItemStacks) do
+			if stack ~= nil then
+				self:SetSlot(stack.SlotIndex, stack.ItemID, stack.Size)
 			end
 		end
 	end
 
 	@EventSender("LocalPlayer")
-	handler HandleInventoryItemModifiedEvent(InventoryItemModifiedEvent event)
-		-- Parameters
-		local Entity = event.Entity
-		local Items = event.Items
-		--------------------------------------------------------
-		for	i,item in pairs(Items) do
-			if self.SlotItems[item.GUID] ~= nil then
-				self.SlotItems[item.GUID].UIItemSlot:SetData(item)
-			end
+	handler HandleItemStackAddedEvent(ItemStackAddedEvent event)
+		local SlotIndex = event.SlotIndex
+		local ItemID = event.ItemID
+		local ItemCount = event.ItemCount
+		
+		if ItemCount > 0 then
+			self:SetSlot(SlotIndex, ItemID, ItemCount)
 		end
+	end
+
+	@EventSender("LocalPlayer")
+	handler HandleItemStackModifiedEvent(ItemStackModifiedEvent event)
+		local SlotIndex = event.SlotIndex
+		local ItemID = event.ItemID
+		local ItemCount = event.ItemCount
+		
+		if ItemCount > 0 then
+			self:SetSlot(SlotIndex, ItemID, ItemCount)
+		else
+			self:ClearSlot(SlotIndex)
+		end
+		
+	end
+
+	@EventSender("LocalPlayer")
+	handler HandleItemStackRemovedEvent(ItemStackRemovedEvent event)
+		local SlotIndex = event.SlotIndex
+		local ItemID = event.ItemID
+		
+		self:ClearSlot(SlotIndex)
 	end
 
 end

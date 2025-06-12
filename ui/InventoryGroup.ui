@@ -1396,7 +1396,7 @@
       {
         "id": "09b55f78-45ff-46c8-bde1-9f13fc708c8e",
         "path": "/ui/InventoryGroup/Inventory/InventoryPanel/Inventory_ScrollView/item_slot",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.UIItemSlot,MOD.Core.ButtonComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.UIInventoryItemSlot,MOD.Core.ButtonComponent",
         "jsonString": {
           "name": "item_slot",
           "path": "/ui/InventoryGroup/Inventory/InventoryPanel/Inventory_ScrollView/item_slot",
@@ -1528,9 +1528,8 @@
               "Enable": true
             },
             {
-              "@type": "script.UIItemSlot",
-              "Enable": true,
-              "itemGUID": ""
+              "@type": "script.UIInventoryItemSlot",
+              "Enable": true
             },
             {
               "@type": "MOD.Core.ButtonComponent",

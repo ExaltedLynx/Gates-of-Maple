@@ -4,6 +4,9 @@ script Inventory extends Component
 	property table ItemStacks = {}
 
 	@Sync
+	property boolean IsInitialized = false
+
+	@Sync
 	property integer Capacity = 32
 
 	@ExecSpace("ServerOnly")
@@ -24,6 +27,7 @@ script Inventory extends Component
 		end
 		
 		self:SendInitEvent()
+		self.IsInitialized = true
 	end
 
 	method void Deserialize(string invDataStr)
@@ -61,6 +65,7 @@ script Inventory extends Component
 
 	@ExecSpace("ServerOnly")
 	method integer AddItem(string itemID, integer itemCount)
+		---@type ItemData
 		local itemData = _ItemDataService.ItemTable[itemID]
 		
 		if itemData == nil then
@@ -81,8 +86,9 @@ script Inventory extends Component
 				break
 			end
 			
-			--ItemStack
+			---@type ItemStack
 			local stack = self.ItemStacks[i]
+			
 			if stack == nil then
 				continue
 			end
@@ -95,7 +101,6 @@ script Inventory extends Component
 			end
 		end
 		
-		--Unneccesary for loop, try to add remaining stack amount into a new slot if space is available, otherwise leave remaining amount in the originating item
 		for i = 1, self.Capacity do
 		    if amountToAdd <= 0 then
 		    	break
@@ -107,6 +112,7 @@ script Inventory extends Component
 		
 		    local addCount = math.min(maxStackSize, amountToAdd)
 		
+			---@type ItemStack
 		    local newStack = ItemStack()
 		    newStack.SlotIndex = i
 		    newStack.ItemID = itemID
@@ -132,6 +138,7 @@ script Inventory extends Component
 			return false
 		end
 		
+		---@type ItemStack
 		local stack = self.ItemStacks[slotIndex]
 		
 		if stack == nil then
@@ -165,7 +172,7 @@ script Inventory extends Component
 			return
 		end
 		
-		if itemCount <= nil then
+		if itemCount <= 0 then
 			log_error("stack size can't be less than 1: " .. itemID)
 			return
 		end
@@ -176,6 +183,8 @@ script Inventory extends Component
 			if amountToRemove <= 0 then
 				break
 			end
+			
+			---@type ItemStack
 			local stack = self.ItemStacks[i]
 			if stack == nil then
 				amountToRemove -= maxStackSize
@@ -232,6 +241,7 @@ script Inventory extends Component
 
 	@ExecSpace("Client")
 	method void SendItemStackModifiedEventToClient(ItemStackModifiedEvent event)
+		---@type ItemStack
 		local stack = self.ItemStacks[event.SlotIndex]
 		stack.SlotIndex = event.SlotIndex
 		stack.ItemID = event.ItemID
@@ -261,8 +271,9 @@ script Inventory extends Component
 		-- Space: Server
 		---------------------------------------------------------
 		local UserId = event.UserId
-		local thisUserId = self.Entity.PlayerComponent.UserId 
-		if thisUserId ~= UserId then
+		local thisUserId = self.Entity.PlayerComponent.UserId
+		local player = self.Entity.Player
+		if thisUserId ~= UserId or player.IsDevMode then
 		    return
 		end
 		
@@ -272,6 +283,23 @@ script Inventory extends Component
 		    local saveData = self:Serialize()
 		    userDataStorage:SetAndWait("SimpleInventoryData", saveData)
 		end
+	end
+
+	@EventSender("Self")
+	handler HandleEntityEndPlayEvent(EntityEndPlayEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: MODEntity
+		-- Space: Server, Client
+		---------------------------------------------------------
+		if event.Entity.Player.IsDevMode then
+			local playerUserID = event.Entity.PlayerComponent.UserId
+			local userDataStorage = _DataStorageService:GetUserDataStorage(playerUserID)
+			if userDataStorage ~= nil then
+			    local saveData = self:Serialize()
+			    userDataStorage:SetAndWait("SimpleInventoryData", saveData)
+			end
+		end
+		
 	end
 
 end

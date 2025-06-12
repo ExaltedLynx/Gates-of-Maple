@@ -69,7 +69,9 @@ script Monster extends Component
 			for i = 1, drop.maxDropAmount, 1 do
 				--Always drops at least one then rolls on the remaining drops
 				if i == 1 or (_UtilLogic:RandomIntegerRange(0, 100) / 100) >= drop.dropChance then
-					_SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(drop.itemID), drop.itemID, worldPos, self.Entity.Parent)
+					local spawnedItem = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(drop.itemID), drop.itemID, worldPos, self.Entity.Parent)
+					spawnedItem.ItemBase.ItemID = drop.itemID
+					spawnedItem.ItemBase.StackSize = 1
 				end
 			end
 		end

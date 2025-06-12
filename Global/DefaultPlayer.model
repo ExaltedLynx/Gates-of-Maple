@@ -23,7 +23,8 @@
         "script.Player",
         "script.PlayerControls",
         "script.YSortComponent",
-        "script.HandleEntityCollision"
+        "script.HandleEntityCollision",
+        "script.Inventory"
       ],
       "Properties": [],
       "Values": [
