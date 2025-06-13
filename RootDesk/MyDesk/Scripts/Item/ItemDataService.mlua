@@ -40,10 +40,8 @@ script ItemDataService extends Logic
 			end
 			
 			self.ItemTable[id] = data
-			log(self.ItemTable[id].ItemID)
 		end
 		self.ItemsDataSetRowCount = rowCount
-		log(rowCount)
 	end
 
 end

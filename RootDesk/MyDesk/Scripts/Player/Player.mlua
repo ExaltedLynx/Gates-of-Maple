@@ -8,7 +8,6 @@ script Player extends Component
 	@Sync
 	property boolean IsDevMode = false
 
-	@ExecSpace("ServerOnly")
 	method void OnInitialize()
 		if Environment:IsMakerPlay() then
 			self.IsDevMode = true

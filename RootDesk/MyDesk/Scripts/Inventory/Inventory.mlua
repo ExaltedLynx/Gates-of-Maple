@@ -28,6 +28,8 @@ script Inventory extends Component
 		
 		self:SendInitEvent()
 		self.IsInitialized = true
+		
+		self._T.userDataStorage = userDataStorage
 	end
 
 	method void Deserialize(string invDataStr)
@@ -196,6 +198,17 @@ script Inventory extends Component
 	end
 
 	@ExecSpace("ServerOnly")
+	method void ClearInventory()
+		for i = 1, self.Capacity, 1 do
+			local stack = self.ItemStacks[i]
+			if stack ~= nil then
+				self.ItemStacks[i] = nil
+				self:SendItemStackRemovedEvent(stack)
+			end
+		end
+	end
+
+	@ExecSpace("ServerOnly")
 	method void SendInitEvent()
 		local event = InventoryInitEvent()
 		event.ItemStacks = self.ItemStacks
@@ -264,6 +277,7 @@ script Inventory extends Component
 		self.Entity:SendEvent(event)
 	end
 
+	@ExecSpace("ServerOnly")
 	@EventSender("Service", "UserService")
 	handler HandleUserLeaveEvent(UserLeaveEvent event)
 		--------------- Native Event Sender Info ----------------
@@ -272,34 +286,16 @@ script Inventory extends Component
 		---------------------------------------------------------
 		local UserId = event.UserId
 		local thisUserId = self.Entity.PlayerComponent.UserId
-		local player = self.Entity.Player
-		if thisUserId ~= UserId or player.IsDevMode then
+		if thisUserId ~= UserId then
 		    return
 		end
 		
 		-- Save inventory data info when play is over
-		local userDataStorage = _DataStorageService:GetUserDataStorage(thisUserId)
-		if userDataStorage ~= nil then
+		if self._T.userDataStorage then
 		    local saveData = self:Serialize()
-		    userDataStorage:SetAndWait("SimpleInventoryData", saveData)
+		    self._T.userDataStorage:SetAndWait("InventoryData", saveData)
 		end
-	end
-
-	@EventSender("Self")
-	handler HandleEntityEndPlayEvent(EntityEndPlayEvent event)
-		--------------- Native Event Sender Info ----------------
-		-- Sender: MODEntity
-		-- Space: Server, Client
-		---------------------------------------------------------
-		if event.Entity.Player.IsDevMode then
-			local playerUserID = event.Entity.PlayerComponent.UserId
-			local userDataStorage = _DataStorageService:GetUserDataStorage(playerUserID)
-			if userDataStorage ~= nil then
-			    local saveData = self:Serialize()
-			    userDataStorage:SetAndWait("SimpleInventoryData", saveData)
-			end
-		end
-		
+		log("Saved player inventory data")
 	end
 
 end

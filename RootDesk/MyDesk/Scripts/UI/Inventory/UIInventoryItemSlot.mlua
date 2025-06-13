@@ -8,10 +8,8 @@ script UIInventoryItemSlot extends Component
 	property integer ItemCount = 0
 
 	method void SetData(integer slotIndex, string itemID, integer itemCount)
-		log(itemID)
 		---@type ItemData
 		local itemData = _ItemDataService.ItemTable[itemID]
-		log(itemData)
 		
 		if itemData == nil then
 			log_error("Item ID error: " .. itemID)
