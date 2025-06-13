@@ -1,13 +1,17 @@
 @Component
 script CraftingStationWindow extends Component
 
-	@ExecSpace("ServerOnly")
+	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
-		--Add button for each crafting station
+		self._T.CraftablesScrollView = self.Entity:GetChildByName("CraftablesScrollView")
+		for craftingStation in _CSDataService.CraftingStationsTable do
+			self:AddButton(craftingStation.ID, craftingStation.Name)
+		end
 	end
 
-	method void AddButton(string craftableName)
-		--spawn button model
+	method void AddButton(integer stationID, string stationName)
+		local button = _SpawnService:SpawnByModelId("CraftingButton", stationName.. "CraftButton", FastVector3(0,0,0), self._T.CraftablesScrollView)
+		button.UICraftingButton:Init(stationID, stationName)
 	end
 
 end

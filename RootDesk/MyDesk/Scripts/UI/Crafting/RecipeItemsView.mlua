@@ -1,6 +1,29 @@
 @Component
 script RecipeItemsView extends Component
 
+	property integer RecipeItemHeight = 100
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		self._T.width = self.Entity.UITransformComponent.RectSize.x
+	end
+
+	method void InitRecipeItemsUI(table recipeItems)
+		self.Entity.UITransformComponent.RectSize = FastVector2(self._T.width, self.RecipeItemHeight * #recipeItems)
+		for i, recipeData in ipairs(recipeItems) do
+			self:AddRecipeItem(recipeData.itemID, recipeData.itemCount, i)
+		end
+		
+	end
+
+	method void AddRecipeItem(string itemID, integer itemCount, integer recipeItemNum)
+		---@type ItemData
+		local itemData = _ItemDataService.ItemTable[itemID]
+		local recipeItem  = _SpawnService:SpawnByModelId("RecipeItem", itemData.Name .. "RecipeItem", FastVector3(140, -(self.RecipeItemHeight * recipeItemNum), 0), self.Entity)
+		recipeItem:GetChildByName("ItemIcon").SpriteGUIRendererComponent.ImageRUID = itemData.IconRUID
+		recipeItem:GetChildByName("ItemAmount").TextComponent.Text = "- " .. itemCount
+	end
+
 	method void ToggleVisibility(boolean toggle)
 		self.Entity.Visible = toggle
 	end

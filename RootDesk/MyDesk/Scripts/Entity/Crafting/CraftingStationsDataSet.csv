@@ -1,0 +1,5 @@
+﻿Name,Tier,Recipe,BuildTime
+Leatherworking Bench,1,"RoughPlank,3,ScrapLeather,3",5
+Anvil,1,"ScrapMetal,6",5
+Artificer Station,1,"RoughPlank,3,SlimeAntenna,3",5
+Forge,1,"ScrapMetal,10,RoughPlank,5",20

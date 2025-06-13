@@ -104,7 +104,7 @@
           "name": "Inventory",
           "path": "/ui/InventoryGroup/Inventory",
           "nameEditable": true,
-          "enable": false,
+          "enable": true,
           "visible": true,
           "localize": true,
           "displayOrder": 0,
@@ -1343,13 +1343,14 @@
             {
               "@type": "MOD.Core.ScrollLayoutGroupComponent",
               "CellSize": {
-                "x": 154.0,
-                "y": 154.0
+                "x": 96.0,
+                "y": 96.0
               },
               "Constraint": 1,
-              "ConstraintCount": 4,
+              "ConstraintCount": 6,
+              "GridChildAlignment": 1,
               "GridSpacing": {
-                "x": 12.0,
+                "x": 10.0,
                 "y": 10.0
               },
               "HorizontalScrollBarDirection": 0,
@@ -1427,20 +1428,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 174.0,
+                "x": 132.0,
                 "y": -20.0
               },
               "OffsetMin": {
-                "x": 20.0,
-                "y": -174.0
+                "x": 36.0,
+                "y": -116.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 154.0,
-                "y": 154.0
+                "x": 96.0,
+                "y": 96.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -1450,12 +1451,12 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 97.0,
-                "y": -97.0
+                "x": 84.0,
+                "y": -68.0
               },
               "Position": {
-                "x": 97.0,
-                "y": -97.0,
+                "x": 84.0,
+                "y": -68.0,
                 "z": 0.0
               },
               "QuaternionRotation": {

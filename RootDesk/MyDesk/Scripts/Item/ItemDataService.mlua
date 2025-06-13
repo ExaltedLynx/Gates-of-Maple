@@ -8,8 +8,7 @@ script ItemDataService extends Logic
 	method void OnBeginPlay()
 		local itemsDataSet = _DataService:GetTable("ItemsDataSet")
 		local rowCount = itemsDataSet:GetRowCount()
-		
-		log("Filling ItemTable")
+		log("Retreiving ItemData from ItemsDataSet")
 		for i = 1, rowCount do
 			local id = itemsDataSet:GetCell(i, "ID")
 			local itemType = itemsDataSet:GetCell(i, "ItemType")

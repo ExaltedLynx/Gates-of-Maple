@@ -4,17 +4,9 @@ script UICraftingButton extends Component
 	@HideFromInspector
 	property RecipeItemsView recipeItemsView = "27335e45-b1ca-4ecb-b04b-d4c110fc68bf"
 
-	@HideFromInspector
-	property TextComponent nameText = nil
-
-	@ExecSpace("ClientOnly")
-	method void OnBeginPlay()
-		self.nameText = self.Entity.TextComponent
-	end
-
-	@ExecSpace("Client")
-	method void SetName(string craftableItemName)
-		self.nameText.Text = craftableItemName
+	method void Init(integer stationID, string stationName)
+		self.Entity.TextComponent.Text = stationName
+		self._T.stationRecipe = _CSDataService.CraftingStationsTable[stationID] 
 	end
 
 	@ExecSpace("ClientOnly")
@@ -38,6 +30,7 @@ script UICraftingButton extends Component
 		---------------------------------------------------------
 		local state = event.state
 		if state == ButtonState.Hover then
+			self.recipeItemsView:InitRecipeItemsUI(self._T.stationRecipe)
 			self.recipeItemsView:ToggleVisibility(true)
 		else
 			self.recipeItemsView:ToggleVisibility(false)

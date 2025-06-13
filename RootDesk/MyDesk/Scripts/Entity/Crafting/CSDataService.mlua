@@ -1,0 +1,33 @@
+@Logic
+script CSDataService extends Logic
+
+	property table CraftingStationsTable = {}
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		local csDataSet = _DataService:GetTable("CraftingStationsDataSet")
+		local rowCount = csDataSet:GetRowCount()
+		log("Retreiving CraftingStationData from CraftingStationsDataSet")
+		for i = 1, rowCount do
+			local ID = i
+			local name = csDataSet:GetCell(i, "Name")
+			local tier = tonumber(csDataSet:GetCell(i, "Tier"))
+			local recipe = self:ParseRecipe(csDataSet:GetCell(i, "Recipe"))
+			local buildTime = tonumber(csDataSet:GetCell(i, "BuildTime"))
+			
+			local csData = CraftingStationData():Init(ID, name, tier, recipe, buildTime)
+			table.insert(self.CraftingStationsTable, csData)
+		end
+	end
+
+	method table ParseRecipe(string recipeStr)
+		local recipeItems = {}
+		local tokens _UtilLogic:Split(recipeStr, ",")
+		for i = 1, #tokens - 1, 2 do
+													  --itemID     itemCount  
+			table.insert(recipeItems, RecipeData():Init(tokens[i], tokens[i+1]))
+		end
+		return recipeItems
+	end
+
+end

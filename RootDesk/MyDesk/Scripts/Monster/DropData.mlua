@@ -8,11 +8,10 @@ script DropData
 	property number dropChance = 0
 
 	method DropData Create(string itemID, number maxDropAmount, number dropChance)
-		local dropData = DropData()
-		dropData.itemID = itemID
-		dropData.maxDropAmount = maxDropAmount
-		dropData.dropChance = dropChance
-		return dropData
+		self.itemID = itemID
+		self.maxDropAmount = maxDropAmount
+		self.dropChance = dropChance
+		return self
 	end
 
 end

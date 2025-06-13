@@ -1,0 +1,14 @@
+@Struct
+script RecipeData
+
+	property string ItemID = ""
+
+	property integer ItemCount = 0
+
+	method RecipeData Init(string itemID, integer itemCount)
+		self.ItemID = itemID
+		self.ItemCount = itemCount
+		return self
+	end
+
+end

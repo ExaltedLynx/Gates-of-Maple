@@ -66,11 +66,13 @@ script Monster extends Component
 	method void OnDestroy()
 		local worldPos = self.Entity.TransformComponent.WorldPosition
 		for _,drop in ipairs(self.DropTable) do
-			for i = 1, drop.maxDropAmount, 1 do
+			---@type DropData
+			local dropData = drop
+			for i = 1, dropData.maxDropAmount, 1 do
 				--Always drops at least one then rolls on the remaining drops
-				if i == 1 or (_UtilLogic:RandomIntegerRange(0, 100) / 100) >= drop.dropChance then
-					local spawnedItem = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(drop.itemID), drop.itemID, worldPos, self.Entity.Parent)
-					spawnedItem.ItemBase.ItemID = drop.itemID
+				if i == 1 or (_UtilLogic:RandomIntegerRange(0, 100) / 100) >= dropData.dropChance then
+					local spawnedItem = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(dropData.itemID), dropData.itemID, worldPos, self.Entity.Parent)
+					spawnedItem.ItemBase.ItemID = dropData.itemID
 					spawnedItem.ItemBase.StackSize = 1
 				end
 			end

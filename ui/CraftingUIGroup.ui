@@ -23,7 +23,7 @@
           "nameEditable": true,
           "enable": true,
           "visible": true,
-          "localize": false,
+          "localize": true,
           "displayOrder": 4,
           "pathConstraints": "//",
           "revision": 1,
@@ -106,7 +106,7 @@
           "nameEditable": true,
           "enable": true,
           "visible": true,
-          "localize": false,
+          "localize": true,
           "displayOrder": 0,
           "pathConstraints": "///",
           "revision": 1,
@@ -130,30 +130,30 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 430.0,
-                "y": -15.0
+                "x": 464.99646,
+                "y": -14.9998779
               },
               "OffsetMin": {
-                "x": 15.0,
-                "y": -790.0
+                "x": 14.9964447,
+                "y": -789.9999
               },
               "Pivot": {
                 "x": 0.0,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 415.0,
+                "x": 450.0,
                 "y": 775.0
               },
               "UIMode": 1,
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 15.0,
-                "y": -15.0
+                "x": 14.9964447,
+                "y": -14.9998779
               },
               "Position": {
-                "x": -945.0,
-                "y": 525.0,
+                "x": -945.00354,
+                "y": 525.0001,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -187,7 +187,7 @@
           "nameEditable": true,
           "enable": true,
           "visible": true,
-          "localize": false,
+          "localize": true,
           "displayOrder": 0,
           "pathConstraints": "////",
           "revision": 0,
@@ -211,11 +211,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 2.5,
+                "x": 0.0,
                 "y": 0.0
               },
               "OffsetMin": {
-                "x": -2.5,
+                "x": 0.0,
                 "y": 0.0
               },
               "Pivot": {
@@ -223,7 +223,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 420.0,
+                "x": 450.0,
                 "y": 775.0
               },
               "UIMode": 1,
@@ -238,7 +238,7 @@
                 "y": 0.0
               },
               "Position": {
-                "x": 207.5,
+                "x": 225.0,
                 "y": -387.5,
                 "z": 0.0
               },
@@ -359,6 +359,155 @@
         }
       },
       {
+        "id": "9d2f6648-6a43-4ccb-9aa8-049f04f36a17",
+        "path": "/ui/CraftingUIGroup/CraftingStationWindow/CraftablesScrollView/CraftingButton",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,script.UICraftingButton,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "CraftingButton",
+          "path": "/ui/CraftingUIGroup/CraftingStationWindow/CraftablesScrollView/CraftingButton",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "407ab896-b376-494c-9df1-083891d1ebfd",
+            "sub_entity_id": null
+          },
+          "modelId": "407ab896-b376-494c-9df1-083891d1ebfd",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 4,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 425.0,
+                "y": -10.0
+              },
+              "OffsetMin": {
+                "x": 25.0,
+                "y": -125.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 400.0,
+                "y": 115.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 225.0,
+                "y": -67.5
+              },
+              "Position": {
+                "x": 225.0,
+                "y": -67.5,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ButtonComponent",
+              "Colors": {
+                "NormalColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "HighlightedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "PressedColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 1.0
+                },
+                "SelectedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "DisabledColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 0.5019608
+                },
+                "ColorMultiplier": 1.0,
+                "FadeDuration": 0.1
+              },
+              "ImageRUIDs": {
+                "HighlightedSprite": null,
+                "PressedSprite": null,
+                "SelectedSprite": null,
+                "DisabledSprite": null
+              },
+              "OverrideSorting": false,
+              "Enable": true
+            },
+            {
+              "@type": "script.UICraftingButton",
+              "Enable": true,
+              "recipeItemsView": {
+                "IsRelative": false,
+                "ComponentId": "27335e45-b1ca-4ecb-b04b-d4c110fc68bf:RecipeItemsView"
+              }
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
         "id": "27335e45-b1ca-4ecb-b04b-d4c110fc68bf",
         "path": "/ui/CraftingUIGroup/CraftingStationWindow/RecipeItemsView",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.RecipeItemsView",
@@ -368,7 +517,7 @@
           "nameEditable": true,
           "enable": true,
           "visible": true,
-          "localize": false,
+          "localize": true,
           "displayOrder": 1,
           "pathConstraints": "////",
           "revision": 1,
@@ -392,11 +541,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 285.0,
+                "x": 280.0,
                 "y": 0.0
               },
               "OffsetMin": {
-                "x": 5.0,
+                "x": 0.0,
                 "y": -100.0
               },
               "Pivot": {
@@ -410,11 +559,11 @@
               "UIMode": 1,
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 5.0,
+                "x": 0.0,
                 "y": 0.0
               },
               "Position": {
-                "x": 420.0,
+                "x": 450.0,
                 "y": 0.0,
                 "z": 0.0
               },
@@ -447,7 +596,7 @@
         }
       },
       {
-        "id": "d255795a-d6a6-4ee2-b927-cffa9ed1f00a",
+        "id": "c2f96fd4-c974-41b5-ada1-719e774e7ced",
         "path": "/ui/CraftingUIGroup/CraftingStationWindow/RecipeItemsView/RecipeItem",
         "componentNames": "MOD.Core.UITransformComponent",
         "jsonString": {
@@ -456,16 +605,16 @@
           "nameEditable": true,
           "enable": true,
           "visible": true,
-          "localize": false,
+          "localize": true,
           "displayOrder": 0,
           "pathConstraints": "/////",
           "revision": 1,
           "origin": {
             "type": "Model",
-            "entry_id": "0f178c97-826b-4713-b9ce-e9a8c59f5d5c",
+            "entry_id": "b9a0a334-46d9-4238-b504-d044d4d6a09e",
             "sub_entity_id": null
           },
-          "modelId": "0f178c97-826b-4713-b9ce-e9a8c59f5d5c",
+          "modelId": "b9a0a334-46d9-4238-b504-d044d4d6a09e",
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
@@ -489,26 +638,21 @@
               },
               "Pivot": {
                 "x": 0.5,
-                "y": 0.5
+                "y": 1.0
               },
               "RectSize": {
                 "x": 280.0,
                 "y": 100.0
               },
               "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -50.0
+                "y": 0.0
               },
               "Position": {
                 "x": 140.0,
-                "y": -50.0,
+                "y": 0.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -517,11 +661,143 @@
                 "z": 0.0,
                 "w": 1.0
               },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "af9bb4fc-0994-4f18-862f-c29e6493fc57",
+        "path": "/ui/CraftingUIGroup/CraftingStationWindow/RecipeItemsView/RecipeItem/ItemIcon",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "ItemIcon",
+          "path": "/ui/CraftingUIGroup/CraftingStationWindow/RecipeItemsView/RecipeItem/ItemIcon",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "//////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "b9a0a334-46d9-4238-b504-d044d4d6a09e",
+            "sub_entity_id": "734e6591-a97e-43ad-8ef6-bc66040ae46b"
+          },
+          "modelId": "734e6591-a97e-43ad-8ef6-bc66040ae46b",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
               },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 84.0,
+                "y": 32.0
+              },
+              "OffsetMin": {
+                "x": 20.0,
+                "y": -32.0
+              },
+              "RectSize": {
+                "x": 64.0,
+                "y": 64.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": -1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "2b83319f-6ed8-4b43-9407-d8041b1e7216",
+        "path": "/ui/CraftingUIGroup/CraftingStationWindow/RecipeItemsView/RecipeItem/ItemAmount",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "ItemAmount",
+          "path": "/ui/CraftingUIGroup/CraftingStationWindow/RecipeItemsView/RecipeItem/ItemAmount",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 1,
+          "pathConstraints": "//////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "b9a0a334-46d9-4238-b504-d044d4d6a09e",
+            "sub_entity_id": "94394a34-708e-4fd7-942c-6c7830f90cab"
+          },
+          "modelId": "94394a34-708e-4fd7-942c-6c7830f90cab",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 137.84465,
+                "y": 49.9999
+              },
+              "OffsetMin": {
+                "x": -48.09345,
+                "y": -50.0001
+              },
+              "RectSize": {
+                "x": 185.9381,
+                "y": 100.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
               "Enable": true
             }
           ],
