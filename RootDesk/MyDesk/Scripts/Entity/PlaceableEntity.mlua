@@ -1,0 +1,24 @@
+@Component
+script PlaceableEntity extends Component
+
+	property boolean isPlaced = false
+
+	@EventSender("Service", "InputService")
+	handler HandleKeyDownEvent(KeyDownEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: InputService
+		-- Space: Client
+		---------------------------------------------------------
+		local key = event.key
+		
+		if not self.isPlaced then
+			if key == KeyboardKey.Mouse0 then
+				--Place entity
+			elseif key == KeyboardKey.Mouse1 then
+				--Cancel placement (Destroy self)
+			end
+		end
+		
+	end
+
+end

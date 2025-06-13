@@ -2,16 +2,16 @@
 script PlayerStats extends Component
 
 	@Sync
-	property number Strength = 0
+	property number Strength = 1
 
 	@Sync
-	property number Dexterity = 0
+	property number Dexterity = 1
 
 	@Sync
-	property number Intellect = 0
+	property number Intellect = 1
 
 	@Sync
-	property number Defense = 0
+	property number Defense = 1
 
 	method void AddToStat(string statType, number amount)
 		if statType == "Strength" then

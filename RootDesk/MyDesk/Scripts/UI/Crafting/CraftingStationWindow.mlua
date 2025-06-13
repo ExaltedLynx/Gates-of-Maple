@@ -1,0 +1,13 @@
+@Component
+script CraftingStationWindow extends Component
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		--Add button for each crafting station
+	end
+
+	method void AddButton(string craftableName)
+		--spawn button model
+	end
+
+end

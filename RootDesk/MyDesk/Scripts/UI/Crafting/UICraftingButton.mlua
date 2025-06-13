@@ -1,0 +1,47 @@
+@Component
+script UICraftingButton extends Component
+
+	@HideFromInspector
+	property RecipeItemsView recipeItemsView = "27335e45-b1ca-4ecb-b04b-d4c110fc68bf"
+
+	@HideFromInspector
+	property TextComponent nameText = nil
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		self.nameText = self.Entity.TextComponent
+	end
+
+	@ExecSpace("Client")
+	method void SetName(string craftableItemName)
+		self.nameText.Text = craftableItemName
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Self")
+	handler HandleButtonClickEvent(ButtonClickEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: ButtonComponent
+		-- Space: Client
+		---------------------------------------------------------
+		--local Entity = event.Entity
+		
+		--Spawn model for chosen crafting station 
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Self")
+	handler HandleButtonStateChangeEvent(ButtonStateChangeEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: ButtonComponent
+		-- Space: Client
+		---------------------------------------------------------
+		local state = event.state
+		if state == ButtonState.Hover then
+			self.recipeItemsView:ToggleVisibility(true)
+		else
+			self.recipeItemsView:ToggleVisibility(false)
+		end 
+	end
+
+end

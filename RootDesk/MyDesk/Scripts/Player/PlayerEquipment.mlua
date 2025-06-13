@@ -1,19 +1,14 @@
 @Component
 script PlayerEquipment extends Component
 
-	@Sync
 	property ArmorItem Helmet = nil
 
-	@Sync
 	property ArmorItem ChestPlate = nil
 
-	@Sync
 	property ArmorItem Leggings = nil
 
-	@Sync
 	property ArmorItem Boots = nil
 
-	@Sync
 	property WeaponItem Weapon = nil
 
 	property any equipmentTypes = nil

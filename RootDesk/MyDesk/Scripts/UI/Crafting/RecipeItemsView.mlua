@@ -1,0 +1,8 @@
+@Component
+script RecipeItemsView extends Component
+
+	method void ToggleVisibility(boolean toggle)
+		self.Entity.Visible = toggle
+	end
+
+end
