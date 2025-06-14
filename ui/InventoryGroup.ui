@@ -83,7 +83,7 @@
             },
             {
               "@type": "MOD.Core.UIGroupComponent",
-              "DefaultShow": true,
+              "DefaultShow": false,
               "GroupOrder": 3,
               "GroupType": 2,
               "Enable": true
@@ -1617,20 +1617,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 77.0,
-                "y": 77.0
+                "x": 48.0,
+                "y": 48.0
               },
               "OffsetMin": {
-                "x": -77.0,
-                "y": -77.0
+                "x": -48.0,
+                "y": -48.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 154.0,
-                "y": 154.0
+                "x": 96.0,
+                "y": 96.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -1782,8 +1782,8 @@
                 "y": 26.0
               },
               "Position": {
-                "x": -51.0,
-                "y": -51.0,
+                "x": -22.0,
+                "y": -22.0,
                 "z": 0.0
               },
               "QuaternionRotation": {

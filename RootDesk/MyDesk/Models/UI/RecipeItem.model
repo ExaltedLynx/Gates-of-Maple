@@ -14,7 +14,7 @@
     "Use": "Json",
     "Json": {
       "Version": 1,
-      "Name": "Model_RecipeItem",
+      "Name": "RecipeItem",
       "BaseModelId": null,
       "Id": "b9a0a334-46d9-4238-b504-d044d4d6a09e",
       "Components": [

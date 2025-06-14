@@ -999,11 +999,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -235.0,
+                "x": -231.618011,
                 "y": -31.5
               },
               "OffsetMin": {
-                "x": -605.0,
+                "x": -731.618042,
                 "y": -114.5
               },
               "Pivot": {
@@ -1011,7 +1011,7 @@
                 "y": 0.5
               },
               "RectSize": {
-                "x": 370.0,
+                "x": 500.0,
                 "y": 83.0
               },
               "UIMode": 1,
@@ -1022,11 +1022,11 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -420.0,
+                "x": -481.618,
                 "y": -73.0
               },
               "Position": {
-                "x": 540.0,
+                "x": 478.382,
                 "y": 467.0,
                 "z": 0.0
               },
@@ -1137,15 +1137,15 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 364.0,
+                "x": 500.0,
                 "y": 41.5
               },
               "OffsetMin": {
-                "x": 284.0,
+                "x": 420.0,
                 "y": -41.5
               },
               "Pivot": {
-                "x": 0.5,
+                "x": 1.0,
                 "y": 0.5
               },
               "RectSize": {
@@ -1160,11 +1160,11 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 324.0,
+                "x": 500.0,
                 "y": 0.0
               },
               "Position": {
-                "x": 139.0,
+                "x": 250.0,
                 "y": 0.0,
                 "z": 0.0
               },
@@ -1302,7 +1302,7 @@
                 "y": 1.0
               },
               "Position": {
-                "x": 6.10351563E-05,
+                "x": -39.99994,
                 "y": 1.0,
                 "z": 0.0
               },
@@ -1413,15 +1413,15 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 174.0,
-                "y": 41.5
+                "x": 500.0,
+                "y": 124.5001
               },
               "OffsetMin": {
-                "x": 94.0,
-                "y": -41.5
+                "x": 420.0,
+                "y": 41.5001
               },
               "Pivot": {
-                "x": 0.5,
+                "x": 1.0,
                 "y": 0.5
               },
               "RectSize": {
@@ -1436,12 +1436,12 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 134.0,
-                "y": 0.0
+                "x": 500.0,
+                "y": 83.0001
               },
               "Position": {
-                "x": -51.0,
-                "y": 0.0,
+                "x": 250.0,
+                "y": 83.0001,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -1578,7 +1578,7 @@
                 "y": 1.0
               },
               "Position": {
-                "x": 6.10351563E-05,
+                "x": -39.99994,
                 "y": 1.0,
                 "z": 0.0
               },
@@ -1689,12 +1689,12 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 81.0,
-                "y": 41.5
+                "x": 399.3641,
+                "y": 124.5001
               },
               "OffsetMin": {
-                "x": 1.0,
-                "y": -41.5
+                "x": 319.3641,
+                "y": 41.5001
               },
               "Pivot": {
                 "x": 0.5,
@@ -1712,12 +1712,12 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 41.0,
-                "y": 0.0
+                "x": 359.3641,
+                "y": 83.0001
               },
               "Position": {
-                "x": -144.0,
-                "y": 0.0,
+                "x": 109.364105,
+                "y": 83.0001,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -1965,11 +1965,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 268.0,
+                "x": 410.0,
                 "y": 41.5
               },
               "OffsetMin": {
-                "x": 188.0,
+                "x": 330.0,
                 "y": -41.5
               },
               "Pivot": {
@@ -1988,11 +1988,11 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 228.0,
+                "x": 370.0,
                 "y": 0.0
               },
               "Position": {
-                "x": 43.0,
+                "x": 120.0,
                 "y": 0.0,
                 "z": 0.0
               },
@@ -2181,6 +2181,283 @@
                 "a": 0.498046875
               },
               "DropShadowDistance": 2.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": true,
+              "Type": 1,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "dfefd1ba-1ea7-4398-af33-0e7d64e9b72c",
+        "path": "/ui/DefaultGroup/RPGButtons/btn_CScrafting",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "btn_CScrafting",
+          "path": "/ui/DefaultGroup/RPGButtons/btn_CScrafting",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 4,
+          "pathConstraints": "////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 1,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 320.0,
+                "y": 41.5
+              },
+              "OffsetMin": {
+                "x": 240.0,
+                "y": -41.5
+              },
+              "Pivot": {
+                "x": 1.0,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 80.0,
+                "y": 83.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 320.0,
+                "y": 0.0
+              },
+              "Position": {
+                "x": 70.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "e363fe71863482e40954b62b58bf4ac8"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 30.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 32.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": true,
+              "Type": 1,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "36357abf-686c-4cbd-875c-89c45b1a564f",
+        "path": "/ui/DefaultGroup/RPGButtons/btn_CScrafting/icon_shop",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "icon_shop",
+          "path": "/ui/DefaultGroup/RPGButtons/btn_CScrafting/icon_shop",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 21.500061,
+                "y": 27.0
+              },
+              "OffsetMin": {
+                "x": -21.499939,
+                "y": -31.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 43.0,
+                "y": 58.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 6.10351563E-05,
+                "y": -2.0
+              },
+              "Position": {
+                "x": -39.99994,
+                "y": -2.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "52e384eb9a613864ca5fb683e506c440"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "MapLayer0",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 30.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 32.0,
               "FillAmount": 1.0,
               "FillCenter": true,
               "FillClockWise": true,

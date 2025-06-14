@@ -3,7 +3,6 @@ script CSDataService extends Logic
 
 	property table CraftingStationsTable = {}
 
-	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		local csDataSet = _DataService:GetTable("CraftingStationsDataSet")
 		local rowCount = csDataSet:GetRowCount()
@@ -22,10 +21,12 @@ script CSDataService extends Logic
 
 	method table ParseRecipe(string recipeStr)
 		local recipeItems = {}
-		local tokens _UtilLogic:Split(recipeStr, ",")
+		local tokens = _UtilLogic:Split(recipeStr, ",")
 		for i = 1, #tokens - 1, 2 do
-													  --itemID     itemCount  
-			table.insert(recipeItems, RecipeData():Init(tokens[i], tokens[i+1]))
+											   --itemID              itemCount
+			local recipeData = RecipeData():Init(tokens[i], tonumber(tokens[i+1]))
+			--log("RecipeData: " .. recipeData.ItemID .. " " .. recipeData.ItemCount)
+			table.insert(recipeItems, recipeData)
 		end
 		return recipeItems
 	end

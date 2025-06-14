@@ -4,9 +4,10 @@ script UICraftingButton extends Component
 	@HideFromInspector
 	property RecipeItemsView recipeItemsView = "27335e45-b1ca-4ecb-b04b-d4c110fc68bf"
 
+	@ExecSpace("ClientOnly")
 	method void Init(integer stationID, string stationName)
 		self.Entity.TextComponent.Text = stationName
-		self._T.stationRecipe = _CSDataService.CraftingStationsTable[stationID] 
+		self._T.stationRecipe = _CSDataService.CraftingStationsTable[stationID].Recipe
 	end
 
 	@ExecSpace("ClientOnly")

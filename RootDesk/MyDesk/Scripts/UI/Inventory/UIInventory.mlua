@@ -43,8 +43,6 @@ script UIInventory extends Component
 			itemSlot.UIInventoryItemSlot:Clear()
 			self.SlotList[i] = itemSlot
 		end
-		
-		self:ToggleInventory(false)
 	end
 
 	@ExecSpace("ClientOnly")

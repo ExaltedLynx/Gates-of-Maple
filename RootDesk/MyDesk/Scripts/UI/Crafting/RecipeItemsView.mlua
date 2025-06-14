@@ -8,24 +8,34 @@ script RecipeItemsView extends Component
 		self._T.width = self.Entity.UITransformComponent.RectSize.x
 	end
 
+	@ExecSpace("ClientOnly")
 	method void InitRecipeItemsUI(table recipeItems)
 		self.Entity.UITransformComponent.RectSize = FastVector2(self._T.width, self.RecipeItemHeight * #recipeItems)
+		self._T.recipeItemsUI = {}
 		for i, recipeData in ipairs(recipeItems) do
-			self:AddRecipeItem(recipeData.itemID, recipeData.itemCount, i)
+			self:AddRecipeItem(recipeData.ItemID, recipeData.ItemCount, i)
 		end
 		
 	end
 
+	@ExecSpace("ClientOnly")
 	method void AddRecipeItem(string itemID, integer itemCount, integer recipeItemNum)
 		---@type ItemData
 		local itemData = _ItemDataService.ItemTable[itemID]
-		local recipeItem  = _SpawnService:SpawnByModelId("RecipeItem", itemData.Name .. "RecipeItem", FastVector3(140, -(self.RecipeItemHeight * recipeItemNum), 0), self.Entity)
+		local recipeItem  = _SpawnService:SpawnByModelId("model://b9a0a334-46d9-4238-b504-d044d4d6a09e", itemData.Name .. "RecipeItem", FastVector3(140, -(self.RecipeItemHeight * (recipeItemNum - 1)), 0), self.Entity)
 		recipeItem:GetChildByName("ItemIcon").SpriteGUIRendererComponent.ImageRUID = itemData.IconRUID
-		recipeItem:GetChildByName("ItemAmount").TextComponent.Text = "- " .. itemCount
+		recipeItem:GetChildByName("ItemAmount").TextComponent.Text = "x" .. itemCount
+		self._T.recipeItemsUI[recipeItemNum] = recipeItem
 	end
 
+	@ExecSpace("ClientOnly")
 	method void ToggleVisibility(boolean toggle)
 		self.Entity.Visible = toggle
+		if toggle == false then
+			for _,childEntity in ipairs(self._T.recipeItemsUI) do
+				_EntityService:Destroy(childEntity)
+			end
+		end
 	end
 
 end

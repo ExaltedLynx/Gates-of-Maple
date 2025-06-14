@@ -4,7 +4,10 @@ script PlayerControls extends Component
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		local playerController = self.Entity.PlayerControllerComponent
+		--Remove base attack
 		--playerController:RemoveActionKey(KeyboardKey.LeftControl)
+		--Remove Sit key
+		playerController:RemoveActionKey(KeyboardKey.C)
 	end
 
 end
