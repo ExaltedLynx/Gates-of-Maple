@@ -7,6 +7,13 @@ script ItemStack
 
 	property integer Size = 0
 
+	method ItemStack Init(integer slotIndex, string itemID, integer size)
+		self.SlotIndex = slotIndex
+		self.ItemID = itemID
+		self.Size = size
+		return self
+	end
+
 	method table ToTable()
 		return { SlotIndex = self.SlotIndex, ItemID = self.ItemID, Size = self.Size}
 	end

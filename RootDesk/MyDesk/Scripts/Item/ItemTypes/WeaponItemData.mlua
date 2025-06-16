@@ -1,0 +1,12 @@
+@Struct
+script WeaponItemData extends EquipmentItemData
+
+	property SyncTable<PlayerSkill> Skills
+
+	method WeaponItemData InitWeapon(ItemData itemData, SyncTable<PlayerSkill> skills, integer equipmentType)
+		__base:InitFromItemData(itemData, equipmentType)
+		table.initialize(self.Skills, skills)
+		return self
+	end
+
+end

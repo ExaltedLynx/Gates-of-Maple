@@ -1,5 +1,5 @@
-@Struct
-script EquipmentTypeEnum
+@Logic
+script EquipmentTypesEnum extends Logic
 
 	property integer Helmet = 0
 
@@ -13,8 +13,6 @@ script EquipmentTypeEnum
 
 	property integer Dagger = 5
 
-	property integer Bow = 6
-
-	property integer Wand = 7
+	property integer Wand = 6
 
 end

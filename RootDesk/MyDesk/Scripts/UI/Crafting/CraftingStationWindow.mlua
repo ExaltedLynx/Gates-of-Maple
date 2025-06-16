@@ -1,11 +1,25 @@
 @Component
 script CraftingStationWindow extends Component
 
+	@HideFromInspector
+	property Entity buildButton = "dfefd1ba-1ea7-4398-af33-0e7d64e9b72c"
+
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		self._T.CraftablesScrollView = self.Entity:GetChildByName("CraftablesScrollView")
 		for _, craftingStation in ipairs(_CSDataService.CraftingStationsTable) do
 			self:AddButton(craftingStation.ID, craftingStation.Name)
+		end
+		
+		if self.buildButton ~= nil then
+			
+			local toggleEnableFunc = function()
+				self.Entity.Parent:SetEnable(not self.Entity.Parent.Enable)
+			end
+			if self.buildButton.ButtonComponent == nil then
+				self.buildButton:AddComponent("MOD.Core.ButtonComponent")
+			end
+			self.buildButton:ConnectEvent(ButtonClickEvent, toggleEnableFunc)
 		end
 	end
 

@@ -5,14 +5,7 @@ script Player extends Component
 	@HideFromInspector
 	property boolean IsInsideGate = false
 
-	@Sync
 	property boolean IsDevMode = false
-
-	method void OnInitialize()
-		if Environment:IsMakerPlay() then
-			self.IsDevMode = true
-		end
-	end
 
 	@ExecSpace("ServerOnly")
 	method void OnMapEnter(Entity enteredMap)
@@ -25,6 +18,11 @@ script Player extends Component
 			self.Entity.MovementComponent.InputSpeed = 1.1
 			self.Entity:RemoveComponent(HandleEntityCollision)
 		end 
+	end
+
+	@ExecSpace("Multicast")
+	method void ToggleDevMode(boolean toggle)
+		self.IsDevMode = toggle
 	end
 
 end

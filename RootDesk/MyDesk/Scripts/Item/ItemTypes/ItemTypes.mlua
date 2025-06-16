@@ -20,4 +20,8 @@ script ItemTypes extends Logic
 		return self._T.enumStrings[value]
 	end
 
+	method number FromString(string itemType)
+		return self._T.enumStrings[itemType]
+	end
+
 end

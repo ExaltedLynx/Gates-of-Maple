@@ -1,0 +1,12 @@
+@Struct
+script ArmorItemData extends EquipmentItemData
+
+	property table Stats = {}
+
+	method ArmorItemData InitArmor(ItemData itemData, table stats, integer equipmentType)
+		__base:InitFromItemData(itemData, equipmentType)
+		self.Stats = stats
+		return self
+	end
+
+end

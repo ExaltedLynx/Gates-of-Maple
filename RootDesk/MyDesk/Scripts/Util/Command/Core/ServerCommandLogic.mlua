@@ -6,6 +6,7 @@ script ServerCommandLogic extends Logic
 		
 		temp["test"] = self:GetTestActions()
 		temp["inventory"] = self:GetInventoryCommands()
+		temp["dev"] = self:GetDevCommands() 
 		
 		return temp
 	end
@@ -39,6 +40,28 @@ script ServerCommandLogic extends Logic
 					local player = _UserService:GetUserEntityByUserId(userId)
 					player.Inventory:ClearInventory()
 					log(string.format("Cleared inventory for %s", player.PlayerComponent.Nickname))
+				end
+			}
+		}
+		return actions
+	end
+
+	method table GetDevCommands()
+		local actions = {
+			["enable"] = {
+				["desc"] = "Enables developer mode",
+				["func"] = function(userId)
+					local player = _UserService:GetUserEntityByUserId(userId)
+					player.Player:ToggleDevMode(true)
+					log(string.format("Set %s to developer mode", player.PlayerComponent.Nickname))
+				end
+			},
+			["disable"] = {
+				["desc"] = "Disables developer mode",
+				["func"] = function(userId)
+					local player = _UserService:GetUserEntityByUserId(userId)
+					player.Player:ToggleDevMode(false)
+					log(string.format("Disabled developer mode for %s", player.PlayerComponent.Nickname))
 				end
 			}
 		}

@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://064d734a-e6d3-4bb0-a9fb-beba74f93e3d",
+  "EntryKey": "codeblock://3c0a2b30-374f-4a8e-94a0-d0fc44148161",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,10 +22,10 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "064d734a-e6d3-4bb0-a9fb-beba74f93e3d",
+      "Id": "3c0a2b30-374f-4a8e-94a0-d0fc44148161",
       "Language": 1,
-      "Name": "EquipmentTypeEnum",
-      "Type": 9,
+      "Name": "HeldItemModifiedEvent",
+      "Type": 3,
       "Source": 0,
       "Target": null
     }

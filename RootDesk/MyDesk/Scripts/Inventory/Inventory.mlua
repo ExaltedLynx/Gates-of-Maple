@@ -9,6 +9,8 @@ script Inventory extends Component
 	@Sync
 	property integer Capacity = 32
 
+	property InventoryUIRef inventoryUI = "b46353dd-cee4-4399-905e-73ac8ddf282c"
+
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		--Load player inventory from data storage
@@ -30,6 +32,7 @@ script Inventory extends Component
 		self.IsInitialized = true
 		
 		self._T.userDataStorage = userDataStorage
+		log(self.inventoryUI)
 	end
 
 	method void Deserialize(string invDataStr)
@@ -197,6 +200,67 @@ script Inventory extends Component
 		return (amountToRemove <= 0)
 	end
 
+	@ExecSpace("Server")
+	method void HandlePlaceHeldItem(integer slotIndex)
+		---@type ItemStack
+		local heldItemStack = self.inventoryUI:GetPlayerHeldItem()
+		
+		if self.ItemStacks[slotIndex] == nil then
+			
+			--Place held item into clicked slot
+			heldItemStack.SlotIndex = slotIndex
+			self.ItemStacks[slotIndex] = heldItemStack
+			self:SendItemStackModifiedEvent(self.ItemStacks[slotIndex])
+			
+		else --Slot is not empty
+			---@type ItemStack
+			local clickedItemStack = self.ItemStacks[slotIndex]
+			---@type ItemData
+			local itemData = _ItemDataService.ItemTable[clickedItemStack.ItemID] --TODO add maxStackSize property to ItemStack
+			
+			if heldItemStack.ItemID == clickedItemStack.ItemID and itemData.MaxStackSize > 1 then --Items match and thier max stack size is greater than 1
+				
+				--Transfer items from the held item into the clicked item up to it's max stack size
+				local transferAmount = math.min(heldItemStack.Size, itemData.MaxStackSize - clickedItemStack.Size)
+				clickedItemStack.Size += transferAmount
+				heldItemStack.Size -= transferAmount
+				
+				--if held item becomes empty remove it from the inventory and clear the player's held item
+				if heldItemStack.Size == 0 then
+					self.ItemStacks[heldItemStack.SlotIndex] = nil
+					self:SendItemStackRemovedEvent(heldItemStack)
+					self.inventoryUI:ClearPlayerHeldItem()
+				end
+				
+			else --Items don't match
+				
+				--Set the new held item to the clicked slot's item
+				clickedItemStack.SlotIndex = -1
+				self.inventoryUI:SetPlayerHeldItem(slotIndex)
+				
+				--Remove held item from it's old slot and place it into the clicked slot
+				self.ItemStacks[heldItemStack.SlotIndex] = nil
+				self:SendItemStackRemovedEvent(heldItemStack)
+				heldItemStack.SlotIndex = slotIndex
+				self.ItemStacks[slotIndex] = heldItemStack
+				self:SendItemStackModifiedEvent(self.ItemStacks[slotIndex])
+			end
+		end
+		
+		
+	end
+
+	@ExecSpace("Server")
+	method void ReturnHeldItemToInventory()
+		---@type ItemStack
+		local heldItemStack = self.inventoryUI.GetPlayerHeldItem()
+		if heldItemStack.SlotIndex == -1 then
+			self:AddItem(heldItemStack.ItemID, heldItemStack.Size)
+		else
+			self:InsertItemAt(heldItemStack, heldItemStack.SlotIndex)
+		end
+	end
+
 	@ExecSpace("ServerOnly")
 	method void ClearInventory()
 		for i = 1, self.Capacity, 1 do
@@ -275,6 +339,13 @@ script Inventory extends Component
 	method void SendItemStackRemovedEventToClient(ItemStackRemovedEvent event)
 		self.ItemStacks[event.SlotIndex] = nil
 		self.Entity:SendEvent(event)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void InsertItemAt(ItemStack stackToInsert, integer slotIndex)
+		stackToInsert.SlotIndex = slotIndex
+		self.ItemStacks[slotIndex] = stackToInsert
+		self:SendItemStackAddedEvent(stackToInsert)
 	end
 
 	@ExecSpace("ServerOnly")

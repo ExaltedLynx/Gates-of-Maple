@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "sprite://e3c51e642bcb4c1d81faa77c496a4656",
+  "ContentType": "x-mod/sprite",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "upload_keyname": "92/a5/92a57ab4c7d44acab29466c6c6c83580/sprite/e3c51e642bcb4c1d81faa77c496a4656/638854694774066383",
+      "upload_hash": "99132528A8DAFE8C195E06CCC0B71A645EE752513DC511D70324F671CDA0FA80",
+      "name": "BuildIcon",
+      "resource_guid": "e3c51e642bcb4c1d81faa77c496a4656",
+      "resource_version": "684cf06d2f4e5d6b73240cdc"
+    }
+  }
+}

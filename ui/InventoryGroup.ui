@@ -99,7 +99,7 @@
       {
         "id": "b46353dd-cee4-4399-905e-73ac8ddf282c",
         "path": "/ui/InventoryGroup/Inventory",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.UIInventory",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.InventoryUI",
         "jsonString": {
           "name": "Inventory",
           "path": "/ui/InventoryGroup/Inventory",
@@ -231,7 +231,7 @@
               "Enable": true
             },
             {
-              "@type": "script.UIInventory",
+              "@type": "script.InventoryUI",
               "Enable": true
             }
           ],
@@ -410,19 +410,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -9.0,
-                "y": -5.0
+                "x": -9.00097,
+                "y": -4.99990845
               },
               "OffsetMin": {
-                "x": 9.0,
-                "y": -112.0
+                "x": 8.065986,
+                "y": -111.999908
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 699.0,
+                "x": 699.933044,
                 "y": 107.0
               },
               "UIMode": 1,
@@ -433,12 +433,12 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
-                "y": -5.0
+                "x": -0.4674917,
+                "y": -4.99990845
               },
               "Position": {
-                "x": 0.0,
-                "y": 510.5,
+                "x": -0.467498779,
+                "y": 510.5001,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -1397,7 +1397,7 @@
       {
         "id": "09b55f78-45ff-46c8-bde1-9f13fc708c8e",
         "path": "/ui/InventoryGroup/Inventory/InventoryPanel/Inventory_ScrollView/item_slot",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.UIInventoryItemSlot,MOD.Core.ButtonComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.InventoryItemSlotUI,MOD.Core.ButtonComponent",
         "jsonString": {
           "name": "item_slot",
           "path": "/ui/InventoryGroup/Inventory/InventoryPanel/Inventory_ScrollView/item_slot",
@@ -1529,7 +1529,7 @@
               "Enable": true
             },
             {
-              "@type": "script.UIInventoryItemSlot",
+              "@type": "script.InventoryItemSlotUI",
               "Enable": true
             },
             {
@@ -2222,6 +2222,272 @@
               "KeyCode": 0,
               "OverrideSorting": false,
               "Transition": 1,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "3a581150-e2b7-48c3-afe3-fb30b5d590ee",
+        "path": "/ui/InventoryGroup/PlayerHeldItem",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.PlayerHeldItemUI",
+        "jsonString": {
+          "name": "PlayerHeldItem",
+          "path": "/ui/InventoryGroup/PlayerHeldItem",
+          "nameEditable": true,
+          "enable": false,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 1,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uisprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": -352.0,
+                "y": 398.0
+              },
+              "OffsetMin": {
+                "x": -448.0,
+                "y": 302.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 96.0,
+                "y": 96.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": -400.0,
+                "y": 350.0
+              },
+              "Position": {
+                "x": -400.0,
+                "y": 350.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "RaycastTarget": false,
+              "Enable": true
+            },
+            {
+              "@type": "script.PlayerHeldItemUI",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "16cf940c-232c-45e4-b563-90401d550141",
+        "path": "/ui/InventoryGroup/PlayerHeldItem/HeldItemCount",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "HeldItemCount",
+          "path": "/ui/InventoryGroup/PlayerHeldItem/HeldItemCount",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 7,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 20.0,
+                "y": 20.0
+              },
+              "OffsetMin": {
+                "x": -20.0,
+                "y": -20.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 40.0,
+                "y": 40.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Position": {
+                "x": -48.0,
+                "y": -48.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "ef10e046811ace04db1ab45ae6077d4e"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 0.152941182,
+                "g": 0.152941182,
+                "b": 0.152941182,
+                "a": 0.8
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 30.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 32.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": true,
+              "Type": 1,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Alignment": 4,
+              "Bold": false,
+              "DropShadow": false,
+              "DropShadowAngle": 30.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 32.0,
+              "Font": 0,
+              "FontColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FontSize": 30,
+              "MaxSize": 40,
+              "MinSize": 10,
+              "OutlineColor": {
+                "r": 0.7,
+                "g": 0.7,
+                "b": 0.7,
+                "a": 1.0
+              },
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "Overflow": 0,
+              "OverrideSorting": false,
+              "Padding": {
+                "left": 0,
+                "right": 0,
+                "top": 0,
+                "bottom": 0
+              },
+              "SizeFit": false,
+              "Text": "0",
+              "UseOutLine": false,
               "Enable": true
             }
           ],

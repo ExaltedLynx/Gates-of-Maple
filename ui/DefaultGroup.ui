@@ -1126,6 +1126,7 @@
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 2,
               "AlignmentOption": 1,
               "AnchorsMax": {
                 "x": 0.0,
@@ -1402,6 +1403,7 @@
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 2,
               "AlignmentOption": 1,
               "AnchorsMax": {
                 "x": 0.0,
@@ -1678,6 +1680,7 @@
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 2,
               "AlignmentOption": 1,
               "AnchorsMax": {
                 "x": 0.0,
@@ -1954,6 +1957,7 @@
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 2,
               "AlignmentOption": 1,
               "AnchorsMax": {
                 "x": 0.0,
@@ -2230,6 +2234,7 @@
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 2,
               "AlignmentOption": 1,
               "AnchorsMax": {
                 "x": 0.0,
@@ -2379,20 +2384,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 21.500061,
-                "y": 27.0
+                "x": 35.00006,
+                "y": 33.0
               },
               "OffsetMin": {
-                "x": -21.499939,
-                "y": -31.0
+                "x": -34.99994,
+                "y": -37.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 43.0,
-                "y": 58.0
+                "x": 70.0,
+                "y": 70.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -2428,7 +2433,7 @@
               "AnimClipPlayType": 0,
               "EndFrameIndex": 2147483647,
               "ImageRUID": {
-                "DataId": "52e384eb9a613864ca5fb683e506c440"
+                "DataId": "e3c51e642bcb4c1d81faa77c496a4656"
               },
               "LocalPosition": {
                 "x": 0.0,
@@ -2440,7 +2445,7 @@
               },
               "OverrideSorting": false,
               "PlayRate": 1.0,
-              "PreserveSprite": 0,
+              "PreserveSprite": 1,
               "SortingLayer": "MapLayer0",
               "StartFrameIndex": 0,
               "Color": {
@@ -2477,7 +2482,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": true
             }
           ],

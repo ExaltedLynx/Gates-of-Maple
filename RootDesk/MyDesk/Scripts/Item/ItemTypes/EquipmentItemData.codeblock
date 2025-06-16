@@ -1,0 +1,33 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "codeblock://81bd5532-6af5-4db3-8b5b-a0a75a63d92a",
+  "ContentType": "x-mod/codeblock",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "CoreVersion": {
+        "Major": 0,
+        "Minor": 2
+      },
+      "ScriptVersion": {
+        "Major": 1,
+        "Minor": 1
+      },
+      "Description": "",
+      "Id": "81bd5532-6af5-4db3-8b5b-a0a75a63d92a",
+      "Language": 1,
+      "Name": "EquipmentItemData",
+      "Type": 9,
+      "Source": 0,
+      "Target": "codeblock://28cb4203-11b8-4ff4-875c-31243ec6f764"
+    }
+  }
+}

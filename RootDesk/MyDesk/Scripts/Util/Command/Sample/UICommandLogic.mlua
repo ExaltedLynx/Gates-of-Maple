@@ -424,6 +424,10 @@ script UICommandLogic extends Logic
 	@ExecSpace("ClientOnly")
 	@EventSender("Service", "InputService")
 	handler HandleKeyDownEvent(KeyDownEvent event)
+		if not _UserService.LocalPlayer.Player.IsDevMode then
+			return
+		end
+		
 		local key = event.key
 		if key == KeyboardKey.Backslash then
 			self:RequestShowUI()

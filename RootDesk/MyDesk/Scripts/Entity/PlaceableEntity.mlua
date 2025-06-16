@@ -1,6 +1,7 @@
 @Component
 script PlaceableEntity extends Component
 
+	@HideFromInspector
 	property boolean isPlaced = false
 
 	@EventSender("Service", "InputService")

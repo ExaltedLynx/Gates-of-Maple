@@ -1,0 +1,11 @@
+@Struct
+script EquipmentItemData extends ItemData
+
+	property integer EquipmentType = 0
+
+	method void InitFromItemData(ItemData itemData, integer equipmentType)
+		__base:Init(itemData.Index, itemData.ItemID, itemData.ItemType, itemData.Name, itemData.IconRUID, itemData.MaxStackSize, itemData.Tier)
+		self.EquipmentType = equipmentType
+	end
+
+end

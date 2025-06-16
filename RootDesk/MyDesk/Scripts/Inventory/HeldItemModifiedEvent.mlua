@@ -1,0 +1,10 @@
+@Event
+script HeldItemModifiedEvent extends EventType
+
+	property number SlotIndex = 0
+
+	property string ItemID = ""
+
+	property number StackSize = 0
+
+end

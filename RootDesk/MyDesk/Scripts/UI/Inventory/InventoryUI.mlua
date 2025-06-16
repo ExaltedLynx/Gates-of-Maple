@@ -1,5 +1,5 @@
 @Component
-script UIInventory extends Component
+script InventoryUI extends Component
 
 	property Entity itemUI = nil
 
@@ -11,6 +11,8 @@ script UIInventory extends Component
 
 	property table SlotList = {}
 
+	property PlayerHeldItemUI playerHeldItemUI = "3a581150-e2b7-48c3-afe3-fb30b5d590ee"
+
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		self.itemUI =_EntityService:GetEntityByPath(self.Entity.Path .. "/InventoryPanel/Inventory_ScrollView/item_slot")
@@ -21,7 +23,7 @@ script UIInventory extends Component
 		local inventoryButton = _EntityService:GetEntityByPath(self.inventoryBtnPath)
 		if inventoryButton ~= nil then
 			local openFunc = function()
-				self.Entity.Enable = true
+				self:ToggleInventory(true)
 			end
 			if inventoryButton.ButtonComponent == nil then
 				inventoryButton:AddComponent("MOD.Core.ButtonComponent")
@@ -32,7 +34,7 @@ script UIInventory extends Component
 		
 		local closeButton = _EntityService:GetEntityByPath(self.Entity.Path .. "/InventoryPanel/CloseButton")
 		local closeFunc = function()
-			self.Entity.Enable = false
+			self:ToggleInventory(false)
 		end
 		
 		closeButton:ConnectEvent(ButtonClickEvent, closeFunc)
@@ -40,25 +42,63 @@ script UIInventory extends Component
 		local capacity = _UserService.LocalPlayer.Inventory.Capacity
 		for i = 1, capacity do
 			local itemSlot = _SpawnService:SpawnByEntity(self.itemUI, "Slot", Vector3.zero, self.scrollView)
-			itemSlot.UIInventoryItemSlot:Clear()
+			itemSlot.InventoryItemSlotUI:Clear()
 			self.SlotList[i] = itemSlot
 		end
+		
+		self._T.playerHeldItem = nil
 	end
 
 	@ExecSpace("ClientOnly")
 	method void ToggleInventory(boolean toggle)
-		self.Entity.Enable = toggle
+		self.Entity:SetEnable(toggle)
+		if toggle == false and self._T.playerHeldItem ~= nil then
+			_UserService.LocalPlayer.Inventory:ReturnHeldItemToInventory()
+			self:ClearPlayerHeldItem()
+		end
 	end
 
 	@ExecSpace("ClientOnly")
 	method void SetSlot(integer slotIndex, string itemID, integer itemCount)
+		---@type Entity
 		local slot = self.SlotList[slotIndex]
-		slot.UIInventoryItemSlot:SetData(slotIndex, itemID, itemCount)
+		slot.InventoryItemSlotUI:SetData(slotIndex, itemID, itemCount)
 	end
 
+	@ExecSpace("ClientOnly")
 	method void ClearSlot(integer slotIndex)
 		local slot = self.SlotList[slotIndex]
 		slot.UIInventoryItemSlot:Clear()
+	end
+
+	@ExecSpace("Client")
+	method void SetPlayerHeldItem(integer slotIndex)
+		self._T.playerHeldItem = _UserService.LocalPlayer.Inventory.ItemStacks[slotIndex]
+		self.playerHeldItemUI.Entity:SetEnable(true)
+		---@type ItemData
+		local itemData = _ItemDataService.ItemTable[self._T.playerHeldItem.ItemID]
+		self.playerHeldItemUI:InitHeldItemUI(itemData.IconRUID, self._T.playerHeldItem.Size)
+	end
+
+	@ExecSpace("Client")
+	method ItemStack GetPlayerHeldItem()
+		return self._T.playerHeldItem
+	end
+
+	@ExecSpace("Client")
+	method void ClearPlayerHeldItem()
+		self._T.playerHeldItem = nil
+		self.playerHeldItemUI.Entity:SetEnable(false)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SendHeldItemModifiedEvent(ItemStack heldItem)
+		
+	end
+
+	@ExecSpace("Server")
+	method void SendHeldItemModifiedEventToServer(HeldItemModifiedEvent event)
+		
 	end
 
 	@EventSender("LocalPlayer")
@@ -78,6 +118,7 @@ script UIInventory extends Component
 		local ItemID = event.ItemID
 		local ItemCount = event.ItemCount
 		
+		log("test")
 		if ItemCount > 0 then
 			self:SetSlot(SlotIndex, ItemID, ItemCount)
 		end

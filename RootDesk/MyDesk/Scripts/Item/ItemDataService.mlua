@@ -16,22 +16,18 @@ script ItemDataService extends Logic
 			local iconRUID = itemsDataSet:GetCell(i, "IconRUID")
 			local maxStackSize = tonumber(itemsDataSet:GetCell(i, "MaxStackSize"))
 			local tier = tonumber(itemsDataSet:GetCell(i, "Tier"))
+			local equipmentType = tonumber(itemsDataSet:GetCell(i, "EquipmentType"))
 			local skills = itemsDataSet:GetCell(i, "Skills")
 			local stats = itemsDataSet:GetCell(i, "Stats")
 			
-			local data = ItemData()
-			data.Index = i
-			data.ItemID = id
-			data.Name = name
-			data.IconRUID = iconRUID 
-			data.MaxStackSize = maxStackSize
-			data.Tier = tier
+			local data = ItemData():Init(i, id, itemType, name, iconRUID, maxStackSize, tier)
 			
 			if skills ~= "" then
 				--parse str to table
+				--data = WeaponItemData():InitWeapon(data, skills, equipmentType)
 			end
 			if stats ~= "" then
-				--parse str to table
+				data = ArmorItemData():InitArmor(data, self:ParseArmorStats(stats), equipmentType)
 			end
 			
 			if self.ItemTable[id] ~= nil then
@@ -41,6 +37,15 @@ script ItemDataService extends Logic
 			self.ItemTable[id] = data
 		end
 		self.ItemsDataSetRowCount = rowCount
+	end
+
+	method void ParseWeaponSkills(string weaponSkillsStr)
+		
+	end
+
+	method table ParseArmorStats(string armorStatsStr)
+		local statsTable = _UtilLogic:Split(armorStatsStr, ",")
+		return statsTable
 	end
 
 end

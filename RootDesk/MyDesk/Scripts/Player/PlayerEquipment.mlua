@@ -1,39 +1,21 @@
 @Component
 script PlayerEquipment extends Component
 
-	property ArmorItem Helmet = nil
+	property table equippedItems = {}
 
-	property ArmorItem ChestPlate = nil
-
-	property ArmorItem Leggings = nil
-
-	property ArmorItem Boots = nil
-
-	property WeaponItem Weapon = nil
-
-	property any equipmentTypes = nil
-
-	@ExecSpace("ServerOnly")
-	method void OnInitialize()
-		self.equipmentTypes = EquipmentTypeEnum()
-	end
-
-	@ExecSpace("Server")
-	method void EquipArmor(ArmorItem armor)
-		if armor.EquipmentType == self.equipmentTypes.Helmet then
-			self.Helmet = armor
-		elseif armor.EquipmentType == self.equipmentTypes.ChestPlate then
-			self.ChestPlate = armor
-		elseif armor.EquipmentType == self.equipmentTypes.Leggings then
-			self.Leggings = armor
-		elseif armor.EquipmentType == self.equipmentTypes.Boots then
-			self.Boots = armor
+	@ExecSpace("Multicast")
+	method void EquipArmor(EquipmentItemData equipment)
+		if equipment.EquipmentType == _EquipmentTypesEnum.Helmet then
+			self.equippedItems[1] = equipment
+		elseif equipment.EquipmentType == _EquipmentTypesEnum.ChestPlate then
+			self.equippedItems[2] = equipment
+		elseif equipment.EquipmentType == _EquipmentTypesEnum.Leggings then
+			self.equippedItems[3] = equipment
+		elseif equipment.EquipmentType == _EquipmentTypesEnum.Boots then
+			self.equippedItems[4] = equipment
+		else --Weapon
+			self.equippedItems[5] = equipment
 		end
-	end
-
-	@ExecSpace("Server")
-	method void EquipWeapon(WeaponItem weapon)
-		self.Weapon = weapon
 	end
 
 end

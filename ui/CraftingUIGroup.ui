@@ -171,7 +171,12 @@
             },
             {
               "@type": "script.CraftingStationWindow",
-              "Enable": true
+              "Enable": true,
+              "buildButton": {
+                "tempEntityId": null,
+                "IsRelative": false,
+                "EntityId": "dfefd1ba-1ea7-4398-af33-0e7d64e9b72c"
+              }
             }
           ],
           "@version": 1

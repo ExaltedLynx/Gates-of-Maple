@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://1effd604-74ee-404d-b4e5-a79b3554b7a6",
+  "EntryKey": "codeblock://3dea55df-7510-4514-8be8-ee91d353a1cc",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -19,12 +19,12 @@
       },
       "ScriptVersion": {
         "Major": 1,
-        "Minor": 0
+        "Minor": 2
       },
       "Description": "",
-      "Id": "1effd604-74ee-404d-b4e5-a79b3554b7a6",
+      "Id": "3dea55df-7510-4514-8be8-ee91d353a1cc",
       "Language": 1,
-      "Name": "UIInventoryItemSlot",
+      "Name": "InventoryUI",
       "Type": 1,
       "Source": 0,
       "Target": null
