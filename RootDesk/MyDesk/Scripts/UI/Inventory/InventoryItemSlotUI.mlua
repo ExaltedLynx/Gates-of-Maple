@@ -43,19 +43,19 @@ script InventoryItemSlotUI extends Component
 		self.ItemCount = 0
 	end
 
+	@ExecSpace("ClientOnly")
 	@EventSender("Self")
 	handler HandleButtonClickEvent(ButtonClickEvent event)
 		local Entity = event.Entity
 		local inventory = _UserService.LocalPlayer.Inventory
 		---@type ItemStack
 		local heldItem = self.inventoryUI:GetPlayerHeldItem()
-		
 		if heldItem == nil then
 			if self.ItemCount ~= 0 then
 				self.inventoryUI:SetPlayerHeldItem(self.SlotIndex)
-				self:Clear()
 			end
 		else --player is holding an item
+			log(self.SlotIndex)
 			inventory:HandlePlaceHeldItem(self.SlotIndex)
 		end
 		

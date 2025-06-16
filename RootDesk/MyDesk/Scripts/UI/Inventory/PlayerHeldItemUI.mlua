@@ -26,9 +26,17 @@ script PlayerHeldItemUI extends Component
 		self._T.textRenderer.Text = tostring(stackSize)
 	end
 
-	@ExecSpace("ClientOnly")
-	method void UpdateStackSize(integer stackSize)
-		self._T.textRenderer.Text = tostring(stackSize)
+	@EventSender("Logic", "InventoryEventDispatcher")
+	handler HandleHeldItemModifiedEvent(HeldItemModifiedEvent event)
+		---@type ItemData
+		local itemData = _ItemDataService.ItemTable[event.ItemID]
+		self:InitHeldItemUI(itemData.IconRUID, event.StackSize)
+		self.Entity:SetEnable(true)
+	end
+
+	@EventSender("Logic", "InventoryEventDispatcher")
+	handler HandleHeldItemClearedEvent(HeldItemClearedEvent event)
+		self.Entity:SetEnable(false)
 	end
 
 end

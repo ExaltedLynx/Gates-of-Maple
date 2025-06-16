@@ -28,17 +28,19 @@ script Inventory extends Component
 			self:Deserialize(invData)
 		end
 		
-		self:SendInitEvent()
+		_InventoryEventDispatcher:SendInventoryInitEvent()
 		self.IsInitialized = true
 		
 		self._T.userDataStorage = userDataStorage
-		log(self.inventoryUI)
+		self._T.playerHeldItem = nil
 	end
 
+	@ExecSpace("ServerOnly")
 	method void Deserialize(string invDataStr)
 		if invDataStr == nil or invDataStr == "" then
 			return
 		end
+		
 		
 		local invDataTable = _HttpService:JSONDecode(invDataStr)
 		local stacks = invDataTable.ItemStacks
@@ -52,10 +54,10 @@ script Inventory extends Component
 		end
 	end
 
+	@ExecSpace("ServerOnly")
 	method string Serialize()
 		local dataTable = {}
 		local itemStacks = {}
-		
 		for _, stack in pairs(self.ItemStacks) do
 		    local stackData = stack:ToTable()
 		    table.insert(itemStacks, stackData)
@@ -99,10 +101,11 @@ script Inventory extends Component
 			end
 			
 			if itemID == stack.ItemID then
+				log(stack.ItemID)
 				local addedToStack = math.min(maxStackSize - stack.Size, amountToAdd)
 				stack.Size += addedToStack
 				amountToAdd -= addedToStack
-				self:SendItemStackModifiedEvent(stack)
+				_InventoryEventDispatcher:SendItemStackModifiedEvent(stack)
 			end
 		end
 		
@@ -110,7 +113,6 @@ script Inventory extends Component
 		    if amountToAdd <= 0 then
 		    	break
 		    end
-		
 		    if self.ItemStacks[i] ~= nil then
 		    	continue
 		    end
@@ -125,7 +127,7 @@ script Inventory extends Component
 		    self.ItemStacks[i] = newStack
 		
 		    amountToAdd -= addCount
-			self:SendItemStackAddedEvent(newStack)
+			_InventoryEventDispatcher:SendItemStackAddedEvent(newStack)
 		end
 		
 		return amountToAdd
@@ -159,10 +161,10 @@ script Inventory extends Component
 		stack.Size -= itemCount
 		
 		if stack.Size > 0 then
-			self:SendItemStackModifiedEvent(stack)
+			_InventoryEventDispatcher:SendItemStackModifiedEvent(stack)
 		else
 			self.ItemStacks[slotIndex] = nil
-			self:SendItemStackRemovedEvent(stack)
+			_InventoryEventDispatcher:SendItemStackRemovedEvent(stack)
 		end
 		
 		return true
@@ -201,151 +203,79 @@ script Inventory extends Component
 	end
 
 	@ExecSpace("Server")
-	method void HandlePlaceHeldItem(integer slotIndex)
+	method void HandlePlaceHeldItem(integer clickedSlotIndex)
 		---@type ItemStack
-		local heldItemStack = self.inventoryUI:GetPlayerHeldItem()
-		
-		if self.ItemStacks[slotIndex] == nil then
+		local heldItemStack = self._T.playerHeldItem
+		---@type ItemStack
+		local clickedItemStack = self.ItemStacks[clickedSlotIndex]
+		log(self.inventoryUI)
+		log(clickedSlotIndex)
+		if self.ItemStacks[clickedSlotIndex] == nil then
 			
 			--Place held item into clicked slot
-			heldItemStack.SlotIndex = slotIndex
-			self.ItemStacks[slotIndex] = heldItemStack
-			self:SendItemStackModifiedEvent(self.ItemStacks[slotIndex])
+			heldItemStack.SlotIndex = clickedSlotIndex
+			self.ItemStacks[clickedSlotIndex] = heldItemStack
+		
+			self.inventoryUI:ClearPlayerHeldItem()
+			_InventoryEventDispatcher:SendItemStackModifiedEvent(self.ItemStacks[clickedSlotIndex])
 			
 		else --Slot is not empty
-			---@type ItemStack
-			local clickedItemStack = self.ItemStacks[slotIndex]
 			---@type ItemData
 			local itemData = _ItemDataService.ItemTable[clickedItemStack.ItemID] --TODO add maxStackSize property to ItemStack
 			
-			if heldItemStack.ItemID == clickedItemStack.ItemID and itemData.MaxStackSize > 1 then --Items match and thier max stack size is greater than 1
+			if heldItemStack.ItemID == clickedItemStack.ItemID and itemData.MaxStackSize > 1 then --Items match and their max stack size is greater than 1
 				
 				--Transfer items from the held item into the clicked item up to it's max stack size
 				local transferAmount = math.min(heldItemStack.Size, itemData.MaxStackSize - clickedItemStack.Size)
 				clickedItemStack.Size += transferAmount
 				heldItemStack.Size -= transferAmount
-				
-				--if held item becomes empty remove it from the inventory and clear the player's held item
 				if heldItemStack.Size == 0 then
-					self.ItemStacks[heldItemStack.SlotIndex] = nil
-					self:SendItemStackRemovedEvent(heldItemStack)
 					self.inventoryUI:ClearPlayerHeldItem()
+				else
+					self.inventoryUI:RefreshHeldItemUI()
 				end
+				_InventoryEventDispatcher:SendItemStackModifiedEvent(self.ItemStacks[clickedSlotIndex])
 				
 			else --Items don't match
 				
-				--Set the new held item to the clicked slot's item
-				clickedItemStack.SlotIndex = -1
-				self.inventoryUI:SetPlayerHeldItem(slotIndex)
+				--Sets held item to the clicked slot's item
+				self.inventoryUI:SetPlayerHeldItem(clickedSlotIndex)
 				
-				--Remove held item from it's old slot and place it into the clicked slot
-				self.ItemStacks[heldItemStack.SlotIndex] = nil
-				self:SendItemStackRemovedEvent(heldItemStack)
-				heldItemStack.SlotIndex = slotIndex
-				self.ItemStacks[slotIndex] = heldItemStack
-				self:SendItemStackModifiedEvent(self.ItemStacks[slotIndex])
+				--Place held item into clicked slot
+				heldItemStack.SlotIndex = clickedSlotIndex
+				self.ItemStacks[clickedSlotIndex] = heldItemStack
+				_InventoryEventDispatcher:SendItemStackModifiedEvent(self.ItemStacks[clickedSlotIndex])
 			end
 		end
-		
-		
 	end
 
 	@ExecSpace("Server")
 	method void ReturnHeldItemToInventory()
 		---@type ItemStack
-		local heldItemStack = self.inventoryUI.GetPlayerHeldItem()
-		if heldItemStack.SlotIndex == -1 then
-			self:AddItem(heldItemStack.ItemID, heldItemStack.Size)
-		else
-			self:InsertItemAt(heldItemStack, heldItemStack.SlotIndex)
-		end
+		local heldItemStack = self._T.playerHeldItem
+		self:AddItem(heldItemStack.ItemID, heldItemStack.Size)
 	end
 
 	@ExecSpace("ServerOnly")
 	method void ClearInventory()
 		for i = 1, self.Capacity, 1 do
 			local stack = self.ItemStacks[i]
+		 	self.ItemStacks[i] = nil
 			if stack ~= nil then
-				self.ItemStacks[i] = nil
-				self:SendItemStackRemovedEvent(stack)
+				_InventoryEventDispatcher:SendItemStackRemovedEvent(stack)
 			end
 		end
 	end
 
-	@ExecSpace("ServerOnly")
-	method void SendInitEvent()
-		local event = InventoryInitEvent()
-		event.ItemStacks = self.ItemStacks
-		self.Entity:SendEvent(event)
-		self:SendInitEventToClient(event, self.Entity.PlayerComponent.UserId)
+	@ExecSpace("Server")
+	method void SyncHeldItem(integer slotIndex)
+		self._T.playerHeldItem = self.ItemStacks[slotIndex]
+		self:RemoveItemAt(slotIndex, self._T.playerHeldItem.Size)
 	end
 
-	@ExecSpace("Client")
-	method void SendInitEventToClient(InventoryInitEvent event)
-		self.ItemStacks = event.ItemStacks
-		self.Entity:SendEvent(event)
-	end
-
-	@ExecSpace("ServerOnly")
-	method void SendItemStackAddedEvent(ItemStack stack)
-		local event = ItemStackAddedEvent()
-		event.SlotIndex = stack.SlotIndex
-		event.ItemID = stack.ItemID
-		event.ItemCount = stack.Size
-		self.Entity:SendEvent(event)
-		self:SendItemStackAddedEventToClient(event, self.Entity.PlayerComponent.UserId)
-	end
-
-	@ExecSpace("Client")
-	method void SendItemStackAddedEventToClient(ItemStackAddedEvent event)
-		local stack = ItemStack()
-		stack.SlotIndex = event.SlotIndex
-		stack.ItemID = event.ItemID
-		stack.Size = event.ItemCount
-		self.ItemStacks[event.SlotIndex] = stack
-		self.Entity:SendEvent(event)
-	end
-
-	@ExecSpace("ServerOnly")
-	method void SendItemStackModifiedEvent(ItemStack stack)
-		local event = ItemStackModifiedEvent()
-		event.SlotIndex = stack.SlotIndex
-		event.ItemID = stack.ItemID
-		event.ItemCount = stack.Size
-		self.Entity:SendEvent(event)
-		self:SendItemStackModifiedEventToClient(event, self.Entity.PlayerComponent.UserId)
-	end
-
-	@ExecSpace("Client")
-	method void SendItemStackModifiedEventToClient(ItemStackModifiedEvent event)
-		---@type ItemStack
-		local stack = self.ItemStacks[event.SlotIndex]
-		stack.SlotIndex = event.SlotIndex
-		stack.ItemID = event.ItemID
-		stack.Size = event.ItemCount
-		self.Entity:SendEvent(event)
-	end
-
-	@ExecSpace("ServerOnly")
-	method void SendItemStackRemovedEvent(ItemStack stack)
-		local event = ItemStackRemovedEvent()
-		event.SlotIndex = stack.SlotIndex
-		event.ItemID = stack.ItemID
-		self.Entity:SendEvent(event)
-		self:SendItemStackRemovedEventToClient(event, self.Entity.PlayerComponent.UserId)
-	end
-
-	@ExecSpace("Client")
-	method void SendItemStackRemovedEventToClient(ItemStackRemovedEvent event)
-		self.ItemStacks[event.SlotIndex] = nil
-		self.Entity:SendEvent(event)
-	end
-
-	@ExecSpace("ServerOnly")
-	method void InsertItemAt(ItemStack stackToInsert, integer slotIndex)
-		stackToInsert.SlotIndex = slotIndex
-		self.ItemStacks[slotIndex] = stackToInsert
-		self:SendItemStackAddedEvent(stackToInsert)
+	@ExecSpace("Server")
+	method void ClearHeldItem()
+		self._T.playerHeldItem = nil
 	end
 
 	@ExecSpace("ServerOnly")

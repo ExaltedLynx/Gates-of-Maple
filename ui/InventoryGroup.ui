@@ -584,6 +584,7 @@
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
+              "ActivePlatform": 2,
               "AlignmentOption": 5,
               "AnchorsMax": {
                 "x": 1.0,

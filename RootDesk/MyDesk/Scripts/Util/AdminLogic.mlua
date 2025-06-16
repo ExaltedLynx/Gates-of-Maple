@@ -6,7 +6,8 @@ script AdminLogic extends Logic
 		--[[
 		You need to add a condition to filter whether the user is an administrator.
 		]]
-		return _UserService:GetUserEntityByUserId(userId).Player.IsDevMode
+		--return _UserService:GetUserEntityByUserId(userId).Player.IsDevMode
+		return Environment:IsMakerPlay()
 	end
 
 end

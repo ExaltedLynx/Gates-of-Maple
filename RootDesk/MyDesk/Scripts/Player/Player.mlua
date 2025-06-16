@@ -8,6 +8,11 @@ script Player extends Component
 	property boolean IsDevMode = false
 
 	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		_InventoryEventDispatcher:Init(self.Entity)
+	end
+
+	@ExecSpace("ServerOnly")
 	method void OnMapEnter(Entity enteredMap)
 		if enteredMap.MapComponent.TileMapMode == TileMapMode.RectTile then
 			self.IsInsideGate = false
