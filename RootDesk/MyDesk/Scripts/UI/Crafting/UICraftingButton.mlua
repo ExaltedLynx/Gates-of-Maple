@@ -7,6 +7,7 @@ script UICraftingButton extends Component
 	@ExecSpace("ClientOnly")
 	method void Init(integer stationID, string stationName)
 		self.Entity.TextComponent.Text = stationName
+		self._T.stationName = stationName
 		self._T.stationRecipe = _CSDataService.CraftingStationsTable[stationID].Recipe
 	end
 
@@ -17,9 +18,11 @@ script UICraftingButton extends Component
 		-- Sender: ButtonComponent
 		-- Space: Client
 		---------------------------------------------------------
-		--local Entity = event.Entity
-		
-		--Spawn model for chosen crafting station 
+		local csEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(self._T.stationName), self._T.stationName, Vector3.zero, _UserService.LocalPlayer.Parent)
+		local recipeCopy = {}
+		table.initialize(recipeCopy, self._T.stationRecipe)
+		csEntity.PlaceableEntity:InitPreviewMode()
+		csEntity.CraftingStation.RecipeItems = recipeCopy
 	end
 
 	@ExecSpace("ClientOnly")

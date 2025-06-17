@@ -1,8 +1,34 @@
 @Component
 script PlaceableEntity extends Component
 
+	@Sync
 	@HideFromInspector
 	property boolean isPlaced = false
+
+	@Sync
+	property boolean isPlaceable = true
+
+	@Sync
+	property Color PlaceableColor = Color(0,0,0,0)
+
+	@Sync
+	property Color ObstructedColor = Color(0,0,0,0)
+
+	method void InitPreviewMode()
+		self.Entity.SpriteRendererComponent.Color = self.PlaceableColor
+		local mousePosition = _InputService:GetCursorPosition()
+		local worldPos = _UILogic:ScreenToWorldPosition(mousePosition)
+		self.Entity.TransformComponent.WorldPosition = worldPos:ToVector3()
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		if not self.isPlaced then
+			local mousePosition = _InputService:GetCursorPosition()
+			local worldPos = _UILogic:ScreenToWorldPosition(mousePosition)
+			self.Entity.TransformComponent.WorldPosition = worldPos:ToVector3()
+		end
+	end
 
 	@EventSender("Service", "InputService")
 	handler HandleKeyDownEvent(KeyDownEvent event)
@@ -11,14 +37,39 @@ script PlaceableEntity extends Component
 		-- Space: Client
 		---------------------------------------------------------
 		local key = event.key
-		
 		if not self.isPlaced then
-			if key == KeyboardKey.Mouse0 then
-				--Place entity
+			if key == KeyboardKey.Mouse0 and self.isPlaceable then
+				self.isPlaced = true
+				self.Entity.SpriteRendererComponent.Color = Color.white
+				_EntityEventDispatcher:SendOnEntityPlacedEvent(self.Entity, _ExecSpaceEnum.Server)
 			elseif key == KeyboardKey.Mouse1 then
-				--Cancel placement (Destroy self)
+				_EntityService:Destroy(self.Entity)
 			end
 		end
+		
+	end
+
+	@EventSender("Self")
+	handler HandleTriggerEnterEvent(TriggerEnterEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: TriggerComponent
+		-- Space: Server, Client
+		---------------------------------------------------------
+		
+		-- Parameters
+		-- local TriggerBodyEntity = event.TriggerBodyEntity
+		
+	end
+
+	@EventSender("Self")
+	handler HandleTriggerLeaveEvent(TriggerLeaveEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: TriggerComponent
+		-- Space: Server, Client
+		---------------------------------------------------------
+		
+		-- Parameters
+		-- local TriggerBodyEntity = event.TriggerBodyEntity
 		
 	end
 

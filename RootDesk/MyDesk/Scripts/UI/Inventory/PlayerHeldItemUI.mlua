@@ -17,7 +17,7 @@ script PlayerHeldItemUI extends Component
 		
 		local x = (mousePosition.x * 2 - screenWidth) * (parentRectSize.x * .5 / screenWidth) 
 		local y = (mousePosition.y * 2 - screenHeight) * (parentRectSize.y * .5 / screenHeight)
-		self._T.transform.anchoredPosition = Vector2(x, y)
+		self._T.transform.anchoredPosition = FastVector2(x, y)
 	end
 
 	@ExecSpace("ClientOnly")

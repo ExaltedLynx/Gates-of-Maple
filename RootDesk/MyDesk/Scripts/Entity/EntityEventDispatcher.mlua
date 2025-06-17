@@ -1,0 +1,27 @@
+@Logic
+script EntityEventDispatcher extends Logic
+
+	method void SendOnEntityPlacedEvent(Entity placedEntity, integer direction)
+		local event = OnEntityPlacedEvent():Init(placedEntity)
+		if direction == _ExecSpaceEnum.Client then
+			self:DispatchToClient(event)
+		elseif direction == _ExecSpaceEnum.Server then
+			self:DispatchToServer(event)
+		elseif direction == _ExecSpaceEnum.Both then
+			self:DispatchToServer(event)
+			self:DispatchToClient(event)
+		end
+		
+	end
+
+	@ExecSpace("Client")
+	method void DispatchToClient(any event)
+		self:SendEvent(event)
+	end
+
+	@ExecSpace("Server")
+	method void DispatchToServer(any event)
+		self:SendEvent(event)
+	end
+
+end

@@ -1,0 +1,13 @@
+@Logic
+script ExecSpaceEnum extends Logic
+
+	@Sync
+	property integer Client = 0
+
+	@Sync
+	property integer Server = 1
+
+	@Sync
+	property integer Both = 2
+
+end

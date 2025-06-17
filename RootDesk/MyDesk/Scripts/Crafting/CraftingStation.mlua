@@ -2,6 +2,20 @@
 script CraftingStation extends Component
 
 	@Sync
-	property integer Tier = 0
+	@MinValue(1)
+	@MaxValue(9)
+	property integer Tier = 1
+
+	property table RecipeItems = {}
+
+	method void ConsumeRecipeItems()
+		
+	end
+
+	@EventSender("Logic", "EntityEventDispatcher")
+	handler HandleOnEntityPlacedEvent(OnEntityPlacedEvent event)
+		self:ConsumeRecipeItems()
+		self.Entity:RemoveComponent(PlaceableEntity)
+	end
 
 end

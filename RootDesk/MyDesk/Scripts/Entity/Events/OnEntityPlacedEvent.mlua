@@ -1,0 +1,11 @@
+@Event
+script OnEntityPlacedEvent extends EventType
+
+	property Entity PlacedEntity = nil
+
+	method OnEntityPlacedEvent Init(Entity placedEntity)
+		self.PlacedEntity = placedEntity
+		return self
+	end
+
+end
