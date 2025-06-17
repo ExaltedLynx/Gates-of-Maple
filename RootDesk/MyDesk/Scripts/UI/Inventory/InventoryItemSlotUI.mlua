@@ -10,7 +10,7 @@ script InventoryItemSlotUI extends Component
 	property InventoryUI inventoryUI = "b46353dd-cee4-4399-905e-73ac8ddf282c"
 
 	@ExecSpace("ClientOnly")
-	method void SetData(integer slotIndex, string itemID, integer itemCount)
+	method void SetData(string itemID, integer stackSize)
 		---@type ItemData
 		local itemData = _ItemDataService.ItemTable[itemID]
 		
@@ -23,12 +23,11 @@ script InventoryItemSlotUI extends Component
 		local countEntity = imageEntity:GetChildByName("item_count")
 		
 		imageEntity.SpriteGUIRendererComponent.ImageRUID = itemData.IconRUID
-		countEntity.TextComponent.Text = tostring(itemCount)
+		countEntity.TextComponent.Text = tostring(stackSize)
 		countEntity:SetEnable(true)
 		
-		self.SlotIndex = slotIndex
 		self.ItemID = itemID
-		self.ItemCount = itemCount
+		self.ItemCount = stackSize
 	end
 
 	@ExecSpace("ClientOnly")
@@ -55,7 +54,6 @@ script InventoryItemSlotUI extends Component
 				self.inventoryUI:SetPlayerHeldItem(self.SlotIndex)
 			end
 		else --player is holding an item
-			log(self.SlotIndex)
 			inventory:HandlePlaceHeldItem(self.SlotIndex)
 		end
 		

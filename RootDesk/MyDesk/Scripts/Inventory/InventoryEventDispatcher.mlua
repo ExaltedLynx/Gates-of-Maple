@@ -4,7 +4,8 @@ script InventoryEventDispatcher extends Logic
 	@Sync
 	property Inventory playerInv = nil
 
-	@Sync
+	property InventoryUI inventoryUI = "b46353dd-cee4-4399-905e-73ac8ddf282c"
+
 	property string UserID = ""
 
 	@ExecSpace("Multicast")
@@ -29,7 +30,6 @@ script InventoryEventDispatcher extends Logic
 
 	@ExecSpace("ServerOnly")
 	method void SendItemStackAddedEvent(ItemStack stack)
-		log(stack.ItemID)
 		local event = ItemStackAddedEvent()
 		event.SlotIndex = stack.SlotIndex
 		event.ItemID = stack.ItemID
@@ -78,22 +78,46 @@ script InventoryEventDispatcher extends Logic
 		self:SendEvent(event)
 	end
 
-	@ExecSpace("ClientOnly")
-	method void SendHeldItemModifiedEvent(integer slotIndex)
-		local event = HeldItemModifiedEvent()
+	@ExecSpace("Server")
+	method void SendHeldItemChangedEvent(integer slotIndex)
+		local event = HeldItemChangedEvent()
 		---@type ItemStack
 		local heldItem = self.playerInv.ItemStacks[slotIndex]
 		event.ItemID = heldItem.ItemID
 		event.SlotIndex = slotIndex
-		event.StackSize = heldItem.Size
-		self.playerInv:SyncHeldItem(event.SlotIndex)
+		event.ItemCount = heldItem.Size
+		self:SendHeldItemChangedEventToClient(slotIndex, self.UserID)
 		self:SendEvent(event)
 	end
 
-	@ExecSpace("ClientOnly")
+	@ExecSpace("Client")
+	method void SendHeldItemChangedEventToClient(integer slotIndex)
+		local event = HeldItemChangedEvent()
+		---@type ItemStack
+		local heldItem = self.playerInv.ItemStacks[slotIndex]
+		event.ItemID = heldItem.ItemID
+		event.SlotIndex = slotIndex
+		event.ItemCount = heldItem.Size
+		self:SendEvent(event)
+	end
+
+	@ExecSpace("Client")
 	method void SendHeldItemClearedEvent()
-		self.playerInv:ClearHeldItem()
+		self.inventoryUI:ClearPlayerHeldItem()
 		self:SendEvent(HeldItemClearedEvent())
+	end
+
+	@ExecSpace("Client")
+	method void SendHeldItemModifiedEvent(integer stackSize)
+		local event = HeldItemModifiedEvent()
+		event.StackSize = stackSize
+		self:SendEvent(event)
+	end
+
+	@ExecSpace("Server")
+	method void ReturnHeldItemToInventory()
+		self.playerInv:ReturnHeldItemToInventory()
+		self:SendHeldItemClearedEvent()
 	end
 
 end

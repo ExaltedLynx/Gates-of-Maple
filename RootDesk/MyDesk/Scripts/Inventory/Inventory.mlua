@@ -9,8 +9,6 @@ script Inventory extends Component
 	@Sync
 	property integer Capacity = 32
 
-	property InventoryUIRef inventoryUI = "b46353dd-cee4-4399-905e-73ac8ddf282c"
-
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		--Load player inventory from data storage
@@ -208,16 +206,16 @@ script Inventory extends Component
 		local heldItemStack = self._T.playerHeldItem
 		---@type ItemStack
 		local clickedItemStack = self.ItemStacks[clickedSlotIndex]
-		log(self.inventoryUI)
-		log(clickedSlotIndex)
 		if self.ItemStacks[clickedSlotIndex] == nil then
 			
 			--Place held item into clicked slot
 			heldItemStack.SlotIndex = clickedSlotIndex
 			self.ItemStacks[clickedSlotIndex] = heldItemStack
+			--log(heldItemStack.Size)
 		
-			self.inventoryUI:ClearPlayerHeldItem()
-			_InventoryEventDispatcher:SendItemStackModifiedEvent(self.ItemStacks[clickedSlotIndex])
+			self:ClearHeldItem()
+			_InventoryEventDispatcher:SendHeldItemClearedEvent(self.Entity.PlayerComponent.UserId)
+			_InventoryEventDispatcher:SendItemStackAddedEvent(self.ItemStacks[clickedSlotIndex])
 			
 		else --Slot is not empty
 			---@type ItemData
@@ -230,16 +228,18 @@ script Inventory extends Component
 				clickedItemStack.Size += transferAmount
 				heldItemStack.Size -= transferAmount
 				if heldItemStack.Size == 0 then
-					self.inventoryUI:ClearPlayerHeldItem()
+					self:ClearHeldItem()
+					_InventoryEventDispatcher:SendHeldItemClearedEvent(self.Entity.PlayerComponent.UserId)
 				else
-					self.inventoryUI:RefreshHeldItemUI()
+					_InventoryEventDispatcher:SendHeldItemModifiedEvent(heldItemStack.Size, self.Entity.PlayerComponent.UserId)
 				end
 				_InventoryEventDispatcher:SendItemStackModifiedEvent(self.ItemStacks[clickedSlotIndex])
 				
 			else --Items don't match
 				
 				--Sets held item to the clicked slot's item
-				self.inventoryUI:SetPlayerHeldItem(clickedSlotIndex)
+				self._T.playerHeldItem = self.ItemStacks[clickedSlotIndex]
+				_InventoryEventDispatcher:SendHeldItemChangedEventToClient(clickedSlotIndex, self.Entity.PlayerComponent.UserId)
 				
 				--Place held item into clicked slot
 				heldItemStack.SlotIndex = clickedSlotIndex
@@ -249,11 +249,12 @@ script Inventory extends Component
 		end
 	end
 
-	@ExecSpace("Server")
+	@ExecSpace("ServerOnly")
 	method void ReturnHeldItemToInventory()
 		---@type ItemStack
 		local heldItemStack = self._T.playerHeldItem
 		self:AddItem(heldItemStack.ItemID, heldItemStack.Size)
+		self:ClearHeldItem()
 	end
 
 	@ExecSpace("ServerOnly")
@@ -267,13 +268,13 @@ script Inventory extends Component
 		end
 	end
 
-	@ExecSpace("Server")
+	@ExecSpace("ServerOnly")
 	method void SyncHeldItem(integer slotIndex)
-		self._T.playerHeldItem = self.ItemStacks[slotIndex]
+		self._T.playerHeldItem = self.ItemStacks[slotIndex]:Clone()
 		self:RemoveItemAt(slotIndex, self._T.playerHeldItem.Size)
 	end
 
-	@ExecSpace("Server")
+	@ExecSpace("ServerOnly")
 	method void ClearHeldItem()
 		self._T.playerHeldItem = nil
 	end
@@ -297,6 +298,12 @@ script Inventory extends Component
 		    self._T.userDataStorage:SetAndWait("InventoryData", saveData)
 		end
 		log("Saved player inventory data")
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Logic", "InventoryEventDispatcher")
+	handler HandleHeldItemChangedEvent(HeldItemChangedEvent event)
+		self:SyncHeldItem(event.SlotIndex)
 	end
 
 end

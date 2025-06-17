@@ -43,6 +43,7 @@ script InventoryUI extends Component
 		for i = 1, capacity do
 			local itemSlot = _SpawnService:SpawnByEntity(self.itemUI, "Slot", Vector3.zero, self.scrollView)
 			itemSlot.InventoryItemSlotUI:Clear()
+			itemSlot.InventoryItemSlotUI.SlotIndex = i
 			self.SlotList[i] = itemSlot
 		end
 		
@@ -53,17 +54,15 @@ script InventoryUI extends Component
 	method void ToggleInventory(boolean toggle)
 		self.Entity:SetEnable(toggle)
 		if toggle == false and self._T.playerHeldItem ~= nil then
-			_UserService.LocalPlayer.Inventory:ReturnHeldItemToInventory()
-			self:ClearPlayerHeldItem()
+			_InventoryEventDispatcher:ReturnHeldItemToInventory()
 		end
 	end
 
 	@ExecSpace("ClientOnly")
-	method void SetSlot(integer slotIndex, string itemID, integer itemCount)
+	method void SetSlot(integer slotIndex, string itemID, integer stackSize)
 		---@type Entity
 		local slot = self.SlotList[slotIndex]
-		log(slotIndex)
-		slot.InventoryItemSlotUI:SetData(slotIndex, itemID, itemCount)
+		slot.InventoryItemSlotUI:SetData(itemID, stackSize)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -77,21 +76,14 @@ script InventoryUI extends Component
 		return self._T.playerHeldItem
 	end
 
-	@ExecSpace("Client")
+	@ExecSpace("ClientOnly")
 	method void SetPlayerHeldItem(integer slotIndex)
-		self._T.playerHeldItem = _UserService.LocalPlayer.Inventory.ItemStacks[slotIndex]
-		_InventoryEventDispatcher:SendHeldItemModifiedEvent(slotIndex)
+		_InventoryEventDispatcher:SendHeldItemChangedEvent(slotIndex)
 	end
 
-	@ExecSpace("Client")
-	method void RefreshHeldItemUI()
-		_InventoryEventDispatcher:SendHeldItemModifiedEvent(self._T.playerHeldItem.SlotIndex)
-	end
-
-	@ExecSpace("Client")
+	@ExecSpace("ClientOnly")
 	method void ClearPlayerHeldItem()
 		self._T.playerHeldItem = nil
-		_InventoryEventDispatcher:SendHeldItemClearedEvent()
 	end
 
 	@EventSender("Logic", "InventoryEventDispatcher")
@@ -109,9 +101,7 @@ script InventoryUI extends Component
 		local SlotIndex = event.SlotIndex
 		local ItemID = event.ItemID
 		local ItemCount = event.ItemCount
-		
 		if ItemCount > 0 then
-			log(SlotIndex)
 			self:SetSlot(SlotIndex, ItemID, ItemCount)
 		end
 	end
@@ -136,6 +126,12 @@ script InventoryUI extends Component
 		local ItemID = event.ItemID
 		
 		self:ClearSlot(SlotIndex)
+	end
+
+	@EventSender("Logic", "InventoryEventDispatcher")
+	handler HandleHeldItemChangedEvent(HeldItemChangedEvent event)
+		local slotIndex = event.SlotIndex
+		self._T.playerHeldItem = _UserService.LocalPlayer.Inventory.ItemStacks[slotIndex]
 	end
 
 end

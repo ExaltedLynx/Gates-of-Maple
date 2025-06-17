@@ -14,6 +14,10 @@ script ItemStack
 		return self
 	end
 
+	method ItemStack Clone()
+		return ItemStack():Init(self.SlotIndex, self.ItemID, self.Size)
+	end
+
 	method table ToTable()
 		return { SlotIndex = self.SlotIndex, ItemID = self.ItemID, Size = self.Size}
 	end

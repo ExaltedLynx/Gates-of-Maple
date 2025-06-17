@@ -83,7 +83,7 @@
             },
             {
               "@type": "MOD.Core.UIGroupComponent",
-              "DefaultShow": false,
+              "DefaultShow": true,
               "GroupOrder": 3,
               "GroupType": 2,
               "Enable": true
@@ -104,7 +104,7 @@
           "name": "Inventory",
           "path": "/ui/InventoryGroup/Inventory",
           "nameEditable": true,
-          "enable": true,
+          "enable": false,
           "visible": true,
           "localize": true,
           "displayOrder": 0,

@@ -2718,7 +2718,7 @@
             },
             {
               "@type": "script.ColliderVisualizer",
-              "Enable": true,
+              "Enable": false,
               "isBoxOnly": false,
               "gizmoBody": null,
               "gizmoAnchor": null
@@ -2810,7 +2810,7 @@
             },
             {
               "@type": "script.ColliderVisualizer",
-              "Enable": true,
+              "Enable": false,
               "isBoxOnly": false,
               "gizmoBody": null,
               "gizmoAnchor": null
