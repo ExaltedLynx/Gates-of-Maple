@@ -1,0 +1,4 @@
+@Component
+script EquipmentItemSlot extends Component
+
+end

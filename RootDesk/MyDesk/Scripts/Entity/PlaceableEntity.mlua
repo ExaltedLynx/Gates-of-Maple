@@ -39,7 +39,7 @@ script PlaceableEntity extends Component
 			if key == KeyboardKey.Mouse0 and self.isPlaceable then
 				_EntityEventDispatcher:SendOnEntityPlacedEvent(self.Entity, _ExecSpaceEnum.Both)
 			elseif key == KeyboardKey.Mouse1 then
-				_EntityService:Destroy(self.Entity)
+				_CraftingUIHandler:CancelCurrentBuild()
 			end
 		end
 	end

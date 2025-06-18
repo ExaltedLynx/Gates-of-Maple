@@ -5,6 +5,8 @@ script InputManager extends Logic
 
 	property Entity CraftingUIGroup = "217d82ff-4cf0-44e3-b2c8-b370ca937020"
 
+	property integer currentOpenUI = 0
+
 	@EventSender("Service", "InputService")
 	handler HandleKeyDownEvent(KeyDownEvent event)
 		--------------- Native Event Sender Info ----------------
@@ -14,10 +16,22 @@ script InputManager extends Logic
 		local key = event.key
 		local player = _UserService.LocalPlayer
 		
-		if key == KeyboardKey.Tab then
+		if key == KeyboardKey.Tab and (self.currentOpenUI == _UITypeEnum.None or self.currentOpenUI == _UITypeEnum.Build) then
 			self.InventoryUI:ToggleInventory(not self.InventoryUI.Entity.Enable)
-		elseif key == KeyboardKey.C then
+			if self.InventoryUI.Entity.Enable then
+				self.currentOpenUI = _UITypeEnum.Build
+			else
+				self.currentOpenUI = _UITypeEnum.None
+			end
+		elseif key == KeyboardKey.C and  player.CurrentMapName == "map01" and (self.currentOpenUI == _UITypeEnum.None or self.currentOpenUI == _UITypeEnum.Inventory) then 
 			self.CraftingUIGroup:SetEnable(not self.CraftingUIGroup.Enable)
+			if self.CraftingUIGroup.Enable then
+				self.CraftingUIGroup:GetChildByName("CraftingStationWindow").CraftingStationWindow:RefreshButtons()
+				self.currentOpenUI = _UITypeEnum.Inventory
+			else
+				self.currentOpenUI = _UITypeEnum.None
+			end
+			
 		end
 	end
 

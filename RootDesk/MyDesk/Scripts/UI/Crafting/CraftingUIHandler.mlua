@@ -3,10 +3,23 @@ script CraftingUIHandler extends Logic
 
 	property Entity hubMap = "bdadf19a-cc27-4a45-99c6-7a439c858a1b"
 
+	@Sync
+	property boolean isPlayerBuilding = false
+
 	@ExecSpace("Server")
 	method void SpawnCraftingStation(string stationName)
-		local csEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(stationName), stationName, Vector3.zero, self.hubMap)
-		csEntity.PlaceableEntity:EnablePreviewColor()
+		if self._T.currentBuildEntity ~= nil then
+			_EntityService:Destroy(self._T.currentBuildEntity)
+		end
+		self._T.currentBuildEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(stationName), stationName, Vector3.zero, self.hubMap)
+		self._T.currentBuildEntity.PlaceableEntity:EnablePreviewColor()
+		self.isPlayerBuilding = true
+	end
+
+	@ExecSpace("Server")
+	method void CancelCurrentBuild()
+		_EntityService:Destroy(self._T.currentBuildEntity)
+		self.isPlayerBuilding = false
 	end
 
 end

@@ -4,12 +4,18 @@ script UICraftingButton extends Component
 	@HideFromInspector
 	property RecipeItemsView recipeItemsView = "27335e45-b1ca-4ecb-b04b-d4c110fc68bf"
 
+	property boolean playerCanCraft = false
+
 	@ExecSpace("ClientOnly")
 	method void Init(integer stationID, string stationName)
 		self.Entity.TextComponent.Text = stationName
 		self._T.stationID = stationID
 		self._T.stationName = stationName
 		self._T.stationRecipe = _CSDataService.CraftingStationsTable[stationID].Recipe
+	end
+
+	method table GetStationRecipe()
+		return self._T.stationRecipe
 	end
 
 	@ExecSpace("ClientOnly")
@@ -19,7 +25,10 @@ script UICraftingButton extends Component
 		-- Sender: ButtonComponent
 		-- Space: Client
 		---------------------------------------------------------
-		_CraftingUIHandler:SpawnCraftingStation(self._T.stationName)
+		if self.playerCanCraft or _UserService.LocalPlayer.Player.IsDevMode then
+			_CraftingUIHandler:SpawnCraftingStation(self._T.stationName)
+		end
+		
 	end
 
 	@ExecSpace("ClientOnly")
@@ -43,7 +52,6 @@ script UICraftingButton extends Component
 	handler HandleOnEntityPlacedEvent(OnEntityPlacedEvent event)
 		local csComponent = event.PlacedEntity.CraftingStation
 		if csComponent ~= nil and csComponent.stationID == self._T.stationID then
-			log("test")
 			self.Entity.ButtonComponent.Enable = false
 		end
 	end

@@ -1,0 +1,90 @@
+@Logic
+script PlacedEntityHandler extends Logic
+
+	property table UnsavedPlacedEntities = {}
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		self._T.globalDataStorage = _DataStorageService:GetGlobalDataStorage("GlobalData")
+	end
+
+	@ExecSpace("ServerOnly")
+	method void SaveNewPlacedEntities()
+		if #self.UnsavedPlacedEntities == 0 then
+			log("No placed entities to save")
+			return
+		end
+		
+		local entityPosTable = {}
+		for _, entity in ipairs(self.UnsavedPlacedEntities) do
+			---@type Vector3
+			local worldPos = entity.TransformComponent.WorldPosition
+			log(worldPos)
+			---@type string
+			local stationName = entity.CraftingStation.stationName
+			log(stationName)
+			local worldPosStr = worldPos.x .. "," .. worldPos.y .. "," .. worldPos.z
+			entityPosTable[stationName] = worldPosStr
+		end
+		local serializedData = _HttpService:JSONEncode(entityPosTable)
+		self._T.globalDataStorage:SetAsync("PlacedEntities", serializedData, 
+			function(errorCode, key) 
+				if errorCode ~= 0 then
+					log_error("Error has occured while saving placed entities: " .. tostring(errorCode))
+				end
+			end
+		)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void LoadPlacedEntities(Entity parent)
+		local errorCode, serializedData = self._T.globalDataStorage:GetAndWait("PlacedEntities")
+		
+		if errorCode ~= 0 then
+			log_error("Failed to load placed entities data: " .. tostring(errorCode))
+			return
+		end
+		
+		if serializedData == nil then
+			log("No placed entities to load")
+			return
+		end
+		
+		local entityPosTable = _HttpService:JSONDecode(serializedData)
+		for stationName, posStr in pairs(entityPosTable) do
+			local xyzTokens = _UtilLogic:Split(posStr, ",")
+			local x = tonumber(xyzTokens[1]) local y = tonumber(xyzTokens[2]) local z = tonumber(xyzTokens[3])
+			local placedEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(stationName), stationName, Vector3(x, y, z), parent)
+			placedEntity:RemoveComponent(PlaceableEntity)
+		end
+		
+	end
+
+	@EventSender("Service", "UserService")
+	handler HandleUserEnterEvent(UserEnterEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: UserService
+		-- Space: Server
+		---------------------------------------------------------
+		local UserId = event.UserId
+		local player = _UserService:GetUserEntityByUserId(UserId)
+		self:LoadPlacedEntities(player.CurrentMap)
+		
+	end
+
+	@EventSender("Service", "UserService")
+	handler HandleUserLeaveEvent(UserLeaveEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: UserService
+		-- Space: Server
+		---------------------------------------------------------
+		self:SaveNewPlacedEntities()
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Logic", "EntityEventDispatcher")
+	handler HandleOnEntityPlacedEvent(OnEntityPlacedEvent event)
+		table.insert(self.UnsavedPlacedEntities, event.PlacedEntity)
+	end
+
+end

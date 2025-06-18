@@ -28,6 +28,10 @@ script Gate extends Component
 		---------------------------------------------------------
 		local player = event.PortalUser.Player
 		
+		if _CraftingUIHandler.isPlayerBuilding then
+			return
+		end
+		
 		if player.IsInsideGate then
 			if player.IsDevMode then
 				_TeleportService:TeleportToMapPosition(player.Entity, self.HubSpawnPos, "map01")

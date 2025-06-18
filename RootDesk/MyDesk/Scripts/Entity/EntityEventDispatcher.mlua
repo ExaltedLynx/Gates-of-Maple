@@ -11,16 +11,17 @@ script EntityEventDispatcher extends Logic
 		if direction == _ExecSpaceEnum.Client then
 			self:SendEvent(event)
 		elseif direction == _ExecSpaceEnum.Server then
-			self:SendOnEntityPlacedToServer(event)
+			self:SendOnEntityPlacedToServer(event, placedEntity.TransformComponent.WorldPosition)
 		elseif direction == _ExecSpaceEnum.Both then
-			self:SendOnEntityPlacedToServer(event)
+			self:SendOnEntityPlacedToServer(event, placedEntity.TransformComponent.WorldPosition)
 			self:SendEvent(event)
 		end
 		
 	end
 
 	@ExecSpace("Server")
-	method void SendOnEntityPlacedToServer(OnEntityPlacedEvent event)
+	method void SendOnEntityPlacedToServer(OnEntityPlacedEvent event, Vector3 worldPos)
+		event.PlacedEntity.TransformComponent.WorldPosition = worldPos
 		event.PlacedEntity:SendEvent(event)
 		self:SendEvent(event)
 	end

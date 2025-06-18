@@ -7,3 +7,7 @@ SlimeAntenna,Material,Slime Antenna,99,1,,,,0c4f4c97ae3d4e76b85dc954ee05e061
 SlimeCrystal,Material,Slime Crystal,99,1,,,,ae1fe3ffc8c5478a86f5e1f458c47b07
 ScrapMetal,Material,Scrap Metal,99,1,,,,285ba0d4f0c5494dafc34a0273e72657
 CutPlank,Material,Cut Plank,99,2,,,,825e319c7b064767a3d3094cf38d68fa
+LeatherHelmet,Armor,Leather Helmet,1,1,Helmet,,,
+LeatherTunic,Armor,Leather Tunic,1,1,Chestplate,,,
+LeatherPants,Armor,Leather Pants,1,1,Leggings,,,
+LeatherBoots,Armor,Leather Boots,1,1,Boots,,,

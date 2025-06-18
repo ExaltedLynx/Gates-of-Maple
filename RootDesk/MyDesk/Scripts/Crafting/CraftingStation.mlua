@@ -26,6 +26,7 @@ script CraftingStation extends Component
 	@ExecSpace("ServerOnly")
 	@EventSender("Self")
 	handler HandleOnEntityPlacedEvent(OnEntityPlacedEvent event)
+		log(event.PlacedEntity.TransformComponent.WorldPosition)
 		self:ConsumeRecipeItems(event.Player)
 		self.Entity:RemoveComponent(PlaceableEntity)
 	end

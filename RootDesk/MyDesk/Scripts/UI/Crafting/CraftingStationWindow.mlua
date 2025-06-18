@@ -4,6 +4,8 @@ script CraftingStationWindow extends Component
 	@HideFromInspector
 	property Entity buildButton = "dfefd1ba-1ea7-4398-af33-0e7d64e9b72c"
 
+	property table buildButtons = {}
+
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		self._T.CraftablesScrollView = self.Entity:GetChildByName("CraftablesScrollView")
@@ -24,9 +26,20 @@ script CraftingStationWindow extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method void AddButton(integer stationID, string stationName)
+	method void AddButton(integer stationID, string stationName, string spriteRUID)
 		local button = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("CraftingButton"), stationName.. "CraftButton", FastVector3(0,0,0), self._T.CraftablesScrollView)
 		button.UICraftingButton:Init(stationID, stationName)
+		table.insert(self.buildButtons, button)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshButtons()
+		for i, buildButton in ipairs(self.buildButtons) do
+			---@type UICraftingButton
+			local buttonHandler = buildButton.UICraftingButton
+			local csRecipe = buttonHandler:GetStationRecipe()
+			buttonHandler.playerCanCraft = _CraftingHelper:CanPlayerCraftRecipe(csRecipe)
+		end
 	end
 
 end

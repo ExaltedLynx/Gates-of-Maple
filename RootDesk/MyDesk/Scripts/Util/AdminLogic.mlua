@@ -2,12 +2,19 @@
 script AdminLogic extends Logic
 
 	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		self._T.adminNames = _DataService:GetTable("AdminsDataSet"):GetColumn(1)
+	end
+
+	@ExecSpace("ServerOnly")
 	method boolean IsAdmin(string userId)
-		--[[
-		You need to add a condition to filter whether the user is an administrator.
-		]]
-		--return _UserService:GetUserEntityByUserId(userId).Player.IsDevMode
-		return Environment:IsMakerPlay()
+		local playerName = _UserService:GetUserEntityByUserId(userId).PlayerComponent.Nickname
+		for _, name in ipairs(self._T.adminNames) do
+			if name == playerName then
+				return true
+			end
+		end 
+		return false
 	end
 
 end
