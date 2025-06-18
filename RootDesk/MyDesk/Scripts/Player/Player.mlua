@@ -2,6 +2,9 @@
 script Player extends Component
 
 	@Sync
+	property Inventory Inventory = nil
+
+	@Sync
 	@HideFromInspector
 	property boolean IsInsideGate = false
 
@@ -9,6 +12,7 @@ script Player extends Component
 
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
+		self.Inventory = self.Entity.Inventory
 		_InventoryEventDispatcher:Init(self.Entity)
 	end
 

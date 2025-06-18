@@ -7,6 +7,7 @@ script UICraftingButton extends Component
 	@ExecSpace("ClientOnly")
 	method void Init(integer stationID, string stationName)
 		self.Entity.TextComponent.Text = stationName
+		self._T.stationID = stationID
 		self._T.stationName = stationName
 		self._T.stationRecipe = _CSDataService.CraftingStationsTable[stationID].Recipe
 	end
@@ -18,11 +19,7 @@ script UICraftingButton extends Component
 		-- Sender: ButtonComponent
 		-- Space: Client
 		---------------------------------------------------------
-		local csEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(self._T.stationName), self._T.stationName, Vector3.zero, _UserService.LocalPlayer.Parent)
-		local recipeCopy = {}
-		table.initialize(recipeCopy, self._T.stationRecipe)
-		csEntity.PlaceableEntity:InitPreviewMode()
-		csEntity.CraftingStation.RecipeItems = recipeCopy
+		_CraftingUIHandler:SpawnCraftingStation(self._T.stationName)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -39,6 +36,16 @@ script UICraftingButton extends Component
 		else
 			self.recipeItemsView:ToggleVisibility(false)
 		end 
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Logic", "EntityEventDispatcher")
+	handler HandleOnEntityPlacedEvent(OnEntityPlacedEvent event)
+		local csComponent = event.PlacedEntity.CraftingStation
+		if csComponent ~= nil and csComponent.stationID == self._T.stationID then
+			log("test")
+			self.Entity.ButtonComponent.Enable = false
+		end
 	end
 
 end

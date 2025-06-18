@@ -25,7 +25,7 @@ script CraftingStationWindow extends Component
 
 	@ExecSpace("ClientOnly")
 	method void AddButton(integer stationID, string stationName)
-		local button = _SpawnService:SpawnByModelId("model://407ab896-b376-494c-9df1-083891d1ebfd", stationName.. "CraftButton", FastVector3(0,0,0), self._T.CraftablesScrollView)
+		local button = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("CraftingButton"), stationName.. "CraftButton", FastVector3(0,0,0), self._T.CraftablesScrollView)
 		button.UICraftingButton:Init(stationID, stationName)
 	end
 

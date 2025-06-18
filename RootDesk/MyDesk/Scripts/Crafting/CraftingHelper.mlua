@@ -1,0 +1,22 @@
+@Logic
+script CraftingHelper extends Logic
+
+	@ExecSpace("ServerOnly")
+	method boolean FindRecipeItemsInInventory(table recipeItems, table itemIndexes, Player player)
+		local playerInv = player.Inventory
+		for _, itemStack in pairs(playerInv.ItemStacks) do
+			for _, recipeData in recipeItems do
+				if itemStack.ItemID == recipeData.ItemID and itemStack.Size >= recipeData.ItemCount then
+					table.insert(itemIndexes, itemStack.SlotIndex)
+					if #itemIndexes == #recipeItems then
+						return true
+					end
+				else
+					itemIndexes = nil
+					return false
+				end
+			end
+		end
+	end
+
+end

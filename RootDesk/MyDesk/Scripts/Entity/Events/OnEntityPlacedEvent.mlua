@@ -3,8 +3,11 @@ script OnEntityPlacedEvent extends EventType
 
 	property Entity PlacedEntity = nil
 
-	method OnEntityPlacedEvent Init(Entity placedEntity)
+	property Player Player = nil
+
+	method OnEntityPlacedEvent Init(Entity placedEntity, Player player)
 		self.PlacedEntity = placedEntity
+		self.Player = player
 		return self
 	end
 

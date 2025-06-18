@@ -2,19 +2,31 @@
 script CraftingStation extends Component
 
 	@Sync
+	property integer stationID = 0
+
+	@Sync
+	property string stationName = ""
+
 	@MinValue(1)
 	@MaxValue(9)
 	property integer Tier = 1
 
-	property table RecipeItems = {}
-
-	method void ConsumeRecipeItems()
-		
+	@ExecSpace("ServerOnly")
+	method void ConsumeRecipeItems(Player player)
+		local itemIndexes = {}
+		local recipeItems = _CSDataService.CraftingStationsTable[self.stationID].Recipe
+		local hasAllItems = _CraftingHelper:FindRecipeItemsInInventory(recipeItems, itemIndexes, player)
+		if hasAllItems then
+			for i,recipeItem in ipairs(recipeItems) do
+				player.Inventory:RemoveItemAt(itemIndexes[i], recipeItem.ItemCount)
+			end
+		end
 	end
 
-	@EventSender("Logic", "EntityEventDispatcher")
+	@ExecSpace("ServerOnly")
+	@EventSender("Self")
 	handler HandleOnEntityPlacedEvent(OnEntityPlacedEvent event)
-		self:ConsumeRecipeItems()
+		self:ConsumeRecipeItems(event.Player)
 		self.Entity:RemoveComponent(PlaceableEntity)
 	end
 

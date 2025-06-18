@@ -1,8 +1,6 @@
 @Logic
 script InputManager extends Logic
 
-	property Entity Player = nil
-
 	property InventoryUI InventoryUI = "b46353dd-cee4-4399-905e-73ac8ddf282c"
 
 	property Entity CraftingUIGroup = "217d82ff-4cf0-44e3-b2c8-b370ca937020"
@@ -14,6 +12,8 @@ script InputManager extends Logic
 		-- Space: Client
 		---------------------------------------------------------
 		local key = event.key
+		local player = _UserService.LocalPlayer
+		
 		if key == KeyboardKey.Tab then
 			self.InventoryUI:ToggleInventory(not self.InventoryUI.Entity.Enable)
 		elseif key == KeyboardKey.C then

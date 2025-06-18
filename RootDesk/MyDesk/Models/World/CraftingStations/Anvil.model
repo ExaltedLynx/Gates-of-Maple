@@ -472,6 +472,24 @@
             "b": 0.192156866,
             "a": 1.0
           }
+        },
+        {
+          "TargetType": "script.CraftingStation",
+          "Name": "stationName",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+          },
+          "Value": "Anvil"
+        },
+        {
+          "TargetType": "script.CraftingStation",
+          "Name": "stationID",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "System.Int64, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+          },
+          "Value": 2
         }
       ],
       "EventLinks": [],

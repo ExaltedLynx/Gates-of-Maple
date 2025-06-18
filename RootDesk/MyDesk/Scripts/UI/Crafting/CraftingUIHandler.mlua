@@ -1,0 +1,12 @@
+@Logic
+script CraftingUIHandler extends Logic
+
+	property Entity hubMap = "bdadf19a-cc27-4a45-99c6-7a439c858a1b"
+
+	@ExecSpace("Server")
+	method void SpawnCraftingStation(string stationName)
+		local csEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(stationName), stationName, Vector3.zero, self.hubMap)
+		csEntity.PlaceableEntity:EnablePreviewColor()
+	end
+
+end

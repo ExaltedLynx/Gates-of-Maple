@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://87ff2a62-92bf-4291-821a-787738e43095",
+  "EntryKey": "codeblock://49609c36-d9c7-4ff6-867e-a14e1c8b2679",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,7 +22,7 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "87ff2a62-92bf-4291-821a-787738e43095",
+      "Id": "49609c36-d9c7-4ff6-867e-a14e1c8b2679",
       "Language": 1,
       "Name": "OnEntityPlacedEvent",
       "Type": 3,
