@@ -1,0 +1,44 @@
+@Component
+script BuildingWindow extends Component
+
+	@HideFromInspector
+	property Entity mBuildButton = "dfefd1ba-1ea7-4398-af33-0e7d64e9b72c"
+
+	property table buildButtons = {}
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		self._T.StationsScrollView = self.Entity:GetChildByName("StationsScrollView")
+		for _, craftingStation in ipairs(_CSDataService.CraftingStationsTable) do
+			self:AddButton(craftingStation.ID, craftingStation.Name)
+		end
+		
+		if self.mBuildButton ~= nil then
+			local toggleEnableFunc = function()
+				self.Entity.Parent:SetEnable(not self.Entity.Parent.Enable)
+			end
+			if self.mBuildButton.ButtonComponent == nil then
+				self.mBuildButton:AddComponent("MOD.Core.ButtonComponent")
+			end
+			self.mBuildButton:ConnectEvent(ButtonClickEvent, toggleEnableFunc)
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void AddButton(integer stationID, string stationName)
+		local button = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("BuildButton"), stationName.. "BuildButton", FastVector3(0,0,0), self._T.StationsScrollView)
+		button.BuildButtonUI:Init(stationID, stationName)
+		table.insert(self.buildButtons, button)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshButtons()
+		for i, buildButton in ipairs(self.buildButtons) do
+			---@type BuildButtonUI
+			local buttonHandler = buildButton.BuildButtonUI
+			local csRecipe = buttonHandler:GetStationRecipe()
+			buttonHandler.playerCanCraft = _CraftingHelper:CanPlayerCraftRecipe(csRecipe)
+		end
+	end
+
+end

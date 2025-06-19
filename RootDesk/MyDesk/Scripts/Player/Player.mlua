@@ -8,10 +8,12 @@ script Player extends Component
 	@HideFromInspector
 	property boolean IsInsideGate = false
 
+	@Sync
 	property boolean IsDevMode = false
 
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
+		self.IsDevMode = false
 		self.Inventory = self.Entity.Inventory
 		_InventoryEventDispatcher:Init(self.Entity)
 	end

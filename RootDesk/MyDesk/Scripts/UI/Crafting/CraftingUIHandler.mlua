@@ -6,6 +6,9 @@ script CraftingUIHandler extends Logic
 	@Sync
 	property boolean isPlayerBuilding = false
 
+	@Sync
+	property boolean isHoveringUI = false
+
 	@ExecSpace("Server")
 	method void SpawnCraftingStation(string stationName)
 		if self._T.currentBuildEntity ~= nil then

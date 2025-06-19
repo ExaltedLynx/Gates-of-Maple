@@ -13,7 +13,7 @@ script PlacedEntityHandler extends Logic
 	@ExecSpace("ServerOnly")
 	method void SaveNewPlacedEntities()
 		if #self.UnsavedPlacedEntities == #table.keys(self.LoadedEntities) then
-			log("No placed entities to save")
+			log("No new placed entities to save")
 			return
 		end
 		

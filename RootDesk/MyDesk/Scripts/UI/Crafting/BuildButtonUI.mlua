@@ -1,5 +1,5 @@
 @Component
-script UICraftingButton extends Component
+script BuildButtonUI extends Component
 
 	@HideFromInspector
 	property RecipeItemsView recipeItemsView = "27335e45-b1ca-4ecb-b04b-d4c110fc68bf"
@@ -14,6 +14,7 @@ script UICraftingButton extends Component
 		self._T.stationRecipe = _CSDataService.CraftingStationsTable[stationID].Recipe
 	end
 
+	@ExecSpace("ClientOnly")
 	method table GetStationRecipe()
 		return self._T.stationRecipe
 	end
@@ -25,6 +26,7 @@ script UICraftingButton extends Component
 		-- Sender: ButtonComponent
 		-- Space: Client
 		---------------------------------------------------------
+		log(self.playerCanCraft)
 		if self.playerCanCraft or _UserService.LocalPlayer.Player.IsDevMode then
 			_CraftingUIHandler:SpawnCraftingStation(self._T.stationName)
 		end
@@ -42,9 +44,11 @@ script UICraftingButton extends Component
 		if state == ButtonState.Hover then
 			self.recipeItemsView:InitRecipeItemsUI(self._T.stationRecipe)
 			self.recipeItemsView:ToggleVisibility(true)
+			_CraftingUIHandler.isHoveringUI = true
 		else
 			self.recipeItemsView:ToggleVisibility(false)
-		end 
+			_CraftingUIHandler.isHoveringUI = false
+		end
 	end
 
 	@ExecSpace("ClientOnly")

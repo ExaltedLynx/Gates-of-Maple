@@ -21,13 +21,17 @@ script CraftingHelper extends Logic
 
 	@ExecSpace("ClientOnly")
 	method boolean CanPlayerCraftRecipe(table recipeItems)
+		local matches = 0
 		local playerInv = _UserService.LocalPlayer.Inventory
 		for _, itemStack in pairs(playerInv.ItemStacks) do
 			for _, recipeData in ipairs(recipeItems) do
-				if itemStack.ItemID ~= recipeData.ItemID or itemStack.Size >= recipeData.ItemCount then
-					return false
+				if itemStack.ItemID == recipeData.ItemID and itemStack.Size >= recipeData.ItemCount then
+					matches += 1
 				end
 			end
+		end
+		if matches < #recipeItems then
+			return false
 		end
 		return true
 	end

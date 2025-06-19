@@ -1,0 +1,44 @@
+@Component
+script CSCraftingButton extends Component
+
+	property RecipeItemsView recipeItemsView = "be9b6665-3008-4a0b-b140-3ec74d796cd8"
+
+	property boolean playerCanCraft = false
+
+	@ExecSpace("ClientOnly")
+	method void Init(string itemID)
+		self._T.ItemID = itemID
+	end
+
+	@ExecSpace("ClientOnly")
+	method table GetItemRecipe()
+		return nil
+	end
+
+	@EventSender("Self")
+	handler HandleButtonClickEvent(ButtonClickEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: ButtonComponent
+		-- Space: Client
+		---------------------------------------------------------
+		
+		-- Parameters
+		-- local Entity = event.Entity
+		---------------------------------------------------------
+		
+	end
+
+	@EventSender("Self")
+	handler HandleButtonStateChangeEvent(ButtonStateChangeEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: ButtonComponent
+		-- Space: Client
+		---------------------------------------------------------
+		
+		-- Parameters
+		-- local state = event.state
+		---------------------------------------------------------
+		
+	end
+
+end

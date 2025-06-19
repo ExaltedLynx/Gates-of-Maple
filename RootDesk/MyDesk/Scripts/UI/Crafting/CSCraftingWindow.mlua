@@ -1,0 +1,30 @@
+@Component
+script CSCraftingWindow extends Component
+
+	property table craftingButtons = {}
+
+	property integer parentStationID = 0
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		self._T.CraftablesScrollView = self.Entity:GetChildByName("CraftablesScrollView")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void AddButton(string itemID)
+		local button = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("ItemCraftingButton"), itemID.. "CraftingButton", FastVector3(0,0,0), self._T.StationsScrollView)
+		button.CSCraftingButton:Init(itemID)
+		table.insert(self.craftingButtons, button)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void RefreshButtons()
+		for i, buildButton in ipairs(self.craftingButtons) do
+			---@type CSCraftingButton
+			local buttonHandler = buildButton.UICraftingButton
+			local csRecipe = buttonHandler:GetItemRecipe()
+			buttonHandler.playerCanCraft = _CraftingHelper:CanPlayerCraftRecipe(csRecipe)
+		end
+	end
+
+end

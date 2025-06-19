@@ -25,7 +25,8 @@
         "BaseModelId": "itemasset",
         "Id": "maplestoryitem$9d3af6dc7878464780146941dac27306",
         "Components": [
-          "script.MaterialItem"
+          "script.MaterialItem",
+          "MOD.Core.TriggerComponent"
         ],
         "Properties": [],
         "Values": [
@@ -46,6 +47,27 @@
               "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
             },
             "Value": "Scrap Metal"
+          },
+          {
+            "TargetType": "MOD.Core.TriggerComponent",
+            "Name": "IsPassive",
+            "ValueType": {
+              "$type": "MODNativeType",
+              "type": "System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+            },
+            "Value": true
+          },
+          {
+            "TargetType": "MOD.Core.TriggerComponent",
+            "Name": "CollisionGroup",
+            "ValueType": {
+              "$type": "MODNativeType",
+              "type": "MOD.Core.Physics.CollisionGroup, MOD.Core, Version=1.24.0.0, Culture=neutral, PublicKeyToken=null"
+            },
+            "Value": {
+              "$type": "MOD.Core.Physics.CollisionGroup, MOD.Core",
+              "Id": "47485dcfcc5d49b6b9b62fced7fa08da"
+            }
           }
         ],
         "EventLinks": [],

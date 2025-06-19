@@ -99,7 +99,6 @@ script Inventory extends Component
 			end
 			
 			if itemID == stack.ItemID then
-				log(stack.ItemID)
 				local addedToStack = math.min(maxStackSize - stack.Size, amountToAdd)
 				stack.Size += addedToStack
 				amountToAdd -= addedToStack

@@ -24,7 +24,7 @@
       "Description": "",
       "Id": "b6953423-814d-48d5-9f8d-0b4b782001ae",
       "Language": 1,
-      "Name": "CraftingStationWindow",
+      "Name": "BuildingWindow",
       "Type": 1,
       "Source": 0,
       "Target": null

@@ -14,14 +14,14 @@
     "Use": "Json",
     "Json": {
       "Version": 1,
-      "Name": "CraftingButton",
+      "Name": "BuildButton",
       "BaseModelId": null,
       "Id": "407ab896-b376-494c-9df1-083891d1ebfd",
       "Components": [
         "MOD.Core.UITransformComponent",
         "MOD.Core.SpriteGUIRendererComponent",
         "MOD.Core.ButtonComponent",
-        "script.UICraftingButton",
+        "script.BuildButtonUI",
         "MOD.Core.TextComponent"
       ],
       "Properties": [],
@@ -336,7 +336,7 @@
           "Value": true
         },
         {
-          "TargetType": "script.UICraftingButton",
+          "TargetType": "script.BuildButtonUI",
           "Name": "Enable",
           "ValueType": {
             "$type": "MODNativeType",
@@ -345,7 +345,7 @@
           "Value": true
         },
         {
-          "TargetType": "script.UICraftingButton",
+          "TargetType": "script.BuildButtonUI",
           "Name": "craftedItemName",
           "ValueType": {
             "$type": "MODNativeType",

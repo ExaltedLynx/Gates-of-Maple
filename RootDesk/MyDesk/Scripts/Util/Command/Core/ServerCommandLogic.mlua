@@ -41,6 +41,24 @@ script ServerCommandLogic extends Logic
 					player.Inventory:ClearInventory()
 					log(string.format("Cleared inventory for %s", player.PlayerComponent.Nickname))
 				end
+			},
+			["give"] = {
+				["desc"] = "Spawns an item into your inventory",
+				["func"] = function(userId)
+					log("No item ID given")
+					_UIToast:ShowMessage("No item ID given")
+				end,
+				["string"] = {
+					["desc"] = "ID of item to spawn and amount to spawn",
+					["func"] = function(cmdStr, userId)
+						local strLen = string.len(cmdStr)
+						local id = _UtilLogic:SubString(cmdStr, 1, strLen - 1)
+						local count = _UtilLogic:SubString(cmdStr, strLen, 1)
+						local player = _UserService:GetUserEntityByUserId(userId)
+						player.Inventory:AddItem(id, tonumber(count))
+						log(string.format("Gave %s %s %s", player.PlayerComponent.Nickname, count, id))
+					end
+				}
 			}
 		}
 		return actions

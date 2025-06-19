@@ -35,7 +35,7 @@ script PlaceableEntity extends Component
 		-- Space: Client
 		---------------------------------------------------------
 		local key = event.key
-		if not self.isPlaced then
+		if not self.isPlaced and not _CraftingUIHandler.isHoveringUI then
 			if key == KeyboardKey.Mouse0 and self.isPlaceable then
 				_EntityEventDispatcher:SendOnEntityPlacedEvent(self.Entity, _ExecSpaceEnum.Both)
 			elseif key == KeyboardKey.Mouse1 then

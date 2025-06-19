@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://8564f886-7360-4b36-bbac-efeccf75b362",
+  "EntryKey": "codeblock://b934faa1-4470-4b0a-ac32-274b3f338591",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,9 +22,9 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "8564f886-7360-4b36-bbac-efeccf75b362",
+      "Id": "b934faa1-4470-4b0a-ac32-274b3f338591",
       "Language": 1,
-      "Name": "UICraftingButton",
+      "Name": "CSCraftingWindow",
       "Type": 1,
       "Source": 0,
       "Target": null

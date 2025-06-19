@@ -38,4 +38,11 @@ script RecipeItemsView extends Component
 		end
 	end
 
+	@ExecSpace("ClientOnly")
+	method void Reset()
+		for _,childEntity in ipairs(self._T.recipeItemsUI) do
+			_EntityService:Destroy(childEntity)
+		end
+	end
+
 end
