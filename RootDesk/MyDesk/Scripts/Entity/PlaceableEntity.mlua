@@ -50,9 +50,9 @@ script PlaceableEntity extends Component
 		-- Sender: TriggerComponent
 		-- Space: Server, Client
 		---------------------------------------------------------
-		
-		-- Parameters
-		-- local TriggerBodyEntity = event.TriggerBodyEntity
+		local TriggerBodyEntity = event.TriggerBodyEntity
+		self.isPlaceable = false
+		self.Entity.SpriteRendererComponent.Color = self.ObstructedColor
 		
 	end
 
@@ -62,9 +62,9 @@ script PlaceableEntity extends Component
 		-- Sender: TriggerComponent
 		-- Space: Server, Client
 		---------------------------------------------------------
-		
-		-- Parameters
-		-- local TriggerBodyEntity = event.TriggerBodyEntity
+		local TriggerBodyEntity = event.TriggerBodyEntity
+		self.isPlaceable = true
+		self.Entity.SpriteRendererComponent.Color = self.PlaceableColor
 		
 	end
 

@@ -56,4 +56,12 @@ script UICraftingButton extends Component
 		end
 	end
 
+	@ExecSpace("ClientOnly")
+	@EventSender("Logic", "EntityEventDispatcher")
+	handler HandleOnEntitiesLoadedEvent(OnEntitiesLoadedEvent event)
+		if event.PlacedEntities[self._T.stationName] ~= nil then
+			self.Entity.ButtonComponent.Enable = false
+		end
+	end
+
 end

@@ -5,7 +5,7 @@ script YSortComponent extends Component
 	method void OnUpdate(number delta)
 		--To Y-Sort dynamic(moving) entities at runtime such as the player, an entity's depth is set to it's current Y position. Updates on both Client and Server.
 		--LIMITATIONS: Sprites seem to disappear if their depth is set below -9 or above 4990. Because their depth is equivalent to their Y Position, make sure the playable area of your map on the Y-Axis is between -9 and 4990.
-		if self.Entity.CurrentMapName:compare("map01") then
+		if self.Entity.CurrentMapName == "map01" then
 			self.Entity.TransformComponent.Position.z = self.Entity.TransformComponent.Position.y
 		end
 	end

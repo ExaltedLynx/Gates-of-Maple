@@ -306,7 +306,7 @@
             "$type": "MODNativeType",
             "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
           },
-          "Value": "Player"
+          "Value": "MapLayer0"
         },
         {
           "TargetType": "MOD.Core.RigidbodyComponent",
@@ -390,6 +390,15 @@
             "x": -0.035,
             "y": 0.37325
           }
+        },
+        {
+          "TargetType": "MOD.Core.AvatarRendererComponent",
+          "Name": "OrderInLayer",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+          },
+          "Value": 3
         }
       ],
       "EventLinks": [],

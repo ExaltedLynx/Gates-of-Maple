@@ -99,7 +99,7 @@
       {
         "id": "c82af071-9f0c-4683-9e8e-cf42e1b8729f",
         "path": "/ui/CraftingUIGroup/CraftingStationWindow",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.CraftingStationWindow",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.CraftingStationWindow,MOD.Core.ButtonComponent",
         "jsonString": {
           "name": "CraftingStationWindow",
           "path": "/ui/CraftingUIGroup/CraftingStationWindow",
@@ -167,6 +167,7 @@
             {
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "OverrideSorting": false,
+              "RaycastTarget": true,
               "Enable": true
             },
             {
@@ -177,6 +178,51 @@
                 "IsRelative": false,
                 "EntityId": "dfefd1ba-1ea7-4398-af33-0e7d64e9b72c"
               }
+            },
+            {
+              "@type": "MOD.Core.ButtonComponent",
+              "Colors": {
+                "NormalColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "HighlightedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "PressedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "SelectedColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "DisabledColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "ColorMultiplier": 1.0,
+                "FadeDuration": 0.1
+              },
+              "ImageRUIDs": {
+                "HighlightedSprite": null,
+                "PressedSprite": null,
+                "SelectedSprite": null,
+                "DisabledSprite": null
+              },
+              "OverrideSorting": false,
+              "Enable": true
             }
           ],
           "@version": 1
@@ -440,7 +486,7 @@
                 "b": 0.236328125,
                 "a": 1.0
               },
-              "RaycastTarget": false,
+              "RaycastTarget": true,
               "Enable": true
             },
             {

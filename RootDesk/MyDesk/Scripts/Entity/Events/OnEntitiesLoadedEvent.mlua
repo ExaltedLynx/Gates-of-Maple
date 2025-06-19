@@ -1,0 +1,11 @@
+@Event
+script OnEntitiesLoadedEvent extends EventType
+
+	property table PlacedEntities = {}
+
+	method OnEntitiesLoadedEvent Init(table placedEntities)
+		self.PlacedEntities = placedEntities
+		return self
+	end
+
+end

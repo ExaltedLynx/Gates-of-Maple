@@ -19,6 +19,13 @@ script CraftingUIHandler extends Logic
 	@ExecSpace("Server")
 	method void CancelCurrentBuild()
 		_EntityService:Destroy(self._T.currentBuildEntity)
+		self._T.currentBuildEntity = nil 
+		self.isPlayerBuilding = false
+	end
+
+	@EventSender("Logic", "EntityEventDispatcher")
+	handler HandleOnEntityPlacedEvent(OnEntityPlacedEvent event)
+		self._T.currentBuildEntity = nil
 		self.isPlayerBuilding = false
 	end
 

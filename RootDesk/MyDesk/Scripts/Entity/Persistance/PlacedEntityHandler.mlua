@@ -3,6 +3,8 @@ script PlacedEntityHandler extends Logic
 
 	property table UnsavedPlacedEntities = {}
 
+	property table LoadedEntities = {}
+
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		self._T.globalDataStorage = _DataStorageService:GetGlobalDataStorage("GlobalData")
@@ -10,7 +12,7 @@ script PlacedEntityHandler extends Logic
 
 	@ExecSpace("ServerOnly")
 	method void SaveNewPlacedEntities()
-		if #self.UnsavedPlacedEntities == 0 then
+		if #self.UnsavedPlacedEntities == #table.keys(self.LoadedEntities) then
 			log("No placed entities to save")
 			return
 		end
@@ -21,10 +23,10 @@ script PlacedEntityHandler extends Logic
 			local worldPos = entity.TransformComponent.WorldPosition
 			log(worldPos)
 			---@type string
-			local stationName = entity.CraftingStation.stationName
-			log(stationName)
+			local entityName = entity.CraftingStation.stationName
+			log(entityName)
 			local worldPosStr = worldPos.x .. "," .. worldPos.y .. "," .. worldPos.z
-			entityPosTable[stationName] = worldPosStr
+			entityPosTable[entityName] = worldPosStr
 		end
 		local serializedData = _HttpService:JSONEncode(entityPosTable)
 		self._T.globalDataStorage:SetAsync("PlacedEntities", serializedData, 
@@ -51,13 +53,18 @@ script PlacedEntityHandler extends Logic
 		end
 		
 		local entityPosTable = _HttpService:JSONDecode(serializedData)
-		for stationName, posStr in pairs(entityPosTable) do
+		for entityName, posStr in pairs(entityPosTable) do
+			log(entityName)
 			local xyzTokens = _UtilLogic:Split(posStr, ",")
 			local x = tonumber(xyzTokens[1]) local y = tonumber(xyzTokens[2]) local z = tonumber(xyzTokens[3])
-			local placedEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(stationName), stationName, Vector3(x, y, z), parent)
+			local placedEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(entityName), entityName, Vector3(x, y, z), parent)
 			placedEntity:RemoveComponent(PlaceableEntity)
+			placedEntity.SpriteRendererComponent.OrderInLayer = 3
+			placedEntity.TagComponent:AddTag("Sortable")
+			placedEntity.TagComponent:AddTag("Collidable")
+			self.LoadedEntities[entityName] = placedEntity
+			table.insert(self.UnsavedPlacedEntities, placedEntity)
 		end
-		
 	end
 
 	@EventSender("Service", "UserService")
@@ -69,7 +76,7 @@ script PlacedEntityHandler extends Logic
 		local UserId = event.UserId
 		local player = _UserService:GetUserEntityByUserId(UserId)
 		self:LoadPlacedEntities(player.CurrentMap)
-		
+		_EntityEventDispatcher:SendOnEntitiesLoadedEvent(self.LoadedEntities)
 	end
 
 	@EventSender("Service", "UserService")

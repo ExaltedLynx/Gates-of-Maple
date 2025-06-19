@@ -26,4 +26,9 @@ script EntityEventDispatcher extends Logic
 		self:SendEvent(event)
 	end
 
+	@ExecSpace("Multicast")
+	method void SendOnEntitiesLoadedEvent(table placedEntities)
+		self:SendEvent(OnEntitiesLoadedEvent():Init(placedEntities))
+	end
+
 end

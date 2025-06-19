@@ -26,7 +26,7 @@ script CraftingStationWindow extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method void AddButton(integer stationID, string stationName, string spriteRUID)
+	method void AddButton(integer stationID, string stationName)
 		local button = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("CraftingButton"), stationName.. "CraftButton", FastVector3(0,0,0), self._T.CraftablesScrollView)
 		button.UICraftingButton:Init(stationID, stationName)
 		table.insert(self.buildButtons, button)
@@ -40,6 +40,20 @@ script CraftingStationWindow extends Component
 			local csRecipe = buttonHandler:GetStationRecipe()
 			buttonHandler.playerCanCraft = _CraftingHelper:CanPlayerCraftRecipe(csRecipe)
 		end
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Self")
+	handler HandleButtonStateChangeEvent(ButtonStateChangeEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: ButtonComponent
+		-- Space: Client
+		---------------------------------------------------------
+		local state = event.state
+		log(state)
+		if state == ButtonState.Hover then
+			log("test")
+		end 
 	end
 
 end
