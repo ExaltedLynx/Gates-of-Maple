@@ -3,19 +3,97 @@ script PlayerEquipment extends Component
 
 	property table equippedItems = {}
 
-	@ExecSpace("Multicast")
-	method void EquipArmor(EquipmentItemData equipment)
-		if equipment.EquipmentType == _EquipmentTypesEnum.Helmet then
+	@HideFromInspector
+	property CostumeManagerComponent CostumeManager = nil
+
+	@HideFromInspector
+	property PlayerStats PlayerStats = nil
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		self.CostumeManager = self.Entity.CostumeManagerComponent
+		self.PlayerStats = self.Entity.PlayerStats
+	end
+
+	@ExecSpace("ServerOnly")
+	method void EquipItem(EquipmentItemData equipment)
+		local equipmentType = equipment.EquipmentType
+		if equipmentType == _EquipmentTypeEnum.Helmet then
 			self.equippedItems[1] = equipment
-		elseif equipment.EquipmentType == _EquipmentTypesEnum.ChestPlate then
+		elseif equipmentType == _EquipmentTypeEnum.ChestPlate then
 			self.equippedItems[2] = equipment
-		elseif equipment.EquipmentType == _EquipmentTypesEnum.Leggings then
+		elseif equipmentType == _EquipmentTypeEnum.Leggings then
 			self.equippedItems[3] = equipment
-		elseif equipment.EquipmentType == _EquipmentTypesEnum.Boots then
+		elseif equipmentType == _EquipmentTypeEnum.Boots then
 			self.equippedItems[4] = equipment
 		else --Weapon
 			self.equippedItems[5] = equipment
 		end
+		
+		local costumeType = _EquipmentTypeEnum:GetEquipmentCostumeType(equipmentType)
+		self.CostumeManager:SetEquip(costumeType, equipment:GetCostumeRUID())
+	end
+
+	@ExecSpace("ServerOnly")
+	method void UnequipItem(integer equipmentType)
+		self.equippedItems[equipmentType+1] = nil
+		---@type MapleAvatarItemCategory
+		local costumeType = _EquipmentTypeEnum:GetEquipmentCostumeType(equipmentType)
+		self.CostumeManager:SetEquip(costumeType, nil)
+	end
+
+	@ExecSpace("ServerOnly")
+	method EquipmentItemData GetEquippedArmor(integer equipmentType)
+		return self.equippedItems[equipmentType+1]
+	end
+
+	@ExecSpace("ServerOnly")
+	method WeaponItemData GetEquippedWeapon()
+		if self.equippedItems[5] == nil then
+			return nil
+		else
+			return self.equippedItems[5]:AsWeaponData()
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Self")
+	handler HandleOnItemEquippedEvent(OnItemEquippedEvent event)
+		---@type EquipmentItemData
+		local equippedItem = _ItemDataService.ItemTable[event.EquippedItemID]
+		self:EquipItem(equippedItem)
+		if equippedItem.ItemType == _ItemTypes.Armor then
+			self.PlayerStats:AddStatsFromArmor(equippedItem:AsArmorData())
+		end
+		
+		
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Self")
+	handler HandleOnItemUnequippedEvent(OnItemUnequippedEvent event)
+		self:UnequipItem(event.EquipmentType)
+		---@type EquipmentItemData
+		local unequippedItem = _ItemDataService.ItemTable[event.UnequippedItemID]
+		if unequippedItem.ItemType == _ItemTypes.Armor then
+			self.PlayerStats:RemoveStatsFromArmor(unequippedItem:AsArmorData())
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Self")
+	handler HandleOnEquipmentLoadedEvent(OnEquipmentLoadedEvent event)
+		table.initialize(self.equippedItems, event.EquippedItems)
+		for _, equippedItem in pairs(self.equippedItems) do
+			local costumeType = _EquipmentTypeEnum:GetEquipmentCostumeType(equippedItem.EquipmentType)
+			self.CostumeManager:SetEquip(costumeType, equippedItem:GetCostumeRUID())
+			if equippedItem.ItemType == _ItemTypes.Armor then
+				---@type ArmorItemData
+				local armorData = equippedItem
+				self.PlayerStats:AddStatsFromArmor(armorData)
+			end
+		end
+		
 	end
 
 end

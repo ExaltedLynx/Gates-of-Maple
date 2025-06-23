@@ -5,29 +5,48 @@ script ItemDataService extends Logic
 
 	property integer ItemsDataSetRowCount = 0
 
+	property table csCraftableItems = {}
+
 	method void OnBeginPlay()
+		_ItemTypes:Init()
+		_EquipmentTypeEnum:Init()
+		_SkillDataService:InitSkillData()
+		
 		local itemsDataSet = _DataService:GetTable("ItemsDataSet")
 		local rowCount = itemsDataSet:GetRowCount()
 		log("Retreiving ItemData from ItemsDataSet")
 		for i = 1, rowCount do
 			local id = itemsDataSet:GetCell(i, "ID")
-			local itemType = itemsDataSet:GetCell(i, "ItemType")
+		
+			local itemType = _ItemTypes:FromString(itemsDataSet:GetCell(i, "ItemType"))
 			local name = itemsDataSet:GetCell(i, "Name")
 			local iconRUID = itemsDataSet:GetCell(i, "IconRUID")
 			local maxStackSize = tonumber(itemsDataSet:GetCell(i, "MaxStackSize"))
 			local tier = tonumber(itemsDataSet:GetCell(i, "Tier"))
-			local equipmentType = tonumber(itemsDataSet:GetCell(i, "EquipmentType"))
-			local skills = itemsDataSet:GetCell(i, "Skills")
-			local stats = itemsDataSet:GetCell(i, "Stats")
-			
+			local equipmentType =  _EquipmentTypeEnum:FromString(itemsDataSet:GetCell(i, "EquipmentType"))
+		
+			--Initialize required item data
 			local data = ItemData():Init(i, id, itemType, name, iconRUID, maxStackSize, tier)
 			
-			if skills ~= "" then
-				--parse str to table
-				--data = WeaponItemData():InitWeapon(data, skills, equipmentType)
-			end
-			if stats ~= "" then
+			--Initialize weapon and armor items
+			local skills = itemsDataSet:GetCell(i, "Skills")
+			local stats = itemsDataSet:GetCell(i, "Stats")
+			if not _UtilLogic:IsNilorEmptyString(skills) then
+				local baseDamage = tonumber(itemsDataSet:GetCell(i, "BaseDamage"))
+				data = WeaponItemData():InitWeapon(data, baseDamage, self:ParseWeaponSkills(skills), equipmentType)
+			elseif not _UtilLogic:IsNilorEmptyString(stats) then
 				data = ArmorItemData():InitArmor(data, self:ParseArmorStats(stats), equipmentType)
+			end
+			
+			--Sets an item's recipe and populates every crafting station's craftable item table
+			local csName = itemsDataSet:GetCell(i, "Station")
+			if not _UtilLogic:IsNilorEmptyString(csName) then
+				local recipe = itemsDataSet:GetCell(i, "Recipe")
+				data:SetRecipe(_RecipeHelper:ParseRecipe(recipe))
+				if self.csCraftableItems[csName] == nil then
+					self.csCraftableItems[csName] = {}
+				end
+				table.insert(self.csCraftableItems[csName], data)
 			end
 			
 			if self.ItemTable[id] ~= nil then
@@ -35,16 +54,31 @@ script ItemDataService extends Logic
 			end
 			
 			self.ItemTable[id] = data
+			
 		end
 		self.ItemsDataSetRowCount = rowCount
 	end
 
-	method void ParseWeaponSkills(string weaponSkillsStr)
-		
+	method table ParseWeaponSkills(string weaponSkillsStr)
+		local skillNames = _UtilLogic:Split(weaponSkillsStr, ",")
+		local skillsTable = {}
+		for i = 1, 3, 1 do
+			local skillData = _SkillDataService.Skills[skillNames[i]]
+			if skillData ~= nil then
+				table.insert(skillsTable, skillData)
+			else
+				table.insert(skillsTable, nil)
+			end
+		end
+		return skillsTable
 	end
 
 	method table ParseArmorStats(string armorStatsStr)
-		local statsTable = _UtilLogic:Split(armorStatsStr, ",")
+		local statTokens = _UtilLogic:Split(armorStatsStr, ",")
+		local statsTable = {}
+		for _, token in ipairs(statTokens) do
+			table.insert(statsTable, tonumber(token))
+		end 
 		return statsTable
 	end
 

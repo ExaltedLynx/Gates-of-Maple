@@ -1,0 +1,32 @@
+@Logic
+script SkillCDTracker extends Logic
+
+	@Sync
+	property SyncTable<number> SkillCooldowns
+
+	@Sync
+	property number NewValue1 = 0
+
+	property SkillView skillViewUI = "97b96681-5c9e-44db-9f28-489b0dbfaf43"
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		--THIS LOGIC EXISTS TO PREVENT SKILL COOLDOWNS FROM RESETTING IF YOU QUICKLY REEQUIP THE SAME WEAPON
+	end
+
+	@ExecSpace("ServerOnly")
+	method void AddSkillCooldown(integer skillID, number remainingCooldown)
+		self.SkillCooldowns[skillID] = remainingCooldown
+	end
+
+	@ExecSpace("ServerOnly")
+	method void ClearSkillCooldown(integer skillID)
+		self.SkillCooldowns[skillID] = 0
+	end
+
+	@ExecSpace("Client")
+	method void SyncSkillCDTimerToClient(integer skillID, integer skillNum, number cooldown)
+		self.skillViewUI:StartSkillCDTimer(skillNum, cooldown, self.SkillCooldowns[skillID])
+	end
+
+end

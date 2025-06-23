@@ -1,17 +1,24 @@
 @Logic
-script InputManager extends Logic
+script UIInputManager extends Logic
 
 	property InventoryUI InventoryUI = "b46353dd-cee4-4399-905e-73ac8ddf282c"
+
+	property Entity PlayerInfoUI = "9c8c77b3-0935-4ffa-8efe-4f6c901af471"
 
 	property Entity BuildingUI = "c82af071-9f0c-4683-9e8e-cf42e1b8729f"
 
 	property Entity CraftingUI = "484181d8-3fa1-4555-ae7d-52f059901e84"
 
+	@Sync
 	property integer currentOpenUI = 0
 
 	@ExecSpace("ClientOnly")
 	method boolean IsTheSameOrNoUIOpen(integer UIType)
 		return self.currentOpenUI == _UITypeEnum.None or self.currentOpenUI == UIType
+	end
+
+	method boolean IsAnyUIOpen()
+		return self.currentOpenUI > 0
 	end
 
 	@EventSender("Service", "InputService")
@@ -25,12 +32,14 @@ script InputManager extends Logic
 		
 		if key == KeyboardKey.Tab and self:IsTheSameOrNoUIOpen(_UITypeEnum.Inventory) then
 			self.InventoryUI:ToggleInventory(not self.InventoryUI.Entity.Enable)
+			self.PlayerInfoUI:SetEnable(not self.PlayerInfoUI.Enable)
 			if self.InventoryUI.Entity.Enable then
 				self.currentOpenUI = _UITypeEnum.Inventory
 			else --Disabled
 				self.currentOpenUI = _UITypeEnum.None
 			end
-		elseif key == KeyboardKey.C and player.CurrentMapName == "map01" and self:IsTheSameOrNoUIOpen(_UITypeEnum.Build) then 
+			
+		elseif key == KeyboardKey.C and player.CurrentMapName == "Hub" and self:IsTheSameOrNoUIOpen(_UITypeEnum.Build) then 
 			self.BuildingUI:SetEnable(not self.BuildingUI.Enable)
 			if self.BuildingUI.Enable then
 				self.BuildingUI.BuildingWindow:RefreshButtons()
@@ -39,14 +48,21 @@ script InputManager extends Logic
 				self.BuildingUI:GetChildByName("RecipeItemsView").RecipeItemsView:Reset()
 				self.currentOpenUI = _UITypeEnum.None
 			end
+			
 		elseif key == KeyboardKey.E and self:IsTheSameOrNoUIOpen(_UITypeEnum.Crafting) then
-			self.CraftingUI:SetEnable(not self.BuildingUI.Enable)
+			local csComp = player.Player:FindClosestCraftingStation()
+			if csComp == nil then return end
+			
+			self.CraftingUI:SetEnable(not self.CraftingUI.Enable)
 			if self.CraftingUI.Enable then
+				self.CraftingUI.CSCraftingWindow:SetParentStation(csComp)
 				self.CraftingUI.CSCraftingWindow:RefreshButtons()
 				self.currentOpenUI = _UITypeEnum.Crafting
+				player.Player:ToggleMovementComponent() --off
 			else --Disabled
 				self.CraftingUI:GetChildByName("RecipeItemsView").RecipeItemsView:Reset()
 				self.currentOpenUI = _UITypeEnum.None
+				player.Player:ToggleMovementComponent() --on
 			end
 		end
 	end

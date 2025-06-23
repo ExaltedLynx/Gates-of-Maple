@@ -19,11 +19,11 @@ script InventoryEventDispatcher extends Logic
 		local event = InventoryInitEvent()
 		event.ItemStacks = self.playerInv.ItemStacks
 		self:SendEvent(event)
-		self:SendInvInitEventToClient(event)
+		self:SendInventoryInitEventToClient(event)
 	end
 
 	@ExecSpace("Client")
-	method void SendInvInitEventToClient(InventoryInitEvent event)
+	method void SendInventoryInitEventToClient(InventoryInitEvent event)
 		self.playerInv.ItemStacks = event.ItemStacks
 		self:SendEvent(event)
 	end
@@ -79,32 +79,28 @@ script InventoryEventDispatcher extends Logic
 	end
 
 	@ExecSpace("Server")
-	method void SendHeldItemChangedEvent(integer slotIndex)
-		local event = HeldItemChangedEvent()
-		---@type ItemStack
-		local heldItem = self.playerInv.ItemStacks[slotIndex]
-		event.ItemID = heldItem.ItemID
-		event.SlotIndex = slotIndex
-		event.ItemCount = heldItem.Size
-		self:SendHeldItemChangedEventToClient(slotIndex, self.UserID)
+	method void SendHeldItemChangedEvent(ItemStack heldItem)
+		local event = HeldItemChangedEvent():Init(heldItem)
+		self:SendHeldItemChangedEventToClient(heldItem, self.UserID)
 		self:SendEvent(event)
 	end
 
 	@ExecSpace("Client")
-	method void SendHeldItemChangedEventToClient(integer slotIndex)
-		local event = HeldItemChangedEvent()
-		---@type ItemStack
-		local heldItem = self.playerInv.ItemStacks[slotIndex]
-		event.ItemID = heldItem.ItemID
-		event.SlotIndex = slotIndex
-		event.ItemCount = heldItem.Size
+	method void SendHeldItemChangedEventToClient(ItemStack heldItem)
+		local event = HeldItemChangedEvent():Init(heldItem)
 		self:SendEvent(event)
 	end
 
 	@ExecSpace("Client")
-	method void SendHeldItemClearedEvent()
+	method void SendHeldItemClearedEventToClient()
 		self.inventoryUI:ClearPlayerHeldItem()
 		self:SendEvent(HeldItemClearedEvent())
+	end
+
+	@ExecSpace("Server")
+	method void SendHeldItemClearedEventToServer()
+		self:SendEvent(HeldItemClearedEvent())
+		self:SendHeldItemClearedEventToClient()
 	end
 
 	@ExecSpace("Client")
@@ -117,7 +113,7 @@ script InventoryEventDispatcher extends Logic
 	@ExecSpace("Server")
 	method void ReturnHeldItemToInventory()
 		self.playerInv:ReturnHeldItemToInventory()
-		self:SendHeldItemClearedEvent()
+		self:SendHeldItemClearedEventToClient()
 	end
 
 end

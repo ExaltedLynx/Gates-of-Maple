@@ -1,0 +1,36 @@
+@Logic
+script SkillDataService extends Logic
+
+	property table Skills = {}
+
+	property integer rowCount = 0
+
+	method void InitSkillData()
+		local skillsDataSet = _DataService:GetTable("SkillsDataSet")
+		self.rowCount = skillsDataSet:GetRowCount()
+		log("Retreiving SkillData from SkillsDataSet")
+		for i = 1, self.rowCount do
+			local skillName = skillsDataSet:GetCell(i, "Name")
+			local parentWpnType = _EquipmentTypeEnum:FromString(skillsDataSet:GetCell(i, "ParentWeaponType"))
+			local baseDmg = tonumber(skillsDataSet:GetCell(i, "BaseDamage"))
+			local statBuffPercent = tonumber(skillsDataSet:GetCell(i, "StatBuffPercent"))
+			local cooldown = tonumber(skillsDataSet:GetCell(i, "Cooldown"))
+			local hitboxSize = self:ParseHitboxSize(skillsDataSet:GetCell(i, "HitboxSize"))
+			local iconRUID = skillsDataSet:GetCell(i, "IconRUID")
+			local animRUID = skillsDataSet:GetCell(i, "AnimRUID")
+			local sfxRUID = skillsDataSet:GetCell(i, "SfxRUID")
+			
+			local skillData = SkillData():Init(i, skillName, parentWpnType, baseDmg, statBuffPercent, cooldown, hitboxSize, iconRUID, animRUID, sfxRUID)
+			self.Skills[skillName] = skillData
+		end
+		for i = 1, self.rowCount, 1 do
+			_SkillCDTracker.SkillCooldowns[i] = 0
+		end
+	end
+
+	method Vector2 ParseHitboxSize(string hitBoxSizeStr)
+		local sizeTokens = _UtilLogic:Split(hitBoxSizeStr, ",")
+		return Vector2(tonumber(sizeTokens[1]), tonumber(sizeTokens[2]))
+	end
+
+end

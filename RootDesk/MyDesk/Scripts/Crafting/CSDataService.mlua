@@ -11,24 +11,12 @@ script CSDataService extends Logic
 			local ID = i
 			local name = csDataSet:GetCell(i, "Name")
 			local tier = tonumber(csDataSet:GetCell(i, "Tier"))
-			local recipe = self:ParseRecipe(csDataSet:GetCell(i, "Recipe"))
+			local recipe = _RecipeHelper:ParseRecipe(csDataSet:GetCell(i, "Recipe"))
 			local buildTime = tonumber(csDataSet:GetCell(i, "BuildTime"))
 			
 			local csData = CraftingStationData():Init(ID, name, tier, recipe, buildTime)
 			table.insert(self.CraftingStationsTable, csData)
 		end
-	end
-
-	method table ParseRecipe(string recipeStr)
-		local recipeItems = {}
-		local tokens = _UtilLogic:Split(recipeStr, ",")
-		for i = 1, #tokens - 1, 2 do
-											   --itemID              itemCount
-			local recipeData = RecipeData():Init(tokens[i], tonumber(tokens[i+1]))
-			--log("RecipeData: " .. recipeData.ItemID .. " " .. recipeData.ItemCount)
-			table.insert(recipeItems, recipeData)
-		end
-		return recipeItems
 	end
 
 end

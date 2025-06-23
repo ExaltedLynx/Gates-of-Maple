@@ -1,0 +1,11 @@
+@Event
+script OnItemEquippedEvent extends EventType
+
+	property string EquippedItemID = ""
+
+	method OnItemEquippedEvent Init(string equippedItemID)
+		self.EquippedItemID = equippedItemID
+		return self
+	end
+
+end

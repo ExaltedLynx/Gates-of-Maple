@@ -53,15 +53,21 @@
         {
           "Id": "47485dcfcc5d49b6b9b62fced7fa08da",
           "Name": "Item"
+        },
+        {
+          "Id": "d2ddeb72506f466f94d41a95ae101061",
+          "Name": "CraftingStation"
         }
       ],
       "Matrix": {
         "73017cc2ca884dfcb9fb98db7cc44848": [
           "73017cc2ca884dfcb9fb98db7cc44848",
-          "47485dcfcc5d49b6b9b62fced7fa08da"
+          "47485dcfcc5d49b6b9b62fced7fa08da",
+          "d2ddeb72506f466f94d41a95ae101061"
         ],
         "MOD@TriggerBox": [
-          "MOD@TriggerBox"
+          "MOD@TriggerBox",
+          "d2ddeb72506f466f94d41a95ae101061"
         ],
         "MOD@HitBox": [
           "MOD@HitBox"
@@ -78,25 +84,38 @@
         "0639c22a20d34ec88be45b43fee3e333": [
           "8992acd1e8cd45838db6f10a7b41df09",
           "b1facdcb5b004e878956c20d7e4b440f",
-          "47485dcfcc5d49b6b9b62fced7fa08da"
+          "47485dcfcc5d49b6b9b62fced7fa08da",
+          "d2ddeb72506f466f94d41a95ae101061"
         ],
         "8992acd1e8cd45838db6f10a7b41df09": [
           "0639c22a20d34ec88be45b43fee3e333",
           "b1facdcb5b004e878956c20d7e4b440f",
-          "47485dcfcc5d49b6b9b62fced7fa08da"
+          "47485dcfcc5d49b6b9b62fced7fa08da",
+          "d2ddeb72506f466f94d41a95ae101061"
         ],
         "b1facdcb5b004e878956c20d7e4b440f": [
           "0639c22a20d34ec88be45b43fee3e333",
           "8992acd1e8cd45838db6f10a7b41df09",
           "b1facdcb5b004e878956c20d7e4b440f",
-          "47485dcfcc5d49b6b9b62fced7fa08da"
+          "47485dcfcc5d49b6b9b62fced7fa08da",
+          "d2ddeb72506f466f94d41a95ae101061"
         ],
         "47485dcfcc5d49b6b9b62fced7fa08da": [
           "73017cc2ca884dfcb9fb98db7cc44848",
           "0639c22a20d34ec88be45b43fee3e333",
           "8992acd1e8cd45838db6f10a7b41df09",
           "b1facdcb5b004e878956c20d7e4b440f",
-          "47485dcfcc5d49b6b9b62fced7fa08da"
+          "47485dcfcc5d49b6b9b62fced7fa08da",
+          "d2ddeb72506f466f94d41a95ae101061"
+        ],
+        "d2ddeb72506f466f94d41a95ae101061": [
+          "73017cc2ca884dfcb9fb98db7cc44848",
+          "MOD@TriggerBox",
+          "0639c22a20d34ec88be45b43fee3e333",
+          "8992acd1e8cd45838db6f10a7b41df09",
+          "b1facdcb5b004e878956c20d7e4b440f",
+          "47485dcfcc5d49b6b9b62fced7fa08da",
+          "d2ddeb72506f466f94d41a95ae101061"
         ]
       }
     }

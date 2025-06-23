@@ -6,38 +6,48 @@ script CSCraftingButton extends Component
 	property boolean playerCanCraft = false
 
 	@ExecSpace("ClientOnly")
-	method void Init(string itemID)
+	method void Init(string itemID, string itemName, string iconRUID, table recipe)
 		self._T.ItemID = itemID
+		self._T.Recipe = recipe
+		---@type SpriteGUIRendererComponent
+		local spriteRenderer = self.Entity:GetChildByName("ItemIcon").SpriteGUIRendererComponent
+		spriteRenderer.ImageRUID = iconRUID
+		---@type TextRendererComponent
+		local textComp = self.Entity:GetChildByName("ItemName").TextComponent
+		textComp.Text = itemName
+		
 	end
 
 	@ExecSpace("ClientOnly")
 	method table GetItemRecipe()
-		return nil
+		return self._T.Recipe
 	end
 
+	@ExecSpace("ClientOnly")
 	@EventSender("Self")
 	handler HandleButtonClickEvent(ButtonClickEvent event)
 		--------------- Native Event Sender Info ----------------
 		-- Sender: ButtonComponent
 		-- Space: Client
 		---------------------------------------------------------
-		
-		-- Parameters
-		-- local Entity = event.Entity
-		---------------------------------------------------------
+		_CraftingUIHandler:SendOnItemCraftedPreEvent(self._T.ItemID, 1)
 		
 	end
 
+	@ExecSpace("ClientOnly")
 	@EventSender("Self")
 	handler HandleButtonStateChangeEvent(ButtonStateChangeEvent event)
 		--------------- Native Event Sender Info ----------------
 		-- Sender: ButtonComponent
 		-- Space: Client
 		---------------------------------------------------------
-		
-		-- Parameters
-		-- local state = event.state
-		---------------------------------------------------------
+		local state = event.state
+		if state == ButtonState.Hover then
+			self.recipeItemsView:InitRecipeItemsUI(self._T.Recipe)
+			self.recipeItemsView:ToggleVisibility(true)
+		else
+			self.recipeItemsView:ToggleVisibility(false)
+		end
 		
 	end
 

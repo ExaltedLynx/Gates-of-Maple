@@ -1,54 +1,67 @@
 @Component
 script PlayerStats extends Component
 
-	@Sync
 	property number Strength = 1
 
-	@Sync
 	property number Dexterity = 1
 
-	@Sync
 	property number Intellect = 1
 
-	@Sync
 	property number Defense = 1
 
-	method void AddToStat(string statType, number amount)
-		if statType == "Strength" then
+	method void AddToStat(integer statType, number amount)
+		if statType == _StatTypeEnum.Strength then
 			self.Strength += amount
-		elseif statType == "Dexterity" then
+		elseif statType == _StatTypeEnum.Dexterity then
 			self.Dexterity += amount
-		elseif statType == "Intellect" then
+		elseif statType == _StatTypeEnum.Intellect then
 			self.Intellect += amount
-		elseif statType == "Defense" then
+		elseif statType == _StatTypeEnum.Defense then
 			self.Defense += amount
 		end
 	end
 
-	method void RemoveFromStat(string statType, number amount)
-		if statType == "Strength" then
+	method void RemoveFromStat(integer statType, number amount)
+		if statType == _StatTypeEnum.Strength then
 			self.Strength -= amount
-		elseif statType == "Dexterity" then
+		elseif statType == _StatTypeEnum.Dexterity then
 			self.Dexterity -= amount
-		elseif statType == "Intellect" then
+		elseif statType == _StatTypeEnum.Intellect then
 			self.Intellect -= amount
-		elseif statType == "Defense" then
+		elseif statType == _StatTypeEnum.Defense then
 			self.Defense -= amount
 		end
 	end
 
-	method number DetermineStatFromWeapon(WeaponItem weapon)
-		local buffingStat
-		if weapon.BuffingStat == "Strength" then
-			buffingStat = self.Strength
-		elseif weapon.BuffingStat == "Dexterity" then
-			buffingStat = self.Dexterity
-		elseif weapon.BuffingStat == "Intellect" then
-			buffingStat = self.Intellect
-		elseif weapon.BuffingStat == "Defense" then
-			buffingStat = self.Defense
+	method void AddStatsFromArmor(ArmorItemData armor)
+		self:AddToStat(_StatTypeEnum.Strength, armor.Stats[_StatTypeEnum.Strength])
+		self:AddToStat(_StatTypeEnum.Dexterity, armor.Stats[_StatTypeEnum.Dexterity])
+		self:AddToStat(_StatTypeEnum.Intellect, armor.Stats[_StatTypeEnum.Intellect])
+		self:AddToStat(_StatTypeEnum.Defense, armor.Stats[_StatTypeEnum.Defense])
+		_PlayerEventDispatcher:SendUpdateStatsDisplayEvent(self.Strength, self.Dexterity, self.Intellect, self.Defense)
+	end
+
+	method void RemoveStatsFromArmor(ArmorItemData armor)
+		self:RemoveFromStat(_StatTypeEnum.Strength, armor.Stats[_StatTypeEnum.Strength])
+		self:RemoveFromStat(_StatTypeEnum.Dexterity, armor.Stats[_StatTypeEnum.Dexterity])
+		self:RemoveFromStat(_StatTypeEnum.Intellect, armor.Stats[_StatTypeEnum.Intellect])
+		self:RemoveFromStat(_StatTypeEnum.Defense, armor.Stats[_StatTypeEnum.Defense])
+		_PlayerEventDispatcher:SendUpdateStatsDisplayEvent(self.Strength, self.Dexterity, self.Intellect, self.Defense)
+	end
+
+	method number GetBuffStatFromWeaponType(integer weaponType)
+		if weaponType == _EquipmentTypeEnum.Sword then
+			return self.Strength
+		elseif weaponType == _EquipmentTypeEnum.Dagger then
+			return self.Dexterity
+		elseif weaponType == _EquipmentTypeEnum.Wand then
+			return self.Intellect
 		end
-		return buffingStat
+	end
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		_PlayerEventDispatcher:SendUpdateStatsDisplayEvent(self.Strength, self.Dexterity, self.Intellect, self.Defense)
 	end
 
 end

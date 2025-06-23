@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "directory://37c328ae9d8a4efd90a1f0056d5080ae",
+  "ContentType": "x-mod/directory",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "entry_id": "directory://37c328ae9d8a4efd90a1f0056d5080ae",
+      "name": "PlayerInfo",
+      "lock": false,
+      "folding": false,
+      "nameEditable": true
+    }
+  }
+}

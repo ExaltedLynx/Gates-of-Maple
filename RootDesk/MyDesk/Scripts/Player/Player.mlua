@@ -11,6 +11,9 @@ script Player extends Component
 	@Sync
 	property boolean IsDevMode = false
 
+	@Sync
+	property number interactRadius = 1
+
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		self.IsDevMode = false
@@ -34,6 +37,30 @@ script Player extends Component
 	@ExecSpace("Multicast")
 	method void ToggleDevMode(boolean toggle)
 		self.IsDevMode = toggle
+	end
+
+	method CraftingStation FindClosestCraftingStation()
+		local physSimulator = _CollisionService:GetSimulator(self.Entity)
+		local overlaps = {}
+		local overlapCount = physSimulator:OverlapCircleAllFast("CraftingStation", self.Entity.TransformComponent.WorldPosition:ToVector2(), self.interactRadius, overlaps)
+		
+		if overlapCount == 0 then return nil end
+		
+		if overlapCount > 1 then
+			--sorts by shortest distance to player
+			table.sort(overlaps, function(comp1, comp2)
+				local dist1 = Vector3.Distance(comp1.Entity.TransformComponent.WorldPosition, self.Entity.TransformComponent.WorldPosition)
+				local dist2 = Vector3.Distance(comp2.Entity.TransformComponent.WorldPosition, self.Entity.TransformComponent.WorldPosition)
+				return dist1 < dist2
+				end
+			)
+		end
+		return overlaps[1].Entity.CraftingStation
+	end
+
+	@ExecSpace("Client")
+	method void ToggleMovementComponent()
+		self.Entity.MovementComponent.Enable = not self.Entity.MovementComponent.Enable 
 	end
 
 end

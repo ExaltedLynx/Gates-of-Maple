@@ -3,7 +3,9 @@ script CSCraftingWindow extends Component
 
 	property table craftingButtons = {}
 
-	property integer parentStationID = 0
+	property CraftingStation parentStation = nil
+
+	property integer previousStationID = -1
 
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
@@ -11,20 +13,44 @@ script CSCraftingWindow extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method void AddButton(string itemID)
-		local button = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("ItemCraftingButton"), itemID.. "CraftingButton", FastVector3(0,0,0), self._T.StationsScrollView)
-		button.CSCraftingButton:Init(itemID)
+	method void AddButton(ItemData itemData)
+		local button = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("ItemCraftingButton"), itemData.Name .. "CraftingButton", FastVector3(0,0,0), self._T.CraftablesScrollView)
+		button.CSCraftingButton:Init(itemData.ItemID, itemData.Name, itemData.IconRUID, itemData.Recipe)
 		table.insert(self.craftingButtons, button)
 	end
 
 	@ExecSpace("ClientOnly")
 	method void RefreshButtons()
+		if self.parentStation.stationID ~= self.previousStationID  then
+			--Delete old buttons
+			if #self.craftingButtons > 0 then
+				for _, buildButton in ipairs(self.craftingButtons) do
+					_EntityService:Destroy(buildButton)
+				end
+				table.clear(self.craftingButtons)
+			end
+		
+			--Spawn new buttons
+			local recipeItems = _ItemDataService.csCraftableItems[self.parentStation.stationName]
+			for _, itemData in ipairs(recipeItems) do
+				self:AddButton(itemData)
+			end
+		end
+		
 		for i, buildButton in ipairs(self.craftingButtons) do
 			---@type CSCraftingButton
-			local buttonHandler = buildButton.UICraftingButton
+			local buttonHandler = buildButton.CSCraftingButton
 			local csRecipe = buttonHandler:GetItemRecipe()
 			buttonHandler.playerCanCraft = _CraftingHelper:CanPlayerCraftRecipe(csRecipe)
 		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void SetParentStation(CraftingStation station)
+		if self.parentStation ~= nil then
+			self.previousStationID = self.parentStation.stationID
+		end
+		self.parentStation = station
 	end
 
 end

@@ -11,12 +11,23 @@ script CraftingHelper extends Logic
 					if #itemIndexes == #recipeItems then
 						return true
 					end
-				else
-					itemIndexes = nil
-					return false
 				end
 			end
 		end
+		itemIndexes = nil
+		return false
+	end
+
+	@ExecSpace("ServerOnly")
+	method boolean TryConsumeRecipeFromInventory(table recipeItems, Player player)
+		local itemIndexes = {}
+		if self:FindRecipeItemsInInventory(recipeItems, itemIndexes, player) == true then
+			for i,recipeItem in ipairs(recipeItems) do
+			player.Inventory:RemoveItemAt(itemIndexes[i], recipeItem.ItemCount)
+			end
+			return true
+		end
+		return false
 	end
 
 	@ExecSpace("ClientOnly")

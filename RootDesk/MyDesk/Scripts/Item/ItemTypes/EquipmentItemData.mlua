@@ -8,4 +8,20 @@ script EquipmentItemData extends ItemData
 		self.EquipmentType = equipmentType
 	end
 
+	method string GetCostumeRUID()
+		return _UtilLogic:SubString(self.IconRUID, 13, 32)
+	end
+
+	method ArmorItemData AsArmorData()
+		---@type ArmorItemData
+		local armorData = self
+		return armorData
+	end
+
+	method WeaponItemData AsWeaponData()
+		---@type WeaponItemData
+		local weaponData = self
+		return weaponData
+	end
+
 end

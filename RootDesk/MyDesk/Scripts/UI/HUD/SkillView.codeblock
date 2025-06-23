@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://d83b1f15-8922-41fc-ab6c-e68d2101bca3",
+  "EntryKey": "codeblock://0b7f534b-e868-46b7-9800-3997f56c6d96",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,12 +22,12 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "d83b1f15-8922-41fc-ab6c-e68d2101bca3",
+      "Id": "0b7f534b-e868-46b7-9800-3997f56c6d96",
       "Language": 1,
-      "Name": "CraftableItem",
+      "Name": "SkillView",
       "Type": 1,
       "Source": 0,
-      "Target": "codeblock://d719e04e-40b6-4bdc-ab85-3bed5eb5e026"
+      "Target": null
     }
   }
 }

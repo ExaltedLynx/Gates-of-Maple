@@ -1,0 +1,84 @@
+@Logic
+script PlayerEquipmentHandler extends Logic
+
+	@ExecSpace("ServerOnly")
+	method void SavePlayerEquipment(string userID)
+		local userDataStorage = _DataStorageService:GetUserDataStorage(userID)
+		local equippedItems = _UserService:GetUserEntityByUserId(userID).PlayerEquipment.equippedItems
+		 
+		if #table.values(equippedItems) == 0 then
+			log("Not player equipment to save")
+			userDataStorage:SetAsync("PlayerEquipment", nil,
+			function(errorCode, key) 
+				if errorCode ~= 0 then
+					log_error("Error has occured while saving player equipment: " .. tostring(errorCode))
+				end
+			end)
+			return
+		end
+		
+		local equippedItemIDs = {}
+		for _,equippedItem in pairs(equippedItems) do
+			if equippedItem ~= nil then
+				equippedItemIDs[equippedItem.EquipmentType+1] = equippedItem.ItemID
+			end
+		end
+		
+		local serializedData = _HttpService:JSONEncode(equippedItemIDs)
+		userDataStorage:SetAsync("PlayerEquipment", serializedData,
+			function(errorCode, key) 
+				if errorCode ~= 0 then
+					log_error("Error has occured while saving player equipment: " .. tostring(errorCode))
+				end
+			end
+		)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void LoadPlayerEquipment(string userID)
+		local userDataStorage = _DataStorageService:GetUserDataStorage(userID)
+		local errorCode, equipmentData = userDataStorage:GetAndWait("PlayerEquipment")
+		
+		if errorCode ~= 0 then
+			log_error("Failed to load player equipment data: " .. tostring(errorCode))
+			return
+		end
+		
+		if equipmentData == nil then
+			log("No player equipment to load")
+			return
+		end
+		
+		log(equipmentData)
+		
+		local equippedItemIDs = _HttpService:JSONDecode(equipmentData)
+		local equippedItems = {}
+		for _, equippedItemID in ipairs(equippedItemIDs) do
+			if equippedItemID ~= nil then
+				---@type EquipmentItemData
+				local equippedItemData = _ItemDataService.ItemTable[equippedItemID]
+				equippedItems[equippedItemData.EquipmentType+1] = equippedItemData
+			end
+		end
+		_PlayerEventDispatcher:SendOnEquipmentLoadedEvent(equippedItems, _UserService:GetUserEntityByUserId(userID))
+	end
+
+	@EventSender("Service", "UserService")
+	handler HandleUserEnterEvent(UserEnterEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: UserService
+		-- Space: Server
+		---------------------------------------------------------
+		self:LoadPlayerEquipment(event.UserId)
+	end
+
+	@EventSender("Service", "UserService")
+	handler HandleUserLeaveEvent(UserLeaveEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: UserService
+		-- Space: Server
+		---------------------------------------------------------
+		self:SavePlayerEquipment(event.UserId)
+	end
+
+end

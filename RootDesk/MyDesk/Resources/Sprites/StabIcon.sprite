@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "sprite://3efb106bddcd4b2ebf8c0cbc930840f0",
+  "ContentType": "x-mod/sprite",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "upload_keyname": "92/a5/92a57ab4c7d44acab29466c6c6c83580/sprite/3efb106bddcd4b2ebf8c0cbc930840f0/638862214782927395",
+      "upload_hash": "F0E7A66FFB19192F066227ED456B40231B6E0DA5D9A0804AD333B5F84DD1A61F",
+      "name": "StabIcon",
+      "resource_guid": "3efb106bddcd4b2ebf8c0cbc930840f0",
+      "resource_version": "685869a6de71b5aa4ce1830f"
+    }
+  }
+}

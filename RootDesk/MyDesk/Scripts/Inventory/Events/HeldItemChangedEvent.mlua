@@ -7,4 +7,11 @@ script HeldItemChangedEvent extends EventType
 
 	property integer ItemCount = 0
 
+	method HeldItemChangedEvent Init(ItemStack heldItem)
+		self.ItemID = heldItem.ItemID
+		self.SlotIndex = heldItem.SlotIndex
+		self.ItemCount = heldItem.Size
+		return self
+	end
+
 end

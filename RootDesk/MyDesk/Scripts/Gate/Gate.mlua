@@ -17,7 +17,7 @@ script Gate extends Component
 
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
-		self.HubSpawnPos = _EntityService:GetEntityByPath("/maps/map01/SpawnLocation").TransformComponent.WorldPosition
+		self.HubSpawnPos = _EntityService:GetEntityByPath("/maps/Hub/SpawnLocation").TransformComponent.WorldPosition
 	end
 
 	@EventSender("Self")
@@ -34,7 +34,7 @@ script Gate extends Component
 		
 		if player.IsInsideGate then
 			if player.IsDevMode then
-				_TeleportService:TeleportToMapPosition(player.Entity, self.HubSpawnPos, "map01")
+				_TeleportService:TeleportToMapPosition(player.Entity, self.HubSpawnPos, "Hub")
 			else
 				_UIToast:ShowMessage("A mysterious force stops you from using the portal.")
 			end

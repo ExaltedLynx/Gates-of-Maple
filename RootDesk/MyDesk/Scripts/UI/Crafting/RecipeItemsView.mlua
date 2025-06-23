@@ -40,9 +40,11 @@ script RecipeItemsView extends Component
 
 	@ExecSpace("ClientOnly")
 	method void Reset()
+		if self._T.recipeItemsUI == nil then return end
 		for _,childEntity in ipairs(self._T.recipeItemsUI) do
 			_EntityService:Destroy(childEntity)
 		end
+		self.Entity.Visible = false
 	end
 
 end

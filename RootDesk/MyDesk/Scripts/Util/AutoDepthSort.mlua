@@ -8,7 +8,7 @@ script AutoDepthSort extends Component
 		--When the game starts, all entities tagged as "Sortable" are automatically set up to work with the Y-Sort Component.
 		--To do this, their Depth is set to their Y position, and they're put on the same Sorting Layer and Sort Order as Players. Method Set to Client only, as we don't need this on the server.
 		
-		if enteredMap.Name == "map01" then
+		if enteredMap.Name == "Hub" then
 			if not self.HasSetSortingLayers then
 				local sortableEntities = _EntityService:GetEntitiesByTag("Sortable")
 				for i = 1, #sortableEntities do
@@ -27,7 +27,7 @@ script AutoDepthSort extends Component
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		local player = _UserService.LocalPlayer
-		if player.CurrentMapName == "map01" then
+		if player.CurrentMapName == "Hub" then
 			if not self.HasSetSortingLayers then
 				local sortableEntities = _EntityService:GetEntitiesByTag("Sortable")
 				for i = 1, #sortableEntities do

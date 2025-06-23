@@ -13,19 +13,19 @@ script InventoryItemSlotUI extends Component
 	method void SetData(string itemID, integer stackSize)
 		---@type ItemData
 		local itemData = _ItemDataService.ItemTable[itemID]
-		
 		if itemData == nil then
 			log_error("Item ID error: " .. itemID)
 			return
 		end
 		
 		local imageEntity = self.Entity:GetChildByName("img_slot")
-		local countEntity = imageEntity:GetChildByName("item_count")
-		
 		imageEntity.SpriteGUIRendererComponent.ImageRUID = itemData.IconRUID
-		countEntity.TextComponent.Text = tostring(stackSize)
-		countEntity:SetEnable(true)
 		
+		if stackSize > 1 then
+			local countEntity = imageEntity:GetChildByName("item_count")
+			countEntity.TextComponent.Text = tostring(stackSize)
+			countEntity:SetEnable(true)
+		end
 		self.ItemID = itemID
 		self.ItemCount = stackSize
 	end
@@ -51,7 +51,8 @@ script InventoryItemSlotUI extends Component
 		local heldItem = self.inventoryUI:GetPlayerHeldItem()
 		if heldItem == nil then
 			if self.ItemCount ~= 0 then
-				self.inventoryUI:SetPlayerHeldItem(self.SlotIndex)
+				local newHeldItem = ItemStack():Init(self.SlotIndex, self.ItemID, self.ItemCount)
+				self.inventoryUI:SetPlayerHeldItem(newHeldItem)
 			end
 		else --player is holding an item
 			inventory:HandlePlaceHeldItem(self.SlotIndex)

@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://e64767ab-f515-4809-9534-92fa99e4e7b8",
+  "EntryKey": "codeblock://7d446f65-167c-4d68-af17-460b6076e1a9",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,10 +22,10 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "e64767ab-f515-4809-9534-92fa99e4e7b8",
+      "Id": "7d446f65-167c-4d68-af17-460b6076e1a9",
       "Language": 1,
-      "Name": "EquipmentTypesEnum",
-      "Type": 5,
+      "Name": "UpdateStatsDisplayEvent",
+      "Type": 3,
       "Source": 0,
       "Target": null
     }

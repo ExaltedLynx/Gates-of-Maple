@@ -1,0 +1,26 @@
+@Component
+script PlayerStatDisplay extends Component
+
+	property TextComponent StrengthText = "0fc45089-f81c-4efa-bce1-6cada50ecfb2"
+
+	property TextComponent DexterityText = "6cf16f75-257f-49d3-aaf6-1d6fc72aef37"
+
+	property TextComponent IntellectText = "cf5ddc34-8ea2-4590-9f25-68472c2996ec"
+
+	property TextComponent DefenseText = "83db59fe-e369-439d-b248-65b89d978e11"
+
+	@ExecSpace("ClientOnly")
+	method void UpdateStatsDisplay(integer strength, integer dexterity, integer intellect, integer defense)
+		self.StrengthText.Text = string.format("Strength: %s", strength)
+		self.DexterityText.Text = string.format("Dexterity: %s", dexterity)
+		self.IntellectText.Text = string.format("Intellect: %s", intellect)
+		self.DefenseText.Text = string.format("Defense: %s", defense)
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("LocalPlayer")
+	handler HandleUpdateStatDisplayEvent(UpdateStatsDisplayEvent event)
+		self:UpdateStatsDisplay(event.Strength, event.Dexterity, event.Intellect, event.Defense)
+	end
+
+end

@@ -5,7 +5,7 @@ script ItemData
 
 	property string ItemID = ""
 
-	property string ItemType = ""
+	property integer ItemType = 0
 
 	property string Name = ""
 
@@ -15,7 +15,9 @@ script ItemData
 
 	property integer Tier = 0
 
-	method ItemData Init(integer index, string itemID, string itemType, string name, string iconRUID, integer maxStackSize, integer tier)
+	property table Recipe = {}
+
+	method ItemData Init(integer index, string itemID, integer itemType, string name, string iconRUID, integer maxStackSize, integer tier)
 		self.Index = index
 		self.ItemID = itemID
 		self.ItemType = itemType
@@ -24,6 +26,10 @@ script ItemData
 		self.MaxStackSize = maxStackSize
 		self.Tier = tier
 		return self
+	end
+
+	method void SetRecipe(table recipe)
+		self.Recipe = recipe
 	end
 
 end

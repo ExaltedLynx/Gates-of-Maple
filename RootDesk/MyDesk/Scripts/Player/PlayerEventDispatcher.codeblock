@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://92d1e520-411f-426a-b79e-5873b6afa09b",
+  "EntryKey": "codeblock://5915c6bf-03c0-41b9-a5e5-1fe696df2279",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,12 +22,12 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "92d1e520-411f-426a-b79e-5873b6afa09b",
+      "Id": "5915c6bf-03c0-41b9-a5e5-1fe696df2279",
       "Language": 1,
-      "Name": "WeaponItem",
-      "Type": 1,
+      "Name": "PlayerEventDispatcher",
+      "Type": 5,
       "Source": 0,
-      "Target": "codeblock://d83b1f15-8922-41fc-ab6c-e68d2101bca3"
+      "Target": null
     }
   }
 }

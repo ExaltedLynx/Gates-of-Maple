@@ -1,0 +1,45 @@
+@Logic
+script PlayerEventDispatcher extends Logic
+
+	@ExecSpace("Client")
+	method void SendOnItemEquippedEvent(Entity player, string equippedItemID)
+		local event = OnItemEquippedEvent():Init(equippedItemID)
+		player:SendEvent(event)
+		self:SendOnItemEquippedEventToServer(event, player)
+	end
+
+	@ExecSpace("Server")
+	method void SendOnItemEquippedEventToServer(OnItemEquippedEvent event, Entity player)
+		player:SendEvent(event)
+	end
+
+	@ExecSpace("Client")
+	method void SendOnItemUnequippedEvent(Entity player, string unequippedItemID, integer equipmentType)
+		local event = OnItemUnequippedEvent():Init(unequippedItemID, equipmentType)
+		player:SendEvent(event)
+		self:SendOnItemUnequippedEventToServer(event, player)
+	end
+
+	@ExecSpace("Server")
+	method void SendOnItemUnequippedEventToServer(OnItemUnequippedEvent event, Entity player)
+		player:SendEvent(event)
+	end
+
+	@ExecSpace("Multicast")
+	method void SendOnEquipmentLoadedEvent(table playerEquipment, Entity player)
+		local event = OnEquipmentLoadedEvent():Init(playerEquipment)
+		player:SendEvent(event)
+	end
+
+	@ExecSpace("Multicast")
+	method void SendOnSkillUsedEvent(integer skillNum, SkillData usedSkill, Entity player)
+		local event = OnSkillUsedEvent():Init(skillNum, usedSkill)
+		player:SendEvent(event)
+	end
+
+	@ExecSpace("Client")
+	method void SendUpdateStatsDisplayEvent(integer str, integer dex, integer int, integer def)
+		_UserService.LocalPlayer:SendEvent(UpdateStatsDisplayEvent():Init(str, dex, int, def))
+	end
+
+end

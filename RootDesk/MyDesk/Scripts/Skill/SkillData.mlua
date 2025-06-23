@@ -1,0 +1,38 @@
+@Struct
+script SkillData
+
+	property integer SkillID = 0
+
+	property string Name = ""
+
+	property integer ParentWeaponType = 0
+
+	property integer BaseDamage = 0
+
+	property number StatBuffPercent = 0
+
+	property number Cooldown = 0
+
+	property Vector2 HitboxSize = Vector2(0,0)
+
+	property string IconRUID = ""
+
+	property string AnimRUID = ""
+
+	property string SfxRUID = ""
+
+	method SkillData Init(integer skillID, string name, integer parentWpnType, integer baseDmg, number statBuffPercent, number cooldown, Vector2 hitboxSize, string iconRUID, string animRUID, string sfxRUID)
+		self.SkillID = skillID
+		self.Name = name
+		self.ParentWeaponType = parentWpnType
+		self.BaseDamage = baseDmg
+		self.StatBuffPercent = statBuffPercent
+		self.Cooldown = cooldown
+		self.HitboxSize = hitboxSize
+		self.IconRUID = iconRUID
+		self.AnimRUID = animRUID
+		self.SfxRUID = sfxRUID
+		return self
+	end
+
+end

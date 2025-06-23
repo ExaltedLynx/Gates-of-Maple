@@ -1,18 +1,25 @@
 @Logic
 script ItemTypes extends Logic
 
-	property integer Material = 0
+	@Sync
+	property integer Material = 1
 
-	property integer Armor = 0
+	@Sync
+	property integer Armor = 2
 
-	property integer Weapon = 0
+	@Sync
+	property integer Weapon = 3
 
-	@ExecSpace("ServerOnly")
-	method void OnBeginPlay()
+	method void Init()
 		self._T.enumStrings = {
 			[self.Material] = "Material",
 			[self.Armor] = "Armor",
 			[self.Weapon] = "Weapon"
+		}
+		self._T.enumValues = {
+			["Material"] = 1,
+			["Armor"] = 2,
+			["Weapon"] = 3
 		}
 	end
 
@@ -20,8 +27,8 @@ script ItemTypes extends Logic
 		return self._T.enumStrings[value]
 	end
 
-	method number FromString(string itemType)
-		return self._T.enumStrings[itemType]
+	method integer FromString(string itemType)
+		return self._T.enumValues[itemType]
 	end
 
 end

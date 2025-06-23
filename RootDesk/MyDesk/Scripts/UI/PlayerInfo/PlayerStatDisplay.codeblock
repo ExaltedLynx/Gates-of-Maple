@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://5b819b08-ddc7-471d-9d7c-87ce810c660b",
+  "EntryKey": "codeblock://fe40c1a4-9042-4291-b12c-170212b1115f",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,10 +22,10 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "5b819b08-ddc7-471d-9d7c-87ce810c660b",
+      "Id": "fe40c1a4-9042-4291-b12c-170212b1115f",
       "Language": 1,
-      "Name": "InputManager",
-      "Type": 5,
+      "Name": "PlayerStatDisplay",
+      "Type": 1,
       "Source": 0,
       "Target": null
     }

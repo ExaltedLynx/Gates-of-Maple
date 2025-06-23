@@ -1,0 +1,14 @@
+@Event
+script OnItemCraftedPreEvent extends EventType
+
+	property string CraftedItemID = ""
+
+	property integer CraftedAmount = 0
+
+	method OnItemCraftedPreEvent Init(string craftedItemID, integer craftedAmount)
+		self.CraftedItemID = craftedItemID
+		self.CraftedAmount = craftedAmount
+		return self
+	end
+
+end

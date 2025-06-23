@@ -1,0 +1,51 @@
+@Logic
+script EquipmentTypeEnum extends Logic
+
+	property integer Helmet = 0
+
+	property integer ChestPlate = 1
+
+	property integer Leggings = 2
+
+	property integer Boots = 3
+
+	property integer Weapon = 4
+
+	property integer Sword = 5
+
+	property integer Dagger = 6
+
+	property number Wand = 7
+
+	method void Init()
+		self._T.enumStrings = {"Helmet", "Chestplate", "Leggings","Boots", "Weapon", "Sword", "Dagger", "Wand"}
+		self._T.enumValue = {}
+		self._T.enumValue["Helmet"] = 0
+		self._T.enumValue["Chestplate"] = 1
+		self._T.enumValue["Leggings"] = 2
+		self._T.enumValue["Boots"] = 3
+		self._T.enumValue["Weapon"] = 4
+		self._T.enumValue["Sword"] = 5
+		self._T.enumValue["Dagger"] = 6
+		self._T.enumValue["Wand"] = 7
+	end
+
+	method integer FromString(string equipmentTypeStr)
+		return self._T.enumValue[equipmentTypeStr]
+	end
+
+	method any GetEquipmentCostumeType(integer equipmentType)
+		if equipmentType == 0 then 
+			return MapleAvatarItemCategory.Cap
+		elseif equipmentType == 1 then 
+			return MapleAvatarItemCategory.Coat
+		elseif equipmentType == 2 then 
+			return MapleAvatarItemCategory.Pants
+		elseif equipmentType == 3 then 
+			return MapleAvatarItemCategory.Shoes
+		else
+			return MapleAvatarItemCategory.OneHandedWeapon 
+		end
+	end
+
+end

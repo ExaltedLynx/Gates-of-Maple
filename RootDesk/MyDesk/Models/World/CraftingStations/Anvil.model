@@ -363,7 +363,7 @@
           },
           "Value": {
             "$type": "MOD.Core.Physics.CollisionGroup, MOD.Core",
-            "Id": "b1facdcb5b004e878956c20d7e4b440f"
+            "Id": "d2ddeb72506f466f94d41a95ae101061"
           }
         },
         {

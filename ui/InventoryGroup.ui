@@ -130,12 +130,12 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 358.5,
-                "y": 510.5
+                "x": -141.5,
+                "y": 515.5
               },
               "OffsetMin": {
-                "x": -358.5,
-                "y": -520.5
+                "x": -858.5,
+                "y": -515.5
               },
               "Pivot": {
                 "x": 0.5,
@@ -153,12 +153,12 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
-                "y": -5.0
+                "x": -500.0,
+                "y": 0.0
               },
               "Position": {
-                "x": 0.0,
-                "y": -5.0,
+                "x": -500.0,
+                "y": 0.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -410,19 +410,19 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -9.00097,
-                "y": -4.99990845
+                "x": -7.99999952,
+                "y": 0.0
               },
               "OffsetMin": {
-                "x": 8.065986,
-                "y": -111.999908
+                "x": 9.0,
+                "y": -107.0
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 1.0
               },
               "RectSize": {
-                "x": 699.933044,
+                "x": 700.0,
                 "y": 107.0
               },
               "UIMode": 1,
@@ -433,12 +433,12 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -0.4674917,
-                "y": -4.99990845
+                "x": 0.500000358,
+                "y": 0.0
               },
               "Position": {
-                "x": -0.467498779,
-                "y": 510.5001,
+                "x": 0.5,
+                "y": 515.5,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -748,466 +748,6 @@
         }
       },
       {
-        "id": "860d541b-53eb-46ab-b32e-07432bc7cbe7",
-        "path": "/ui/InventoryGroup/Inventory/InventoryPanel/CoinPanel",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
-        "jsonString": {
-          "name": "CoinPanel",
-          "path": "/ui/InventoryGroup/Inventory/InventoryPanel/CoinPanel",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 2,
-          "pathConstraints": "/////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UISprite",
-            "sub_entity_id": null
-          },
-          "modelId": "uisprite",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "AlignmentOption": 9,
-              "AnchorsMax": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "AnchorsMin": {
-                "x": 0.0,
-                "y": 1.0
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": -29.0,
-                "y": -133.0
-              },
-              "OffsetMin": {
-                "x": 29.0,
-                "y": -184.0
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 1.0
-              },
-              "RectSize": {
-                "x": 659.0,
-                "y": 51.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 0.0,
-                "y": -133.0
-              },
-              "Position": {
-                "x": 0.0,
-                "y": 382.5,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.SpriteGUIRendererComponent",
-              "AnimClipPlayType": 0,
-              "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "5a990aca536417e40bb5e01452fe374e"
-              },
-              "LocalPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "LocalScale": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "OverrideSorting": false,
-              "PlayRate": 1.0,
-              "PreserveSprite": 0,
-              "StartFrameIndex": 0,
-              "Color": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
-                "a": 0.0
-              },
-              "DropShadow": false,
-              "DropShadowAngle": 30.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 32.0,
-              "FillAmount": 1.0,
-              "FillCenter": true,
-              "FillClockWise": true,
-              "FillMethod": 0,
-              "FillOrigin": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "FrameColumn": 1,
-              "FrameRate": 0,
-              "FrameRow": 1,
-              "Outline": false,
-              "OutlineColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-              },
-              "OutlineWidth": 3.0,
-              "RaycastTarget": true,
-              "Type": 1,
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
-        "id": "f7d6a1d2-3bb9-4051-8c9c-0ff5febcd963",
-        "path": "/ui/InventoryGroup/Inventory/InventoryPanel/CoinPanel/coin_count",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
-        "jsonString": {
-          "name": "coin_count",
-          "path": "/ui/InventoryGroup/Inventory/InventoryPanel/CoinPanel/coin_count",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 0,
-          "pathConstraints": "//////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UIText",
-            "sub_entity_id": null
-          },
-          "modelId": "uitext",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "AlignmentOption": 15,
-              "AnchorsMax": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "AnchorsMin": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": -7.62939453E-06,
-                "y": 1.1920929E-07
-              },
-              "OffsetMin": {
-                "x": 63.999992399999996,
-                "y": 1.1920929E-07
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "RectSize": {
-                "x": 595.0,
-                "y": 51.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 31.9999924,
-                "y": 1.1920929E-07
-              },
-              "Position": {
-                "x": 32.0,
-                "y": -25.5,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.SpriteGUIRendererComponent",
-              "AnimClipPlayType": 0,
-              "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "5a990aca536417e40bb5e01452fe374e"
-              },
-              "LocalPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "LocalScale": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "OverrideSorting": false,
-              "PlayRate": 1.0,
-              "PreserveSprite": 0,
-              "StartFrameIndex": 0,
-              "Color": {
-                "r": 0.9490196,
-                "g": 0.9411765,
-                "b": 0.9254902,
-                "a": 1.0
-              },
-              "DropShadow": false,
-              "DropShadowAngle": 30.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 32.0,
-              "FillAmount": 1.0,
-              "FillCenter": true,
-              "FillClockWise": true,
-              "FillMethod": 0,
-              "FillOrigin": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "FrameColumn": 1,
-              "FrameRate": 0,
-              "FrameRow": 1,
-              "Outline": false,
-              "OutlineColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-              },
-              "OutlineWidth": 3.0,
-              "RaycastTarget": true,
-              "Type": 1,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.TextComponent",
-              "Alignment": 3,
-              "Bold": false,
-              "DropShadow": false,
-              "DropShadowAngle": 30.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 32.0,
-              "Font": 0,
-              "FontColor": {
-                "r": 0.105882354,
-                "g": 0.121568628,
-                "b": 0.145098045,
-                "a": 1.0
-              },
-              "FontSize": 30,
-              "MaxSize": 40,
-              "MinSize": 10,
-              "OutlineColor": {
-                "r": 0.7,
-                "g": 0.7,
-                "b": 0.7,
-                "a": 1.0
-              },
-              "OutlineDistance": {
-                "x": 1.0,
-                "y": -1.0
-              },
-              "Overflow": 0,
-              "OverrideSorting": false,
-              "Padding": {
-                "left": 30,
-                "right": 30,
-                "top": 0,
-                "bottom": 0
-              },
-              "SizeFit": false,
-              "Text": "0",
-              "UseOutLine": false,
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
-        "id": "30e7a418-4480-4504-9fcd-f984bdd8cccd",
-        "path": "/ui/InventoryGroup/Inventory/InventoryPanel/CoinPanel/coin_icon",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
-        "jsonString": {
-          "name": "coin_icon",
-          "path": "/ui/InventoryGroup/Inventory/InventoryPanel/CoinPanel/coin_icon",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 1,
-          "pathConstraints": "//////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UISprite",
-            "sub_entity_id": null
-          },
-          "modelId": "uisprite",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "AlignmentOption": 1,
-              "AnchorsMax": {
-                "x": 0.0,
-                "y": 0.5
-              },
-              "AnchorsMin": {
-                "x": 0.0,
-                "y": 0.5
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": 43.5,
-                "y": 17.5
-              },
-              "OffsetMin": {
-                "x": 8.5,
-                "y": -17.5
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "RectSize": {
-                "x": 35.0,
-                "y": 35.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 26.0,
-                "y": 0.0
-              },
-              "Position": {
-                "x": -303.5,
-                "y": -25.5,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.SpriteGUIRendererComponent",
-              "AnimClipPlayType": 0,
-              "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "1aadfa1e39c3c4e4ea0339287bca2961"
-              },
-              "LocalPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "LocalScale": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "OverrideSorting": false,
-              "PlayRate": 1.0,
-              "PreserveSprite": 0,
-              "StartFrameIndex": 0,
-              "Color": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
-                "a": 1.0
-              },
-              "DropShadow": false,
-              "DropShadowAngle": 30.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 32.0,
-              "FillAmount": 1.0,
-              "FillCenter": true,
-              "FillClockWise": true,
-              "FillMethod": 0,
-              "FillOrigin": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "FrameColumn": 1,
-              "FrameRate": 0,
-              "FrameRow": 1,
-              "Outline": false,
-              "OutlineColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-              },
-              "OutlineWidth": 3.0,
-              "RaycastTarget": true,
-              "Type": 1,
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
         "id": "966f8d77-1b47-4e76-be00-c6e562dec664",
         "path": "/ui/InventoryGroup/Inventory/InventoryPanel/Inventory_ScrollView",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ScrollLayoutGroupComponent",
@@ -1218,7 +758,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 3,
+          "displayOrder": 2,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -1241,20 +781,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -9.0,
-                "y": -200.0
+                "x": -10.0,
+                "y": -107.0
               },
               "OffsetMin": {
-                "x": 9.0,
-                "y": 42.0
+                "x": 10.0,
+                "y": 41.9999962
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 699.0,
-                "y": 789.0
+                "x": 697.0,
+                "y": 882.0
               },
               "UIMode": 1,
               "UIScale": {
@@ -1265,11 +805,11 @@
               "UIVersion": 2,
               "anchoredPosition": {
                 "x": 0.0,
-                "y": -79.0
+                "y": -32.5000038
               },
               "Position": {
                 "x": 0.0,
-                "y": -79.0,
+                "y": -32.5,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -1429,11 +969,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 132.0,
+                "x": 131.0,
                 "y": -20.0
               },
               "OffsetMin": {
-                "x": 36.0,
+                "x": 35.0,
                 "y": -116.0
               },
               "Pivot": {
@@ -1452,11 +992,11 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 84.0,
+                "x": 83.0,
                 "y": -68.0
               },
               "Position": {
-                "x": 84.0,
+                "x": 83.0,
                 "y": -68.0,
                 "z": 0.0
               },
@@ -1917,7 +1457,7 @@
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 4,
+          "displayOrder": 3,
           "pathConstraints": "/////",
           "revision": 0,
           "origin": {
@@ -2230,17 +1770,103 @@
         }
       },
       {
+        "id": "9c8c77b3-0935-4ffa-8efe-4f6c901af471",
+        "path": "/ui/InventoryGroup/PlayerInfo",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "PlayerInfo",
+          "path": "/ui/InventoryGroup/PlayerInfo",
+          "nameEditable": true,
+          "enable": false,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 1,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uisprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 650.0,
+                "y": 400.0
+              },
+              "OffsetMin": {
+                "x": 150.0,
+                "y": -300.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 500.0,
+                "y": 700.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 400.0,
+                "y": 50.0
+              },
+              "Position": {
+                "x": 400.0,
+                "y": 50.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "ImageRUID": {
+                "DataId": "de5a7dbd82156144aaa02901351485d1"
+              },
+              "OverrideSorting": false,
+              "Color": {
+                "r": 0.9137255,
+                "g": 0.9019608,
+                "b": 0.882352948,
+                "a": 1.0
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
         "id": "65dcde13-fd35-4c24-afa6-7e347d782b15",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "EquipmentSlots",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots",
           "nameEditable": true,
           "enable": true,
           "visible": true,
           "localize": true,
-          "displayOrder": 1,
+          "displayOrder": 0,
           "pathConstraints": "////",
           "revision": 1,
           "origin": {
@@ -2252,27 +1878,27 @@
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
-              "AlignmentOption": 4,
+              "AlignmentOption": 1,
               "AnchorsMax": {
                 "x": 0.0,
-                "y": 1.0
+                "y": 0.5
               },
               "AnchorsMin": {
                 "x": 0.0,
-                "y": 1.0
+                "y": 0.5
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 0.0,
-                "y": -205.0
+                "x": 8.0,
+                "y": 264.0
               },
               "OffsetMin": {
-                "x": -112.0,
-                "y": -733.0
+                "x": -104.0,
+                "y": -264.0
               },
               "Pivot": {
                 "x": 1.0,
-                "y": 1.0
+                "y": 0.5
               },
               "RectSize": {
                 "x": 112.0,
@@ -2286,8 +1912,8 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
-                "y": -205.0
+                "x": 8.0,
+                "y": 0.0
               },
               "Rotation": {
                 "x": 0.0,
@@ -2295,8 +1921,8 @@
                 "z": 0.0
               },
               "Position": {
-                "x": -358.5,
-                "y": 310.5,
+                "x": -242.0,
+                "y": 0.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -2316,7 +1942,7 @@
             {
               "@type": "MOD.Core.SpriteGUIRendererComponent",
               "ImageRUID": {
-                "DataId": "4fea64a3307cda641809ad8be0d4890b"
+                "DataId": "07d90a3597561504f90752a4137b57f2"
               },
               "OverrideSorting": false,
               "Color": {
@@ -2326,7 +1952,7 @@
                 "a": 1.0
               },
               "FillCenter": true,
-              "Outline": true,
+              "Outline": false,
               "OutlineColor": {
                 "r": 1.0,
                 "g": 1.0,
@@ -2334,6 +1960,7 @@
                 "a": 1.0
               },
               "OutlineWidth": 5.0,
+              "RaycastTarget": false,
               "Type": 1,
               "Enable": true
             }
@@ -2343,11 +1970,11 @@
       },
       {
         "id": "b31157d2-e963-4c34-be17-ab32807d8232",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/HelmetSlot",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/HelmetSlot",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,script.EquipmentItemSlot",
         "jsonString": {
           "name": "HelmetSlot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/HelmetSlot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/HelmetSlot",
           "nameEditable": true,
           "enable": true,
           "visible": true,
@@ -2403,7 +2030,7 @@
               },
               "Position": {
                 "x": -56.0,
-                "y": -8.0,
+                "y": 256.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -2525,7 +2152,9 @@
             },
             {
               "@type": "script.EquipmentItemSlot",
-              "Enable": true
+              "Enable": true,
+              "slotEquipmentType": 0,
+              "isItemEquipped": false
             }
           ],
           "@version": 1
@@ -2533,11 +2162,11 @@
       },
       {
         "id": "4f212211-89c9-44aa-959f-f97b96ed1c1e",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/HelmetSlot/img_slot",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/HelmetSlot/img_slot",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "img_slot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/HelmetSlot/img_slot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/HelmetSlot/img_slot",
           "nameEditable": true,
           "enable": true,
           "visible": true,
@@ -2663,7 +2292,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": false
             }
           ],
@@ -2672,11 +2301,11 @@
       },
       {
         "id": "d7ef147f-ac5f-4a91-8ee0-25ed5a6d3d30",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/ChestplateSlot",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/ChestplateSlot",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,script.EquipmentItemSlot",
         "jsonString": {
           "name": "ChestplateSlot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/ChestplateSlot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/ChestplateSlot",
           "nameEditable": true,
           "enable": true,
           "visible": true,
@@ -2732,7 +2361,7 @@
               },
               "Position": {
                 "x": -56.0,
-                "y": -112.0,
+                "y": 152.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -2854,7 +2483,9 @@
             },
             {
               "@type": "script.EquipmentItemSlot",
-              "Enable": true
+              "Enable": true,
+              "slotEquipmentType": 1,
+              "isItemEquipped": false
             }
           ],
           "@version": 1
@@ -2862,11 +2493,11 @@
       },
       {
         "id": "aca4a38a-8bd4-459b-9feb-d8608ec41ef5",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/ChestplateSlot/img_slot",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/ChestplateSlot/img_slot",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "img_slot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/ChestplateSlot/img_slot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/ChestplateSlot/img_slot",
           "nameEditable": true,
           "enable": true,
           "visible": true,
@@ -2992,7 +2623,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": false
             }
           ],
@@ -3001,11 +2632,11 @@
       },
       {
         "id": "4244f18f-3c20-4b2a-8306-6c26438c3fe0",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/LeggingsSlot",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/LeggingsSlot",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,script.EquipmentItemSlot",
         "jsonString": {
           "name": "LeggingsSlot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/LeggingsSlot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/LeggingsSlot",
           "nameEditable": true,
           "enable": true,
           "visible": true,
@@ -3061,7 +2692,7 @@
               },
               "Position": {
                 "x": -56.0,
-                "y": -216.0,
+                "y": 48.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -3183,7 +2814,9 @@
             },
             {
               "@type": "script.EquipmentItemSlot",
-              "Enable": true
+              "Enable": true,
+              "slotEquipmentType": 2,
+              "isItemEquipped": false
             }
           ],
           "@version": 1
@@ -3191,11 +2824,11 @@
       },
       {
         "id": "02b8bf68-ac90-4933-a87b-e9f02f903c74",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/LeggingsSlot/img_slot",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/LeggingsSlot/img_slot",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "img_slot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/LeggingsSlot/img_slot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/LeggingsSlot/img_slot",
           "nameEditable": true,
           "enable": true,
           "visible": true,
@@ -3321,7 +2954,7 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": false
             }
           ],
@@ -3330,11 +2963,11 @@
       },
       {
         "id": "8d17ad7c-5333-4721-be99-111d53beb9b2",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/BootsSlot",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/BootsSlot",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,script.EquipmentItemSlot",
         "jsonString": {
           "name": "BootsSlot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/BootsSlot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/BootsSlot",
           "nameEditable": true,
           "enable": true,
           "visible": true,
@@ -3390,332 +3023,7 @@
               },
               "Position": {
                 "x": -56.0,
-                "y": -320.0,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.SpriteGUIRendererComponent",
-              "AnimClipPlayType": 0,
-              "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": "e363fe71863482e40954b62b58bf4ac8"
-              },
-              "LocalPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "LocalScale": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "OverrideSorting": false,
-              "PlayRate": 1.0,
-              "PreserveSprite": 0,
-              "SortingLayer": "MapLayer0",
-              "StartFrameIndex": 0,
-              "Color": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
-                "a": 1.0
-              },
-              "DropShadow": false,
-              "DropShadowAngle": 30.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 32.0,
-              "FillAmount": 1.0,
-              "FillCenter": true,
-              "FillClockWise": true,
-              "FillMethod": 0,
-              "FillOrigin": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "FrameColumn": 1,
-              "FrameRate": 0,
-              "FrameRow": 1,
-              "Outline": false,
-              "OutlineColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-              },
-              "OutlineWidth": 3.0,
-              "RaycastTarget": true,
-              "Type": 1,
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.ButtonComponent",
-              "Colors": {
-                "NormalColor": {
-                  "r": 1.0,
-                  "g": 1.0,
-                  "b": 1.0,
-                  "a": 1.0
-                },
-                "HighlightedColor": {
-                  "r": 0.9607843,
-                  "g": 0.9607843,
-                  "b": 0.9607843,
-                  "a": 1.0
-                },
-                "PressedColor": {
-                  "r": 0.784313738,
-                  "g": 0.784313738,
-                  "b": 0.784313738,
-                  "a": 1.0
-                },
-                "SelectedColor": {
-                  "r": 0.9607843,
-                  "g": 0.9607843,
-                  "b": 0.9607843,
-                  "a": 1.0
-                },
-                "DisabledColor": {
-                  "r": 0.784313738,
-                  "g": 0.784313738,
-                  "b": 0.784313738,
-                  "a": 0.5019608
-                },
-                "ColorMultiplier": 1.0,
-                "FadeDuration": 0.1
-              },
-              "ImageRUIDs": {
-                "HighlightedSprite": null,
-                "PressedSprite": null,
-                "SelectedSprite": null,
-                "DisabledSprite": null
-              },
-              "KeyCode": 0,
-              "OverrideSorting": false,
-              "Transition": 1,
-              "Enable": true
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
-        "id": "f78be42d-e1fc-4d3f-b9d8-ec8f77649350",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/BootsSlot/img_slot",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
-        "jsonString": {
-          "name": "img_slot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/BootsSlot/img_slot",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 0,
-          "pathConstraints": "//////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UISprite",
-            "sub_entity_id": null
-          },
-          "modelId": "uisprite",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "AlignmentOption": 0,
-              "AnchorsMax": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "AnchorsMin": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": 48.0,
-                "y": 48.0
-              },
-              "OffsetMin": {
-                "x": -48.0,
-                "y": -48.0
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "RectSize": {
-                "x": 96.0,
-                "y": 96.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "Position": {
-                "x": 0.0,
-                "y": -48.0,
-                "z": 0.0
-              },
-              "QuaternionRotation": {
-                "x": 0.0,
-                "y": 0.0,
-                "z": 0.0,
-                "w": 1.0
-              },
-              "Scale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "Enable": true
-            },
-            {
-              "@type": "MOD.Core.SpriteGUIRendererComponent",
-              "AnimClipPlayType": 0,
-              "EndFrameIndex": 2147483647,
-              "ImageRUID": {
-                "DataId": ""
-              },
-              "LocalPosition": {
-                "x": 0.0,
-                "y": 0.0
-              },
-              "LocalScale": {
-                "x": 1.0,
-                "y": 1.0
-              },
-              "OverrideSorting": false,
-              "PlayRate": 1.0,
-              "PreserveSprite": 0,
-              "SortingLayer": "MapLayer0",
-              "StartFrameIndex": 0,
-              "Color": {
-                "r": 1.0,
-                "g": 1.0,
-                "b": 1.0,
-                "a": 1.0
-              },
-              "DropShadow": false,
-              "DropShadowAngle": 30.0,
-              "DropShadowColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 0.72
-              },
-              "DropShadowDistance": 32.0,
-              "FillAmount": 1.0,
-              "FillCenter": true,
-              "FillClockWise": true,
-              "FillMethod": 0,
-              "FillOrigin": 0,
-              "FlipX": false,
-              "FlipY": false,
-              "FrameColumn": 1,
-              "FrameRate": 0,
-              "FrameRow": 1,
-              "Outline": false,
-              "OutlineColor": {
-                "r": 0.0,
-                "g": 0.0,
-                "b": 0.0,
-                "a": 1.0
-              },
-              "OutlineWidth": 3.0,
-              "RaycastTarget": true,
-              "Type": 1,
-              "Enable": false
-            }
-          ],
-          "@version": 1
-        }
-      },
-      {
-        "id": "2a9f82c9-d2f2-4e47-8756-abeb30181fa1",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/WeaponSlot",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,script.EquipmentItemSlot",
-        "jsonString": {
-          "name": "WeaponSlot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/WeaponSlot",
-          "nameEditable": true,
-          "enable": true,
-          "visible": true,
-          "localize": true,
-          "displayOrder": 4,
-          "pathConstraints": "/////",
-          "revision": 0,
-          "origin": {
-            "type": "Model",
-            "entry_id": "UISprite",
-            "sub_entity_id": null
-          },
-          "modelId": "uisprite",
-          "@components": [
-            {
-              "@type": "MOD.Core.UITransformComponent",
-              "AlignmentOption": 6,
-              "AnchorsMax": {
-                "x": 0.5,
-                "y": 0.0
-              },
-              "AnchorsMin": {
-                "x": 0.5,
-                "y": 0.0
-              },
-              "MobileOnly": false,
-              "OffsetMax": {
-                "x": 48.0,
-                "y": 104.0
-              },
-              "OffsetMin": {
-                "x": -48.0,
-                "y": 8.0
-              },
-              "Pivot": {
-                "x": 0.5,
-                "y": 1.0
-              },
-              "RectSize": {
-                "x": 96.0,
-                "y": 96.0
-              },
-              "UIMode": 1,
-              "UIScale": {
-                "x": 1.0,
-                "y": 1.0,
-                "z": 1.0
-              },
-              "UIVersion": 2,
-              "anchoredPosition": {
-                "x": 0.0,
-                "y": 104.0
-              },
-              "Position": {
-                "x": -56.0,
-                "y": -424.0,
+                "y": -56.0,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -3837,19 +3145,21 @@
             },
             {
               "@type": "script.EquipmentItemSlot",
-              "Enable": true
+              "Enable": true,
+              "slotEquipmentType": 3,
+              "isItemEquipped": false
             }
           ],
           "@version": 1
         }
       },
       {
-        "id": "dad8e5b1-2241-4952-8057-ed64374c6852",
-        "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/WeaponSlot/img_slot",
+        "id": "f78be42d-e1fc-4d3f-b9d8-ec8f77649350",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/BootsSlot/img_slot",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
         "jsonString": {
           "name": "img_slot",
-          "path": "/ui/InventoryGroup/Inventory/EquipmentSlots/WeaponSlot/img_slot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/BootsSlot/img_slot",
           "nameEditable": true,
           "enable": true,
           "visible": true,
@@ -3975,8 +3285,886 @@
               },
               "OutlineWidth": 3.0,
               "RaycastTarget": true,
-              "Type": 1,
+              "Type": 0,
               "Enable": false
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "2a9f82c9-d2f2-4e47-8756-abeb30181fa1",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/WeaponSlot",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent,script.EquipmentItemSlot",
+        "jsonString": {
+          "name": "WeaponSlot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/WeaponSlot",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 4,
+          "pathConstraints": "/////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 6,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 104.0
+              },
+              "OffsetMin": {
+                "x": -48.0,
+                "y": 8.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "RectSize": {
+                "x": 96.0,
+                "y": 96.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 104.0
+              },
+              "Position": {
+                "x": -56.0,
+                "y": -160.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": "e363fe71863482e40954b62b58bf4ac8"
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "MapLayer0",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 30.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 32.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": true,
+              "Type": 1,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ButtonComponent",
+              "Colors": {
+                "NormalColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "HighlightedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "PressedColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 1.0
+                },
+                "SelectedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "DisabledColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 0.5019608
+                },
+                "ColorMultiplier": 1.0,
+                "FadeDuration": 0.1
+              },
+              "ImageRUIDs": {
+                "HighlightedSprite": null,
+                "PressedSprite": null,
+                "SelectedSprite": null,
+                "DisabledSprite": null
+              },
+              "KeyCode": 0,
+              "OverrideSorting": false,
+              "Transition": 1,
+              "Enable": true
+            },
+            {
+              "@type": "script.EquipmentItemSlot",
+              "Enable": true,
+              "slotEquipmentType": 4,
+              "isItemEquipped": false
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "dad8e5b1-2241-4952-8057-ed64374c6852",
+        "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/WeaponSlot/img_slot",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "img_slot",
+          "path": "/ui/InventoryGroup/PlayerInfo/EquipmentSlots/WeaponSlot/img_slot",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "//////",
+          "revision": 0,
+          "origin": {
+            "type": "Model",
+            "entry_id": "UISprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 48.0,
+                "y": 48.0
+              },
+              "OffsetMin": {
+                "x": -48.0,
+                "y": -48.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 96.0,
+                "y": 96.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -48.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "AnimClipPlayType": 0,
+              "EndFrameIndex": 2147483647,
+              "ImageRUID": {
+                "DataId": ""
+              },
+              "LocalPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "LocalScale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "OverrideSorting": false,
+              "PlayRate": 1.0,
+              "PreserveSprite": 0,
+              "SortingLayer": "MapLayer0",
+              "StartFrameIndex": 0,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "DropShadow": false,
+              "DropShadowAngle": 30.0,
+              "DropShadowColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.72
+              },
+              "DropShadowDistance": 32.0,
+              "FillAmount": 1.0,
+              "FillCenter": true,
+              "FillClockWise": true,
+              "FillMethod": 0,
+              "FillOrigin": 0,
+              "FlipX": false,
+              "FlipY": false,
+              "FrameColumn": 1,
+              "FrameRate": 0,
+              "FrameRow": 1,
+              "Outline": false,
+              "OutlineColor": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 1.0
+              },
+              "OutlineWidth": 3.0,
+              "RaycastTarget": true,
+              "Type": 0,
+              "Enable": false
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "acf4b3ee-bfa3-43a9-80e0-5ec97b827f3e",
+        "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.PlayerStatDisplay",
+        "jsonString": {
+          "name": "PlayerStatDisplay",
+          "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 1,
+          "pathConstraints": "////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uisprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 11,
+              "AnchorsMax": {
+                "x": 1.0,
+                "y": 0.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": -60.0,
+                "y": 45.0
+              },
+              "OffsetMin": {
+                "x": 60.0,
+                "y": -165.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "RectSize": {
+                "x": 380.0,
+                "y": 210.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 45.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -305.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "ImageRUID": {
+                "DataId": "de5a7dbd82156144aaa02901351485d1"
+              },
+              "OverrideSorting": false,
+              "Color": {
+                "r": 0.9137255,
+                "g": 0.9019608,
+                "b": 0.882352948,
+                "a": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "script.PlayerStatDisplay",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "0fc45089-f81c-4efa-bce1-6cada50ecfb2",
+        "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay/StrengthStatView",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "StrengthStatView",
+          "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay/StrengthStatView",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uitext",
+            "sub_entity_id": null
+          },
+          "modelId": "uitext",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 9,
+              "AnchorsMax": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 0.0,
+                "y": -42.5
+              },
+              "OffsetMin": {
+                "x": 0.0,
+                "y": -77.5
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 380.0,
+                "y": 35.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -60.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -60.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Alignment": 3,
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Padding": {
+                "left": 20,
+                "right": 0,
+                "top": 0,
+                "bottom": 0
+              },
+              "Text": "Strength: #",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "6cf16f75-257f-49d3-aaf6-1d6fc72aef37",
+        "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay/DexterityStatView",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "DexterityStatView",
+          "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay/DexterityStatView",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 1,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uitext",
+            "sub_entity_id": null
+          },
+          "modelId": "uitext",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 9,
+              "AnchorsMax": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 0.0,
+                "y": -82.5
+              },
+              "OffsetMin": {
+                "x": 0.0,
+                "y": -117.5
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 380.0,
+                "y": 35.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -100.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -100.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Alignment": 3,
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Padding": {
+                "left": 20,
+                "right": 0,
+                "top": 0,
+                "bottom": 0
+              },
+              "Text": "Dexterity: #",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "cf5ddc34-8ea2-4590-9f25-68472c2996ec",
+        "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay/IntellectStatView",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "IntellectStatView",
+          "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay/IntellectStatView",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 2,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uitext",
+            "sub_entity_id": null
+          },
+          "modelId": "uitext",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 9,
+              "AnchorsMax": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 0.0,
+                "y": -122.5
+              },
+              "OffsetMin": {
+                "x": 0.0,
+                "y": -157.5
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 380.0,
+                "y": 35.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -140.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -140.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Alignment": 3,
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Padding": {
+                "left": 20,
+                "right": 0,
+                "top": 0,
+                "bottom": 0
+              },
+              "Text": "Intellect: #",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "83db59fe-e369-439d-b248-65b89d978e11",
+        "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay/DefenseStatView",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "DefenseStatView",
+          "path": "/ui/InventoryGroup/PlayerInfo/PlayerStatDisplay/DefenseStatView",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 3,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uitext",
+            "sub_entity_id": null
+          },
+          "modelId": "uitext",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 9,
+              "AnchorsMax": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 0.0,
+                "y": -162.5
+              },
+              "OffsetMin": {
+                "x": 0.0,
+                "y": -197.5
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 380.0,
+                "y": 35.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -180.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": -180.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Alignment": 3,
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Padding": {
+                "left": 20,
+                "right": 0,
+                "top": 0,
+                "bottom": 0
+              },
+              "Text": "Defense: #",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "5c76a921-63fa-46a1-8319-8e8f3d24f719",
+        "path": "/ui/InventoryGroup/PlayerInfo/PlayerView",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "jsonString": {
+          "name": "PlayerView",
+          "path": "/ui/InventoryGroup/PlayerInfo/PlayerView",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 2,
+          "pathConstraints": "////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uisprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 0,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 115.5,
+                "y": 188.0
+              },
+              "OffsetMin": {
+                "x": -115.5,
+                "y": -188.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 231.0,
+                "y": 376.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "ImageRUID": {
+                "DataId": "04da59b20d6b47448bd3f2edda6c3b0d"
+              },
+              "OverrideSorting": false,
+              "Type": 0,
+              "Enable": true
             }
           ],
           "@version": 1
@@ -3993,7 +4181,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 1,
+          "displayOrder": 2,
           "pathConstraints": "///",
           "revision": 1,
           "origin": {
@@ -4016,12 +4204,12 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": -352.0,
-                "y": 398.0
+                "x": -804.639,
+                "y": 434.4999
               },
               "OffsetMin": {
-                "x": -448.0,
-                "y": 302.0
+                "x": -900.639,
+                "y": 338.4999
               },
               "Pivot": {
                 "x": 0.5,
@@ -4034,12 +4222,12 @@
               "UIMode": 1,
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": -400.0,
-                "y": 350.0
+                "x": -852.639,
+                "y": 386.4999
               },
               "Position": {
-                "x": -400.0,
-                "y": 350.0,
+                "x": -852.639,
+                "y": 386.4999,
                 "z": 0.0
               },
               "QuaternionRotation": {

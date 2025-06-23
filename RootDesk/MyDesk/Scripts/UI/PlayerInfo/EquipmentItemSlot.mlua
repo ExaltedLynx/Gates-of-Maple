@@ -1,0 +1,89 @@
+@Component
+script EquipmentItemSlot extends Component
+
+	property integer slotEquipmentType = 0
+
+	property string equippedItemID = ""
+
+	property string defaultIconRUID = ""
+
+	@HideFromInspector
+	property boolean isItemEquipped = false
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		self._T.SpriteRenderer = self.Entity:GetFirstChildComponentByTypeName("SpriteGUIRendererComponent")
+	end
+
+	@ExecSpace("ClientOnly")
+	method void InitEquipmentSlot(string itemID, string itemIconRUID)
+		self.equippedItemID = itemID
+		self._T.SpriteRenderer.ImageRUID = itemIconRUID
+		self._T.SpriteRenderer.Enable = true
+		self.isItemEquipped = true
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ClearEquipmentSlot()
+		self.equippedItemID = nil
+		self._T.SpriteRenderer.ImageRUID = nil
+		self._T.SpriteRenderer.Enable = false
+		self.isItemEquipped = false	
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Self")
+	handler HandleButtonClickEvent(ButtonClickEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: ButtonComponent
+		-- Space: Client
+		---------------------------------------------------------
+		local player = _UserService.LocalPlayer
+		local heldItemStack =  _InventoryEventDispatcher.inventoryUI:GetPlayerHeldItem()
+		if heldItemStack == nil and not self.isItemEquipped then return end
+		
+		--Take equipped item and set it to the held item
+		if heldItemStack == nil and self.isItemEquipped then
+			local itemStack = ItemStack():Init(nil, self.equippedItemID, 1)
+			_InventoryEventDispatcher.inventoryUI:SetPlayerHeldItem(itemStack)
+			_PlayerEventDispatcher:SendOnItemUnequippedEvent(player, self.equippedItemID, self.slotEquipmentType)	
+			self:ClearEquipmentSlot()
+			return
+		end
+		---@type EquipmentItemData
+		local heldItemData = _ItemDataService.ItemTable[heldItemStack.ItemID]
+		if heldItemData.EquipmentType == self.slotEquipmentType then
+			
+			--Take held item and equip it
+			if not self.isItemEquipped then
+				self:InitEquipmentSlot(heldItemData.ItemID, heldItemData.IconRUID)
+				_PlayerEventDispatcher:SendOnItemEquippedEvent(_UserService.LocalPlayer, heldItemStack.ItemID)
+				_InventoryEventDispatcher:SendHeldItemClearedEventToServer()
+		
+			--Swap equipped item with held item
+			else --an item is equipped in this slot
+				local previouslyEquippedItemID = self.equippedItemID
+				_PlayerEventDispatcher:SendOnItemUnequippedEvent(player, self.equippedItemID, self.slotEquipmentType)
+				self:ClearEquipmentSlot()
+		
+				self:InitEquipmentSlot(heldItemData.ItemID, heldItemData.IconRUID)
+				_PlayerEventDispatcher:SendOnItemEquippedEvent(_UserService.LocalPlayer, heldItemStack.ItemID)
+				
+				local itemStack = ItemStack():Init(nil, previouslyEquippedItemID, 1)
+				_InventoryEventDispatcher.inventoryUI:SetPlayerHeldItem(itemStack)
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("LocalPlayer")
+	handler HandleOnEquipmentLoadedEvent(OnEquipmentLoadedEvent event)
+		local equippedItems = event.EquippedItems
+		---@type EquipmentItemData
+		local equippedItemData = equippedItems[self.slotEquipmentType+1]
+		if equippedItemData ~= nil then
+			self:InitEquipmentSlot(equippedItemData.ItemID, equippedItemData.IconRUID)
+		end
+	end
+
+end

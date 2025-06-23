@@ -49,14 +49,12 @@ script ServerCommandLogic extends Logic
 					_UIToast:ShowMessage("No item ID given")
 				end,
 				["string"] = {
-					["desc"] = "ID of item to spawn and amount to spawn",
+					["desc"] = "ID of item to spawn and amount to spawn, written as 'itemid,amount'",
 					["func"] = function(cmdStr, userId)
-						local strLen = string.len(cmdStr)
-						local id = _UtilLogic:SubString(cmdStr, 1, strLen - 1)
-						local count = _UtilLogic:SubString(cmdStr, strLen, 1)
+						local cmdTokens = _UtilLogic:Split(cmdStr, ",")
 						local player = _UserService:GetUserEntityByUserId(userId)
-						player.Inventory:AddItem(id, tonumber(count))
-						log(string.format("Gave %s %s %s", player.PlayerComponent.Nickname, count, id))
+						player.Inventory:AddItem(cmdTokens[1], tonumber(cmdTokens[2]))
+						log(string.format("Gave %s %s %s", player.PlayerComponent.Nickname, cmdTokens[2], cmdTokens[1]))
 					end
 				}
 			}
@@ -72,6 +70,7 @@ script ServerCommandLogic extends Logic
 					local player = _UserService:GetUserEntityByUserId(userId)
 					player.Player:ToggleDevMode(true)
 					log(string.format("Set %s to developer mode", player.PlayerComponent.Nickname))
+					_UIToast:ShowMessage(string.format("Set %s to developer mode", player.PlayerComponent.Nickname))
 				end
 			},
 			["disable"] = {
@@ -80,6 +79,7 @@ script ServerCommandLogic extends Logic
 					local player = _UserService:GetUserEntityByUserId(userId)
 					player.Player:ToggleDevMode(false)
 					log(string.format("Disabled developer mode for %s", player.PlayerComponent.Nickname))
+					_UIToast:ShowMessage(string.format("Disabled developer mode for %s", player.PlayerComponent.Nickname))
 				end
 			}
 		}

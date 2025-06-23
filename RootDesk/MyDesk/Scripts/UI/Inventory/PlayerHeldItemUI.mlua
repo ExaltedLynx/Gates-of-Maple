@@ -23,7 +23,13 @@ script PlayerHeldItemUI extends Component
 	@ExecSpace("ClientOnly")
 	method void InitHeldItemUI(string iconRUID, integer stackSize)
 		self._T.spriteRenderer.ImageRUID = iconRUID
-		self._T.textRenderer.Text = tostring(stackSize)
+		
+		if stackSize > 1 then
+			self._T.textRenderer.Text = tostring(stackSize)
+			self._T.textRenderer.Entity:SetEnable(true)
+		else
+			self._T.textRenderer.Entity:SetEnable(false)
+		end
 	end
 
 	method void UpdateStackSize(integer stackSize)

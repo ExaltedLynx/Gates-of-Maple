@@ -18,13 +18,15 @@
       "BaseModelId": "player",
       "Id": "defaultplayer",
       "Components": [
-        "script.PlayerAttack",
         "script.PlayerHit",
         "script.Player",
         "script.PlayerControls",
         "script.YSortComponent",
         "script.HandleEntityCollision",
-        "script.Inventory"
+        "script.Inventory",
+        "script.PlayerEquipment",
+        "script.PlayerStats",
+        "script.PlayerAttackHandler"
       ],
       "Properties": [],
       "Values": [
@@ -99,8 +101,8 @@
           },
           "Value": {
             "$type": "MOD.Core.MODVector2, MOD.Core",
-            "x": 2.5,
-            "y": 3.9
+            "x": 1.0,
+            "y": 1.0
           }
         },
         {
@@ -399,6 +401,78 @@
             "type": "System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
           },
           "Value": 3
+        },
+        {
+          "TargetType": "MOD.Core.CameraComponent",
+          "Name": "Damping",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "MOD.Core.MODVector2, MOD.Core, Version=1.24.0.0, Culture=neutral, PublicKeyToken=null"
+          },
+          "Value": {
+            "$type": "MOD.Core.MODVector2, MOD.Core",
+            "x": 1.0,
+            "y": 1.0
+          }
+        },
+        {
+          "TargetType": "MOD.Core.AvatarStateAnimationComponent",
+          "Name": "StateToAvatarBodyActionSheet",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "MOD.Core.MODSyncDictionary`2[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[MOD.Core.AvatarBodyActionElement, MOD.Core, Version=1.24.0.0, Culture=neutral, PublicKeyToken=null]], MOD.Core, Version=1.24.0.0, Culture=neutral, PublicKeyToken=null"
+          },
+          "Value": {
+            "$type": "MOD.Core.MODSyncDictionary`2[[System.String, mscorlib],[MOD.Core.AvatarBodyActionElement, MOD.Core]], MOD.Core",
+            "IDLE": {
+              "AvatarBodyActionStateName": "stand",
+              "PlayRate": 1.0
+            },
+            "MOVE": {
+              "AvatarBodyActionStateName": "walk",
+              "PlayRate": 1.68
+            },
+            "ATTACK": {
+              "AvatarBodyActionStateName": "attack",
+              "PlayRate": 1.33
+            },
+            "HIT": {
+              "AvatarBodyActionStateName": "hit",
+              "PlayRate": 1.0
+            },
+            "CROUCH": {
+              "AvatarBodyActionStateName": "crouch",
+              "PlayRate": 1.0
+            },
+            "FALL": {
+              "AvatarBodyActionStateName": "fall",
+              "PlayRate": 1.0
+            },
+            "JUMP": {
+              "AvatarBodyActionStateName": "fall",
+              "PlayRate": 1.0
+            },
+            "CLIMB": {
+              "AvatarBodyActionStateName": "rope",
+              "PlayRate": 1.0
+            },
+            "LADDER": {
+              "AvatarBodyActionStateName": "ladder",
+              "PlayRate": 1.0
+            },
+            "DEAD": {
+              "AvatarBodyActionStateName": "dead",
+              "PlayRate": 1.0
+            },
+            "SIT": {
+              "AvatarBodyActionStateName": "sit",
+              "PlayRate": 1.0
+            },
+            "SKILL": {
+              "AvatarBodyActionStateName": "attack",
+              "PlayRate": 1.33
+            }
+          }
         }
       ],
       "EventLinks": [],

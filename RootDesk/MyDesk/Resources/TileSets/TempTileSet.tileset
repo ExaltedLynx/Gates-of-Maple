@@ -144,7 +144,7 @@
         {
           "Id": "9fff4ef0cc41433682575444e98b31cd",
           "Name": "Baram_26",
-          "IsCollidable": false
+          "IsCollidable": true
         },
         {
           "Id": "80406d5e246b442a90388050e36368c3",

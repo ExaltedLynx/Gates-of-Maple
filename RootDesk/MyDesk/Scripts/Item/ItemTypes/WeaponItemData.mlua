@@ -1,10 +1,13 @@
 @Struct
 script WeaponItemData extends EquipmentItemData
 
-	property SyncTable<PlayerSkill> Skills
+	property integer BaseDamage = 0
 
-	method WeaponItemData InitWeapon(ItemData itemData, SyncTable<PlayerSkill> skills, integer equipmentType)
+	property table Skills = {}
+
+	method WeaponItemData InitWeapon(ItemData itemData, integer baseDamage, table skills, integer equipmentType)
 		__base:InitFromItemData(itemData, equipmentType)
+		self.BaseDamage = baseDamage
 		table.initialize(self.Skills, skills)
 		return self
 	end

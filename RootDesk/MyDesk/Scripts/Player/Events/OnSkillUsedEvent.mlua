@@ -1,0 +1,14 @@
+@Event
+script OnSkillUsedEvent extends EventType
+
+	property integer SkillNum = 0
+
+	property table UsedSkillData = {}
+
+	method OnSkillUsedEvent Init(integer skillNum, SkillData usedSkillData)
+		self.SkillNum = skillNum
+		table.insert(self.UsedSkillData, usedSkillData)
+		return self
+	end
+
+end

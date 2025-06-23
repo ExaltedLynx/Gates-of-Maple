@@ -1,0 +1,40 @@
+@Component
+script CooldownHandler extends Component
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		self._T.timer = 0
+		self._T.fillAmount = 1
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		self._T.timer -= delta
+		self._T.fillAmount = self._T.timer / self._T.cooldownTime
+		self._T.fillAmount = math.max(0, self._T.fillAmount)
+		self.Entity.SpriteGUIRendererComponent.FillAmount = self._T.fillAmount
+		if self._T.fillAmount < 0 then
+			self.Entity.SpriteGUIRendererComponent.FillAmount = 1
+			self._T.timer = 0
+			self._T.fillAmount = 1
+			self.Entity:SetEnable(false)
+		end
+		
+	end
+
+	@ExecSpace("ClientOnly")
+	method void StartCooldownTimer(number cooldown, number remainingCD)
+		self.Entity:SetEnable(true)
+		self._T.cooldownTime = cooldown
+		self._T.timer = remainingCD
+	end
+
+	@ExecSpace("ClientOnly")
+	method void DisableTimer()
+		self.Entity:SetEnable(false)
+		self._T.cooldownTime = 0
+		self._T.timer = 0
+		self._T.fillAmount = 0
+	end
+
+end

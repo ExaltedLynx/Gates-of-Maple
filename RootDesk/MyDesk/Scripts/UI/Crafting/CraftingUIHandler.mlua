@@ -26,6 +26,27 @@ script CraftingUIHandler extends Logic
 		self.isPlayerBuilding = false
 	end
 
+	@ExecSpace("ClientOnly")
+	method void SendOnItemCraftedPreEvent(string itemID, integer amount)
+		local event = OnItemCraftedPreEvent():Init(itemID, amount)
+		self:SendEvent(event)
+		self:SendOnItemCraftedPreEventServer(event)
+	end
+
+	@ExecSpace("Server")
+	method void SendOnItemCraftedPreEventServer(OnItemCraftedPreEvent event)
+		self:SendEvent(event)
+		local player = _UserService:GetUserEntityByUserId(senderUserId).Player
+		---@type ItemData
+		local craftedItemData = _ItemDataService.ItemTable[event.CraftedItemID]
+		
+		if player.IsDevMode then
+			player.Inventory:AddItem(event.CraftedItemID, 1)
+		elseif _CraftingHelper:TryConsumeRecipeFromInventory(craftedItemData.Recipe, player) then
+			player.Inventory:AddItem(event.CraftedItemID, 1)
+		end
+	end
+
 	@EventSender("Logic", "EntityEventDispatcher")
 	handler HandleOnEntityPlacedEvent(OnEntityPlacedEvent event)
 		self._T.currentBuildEntity = nil

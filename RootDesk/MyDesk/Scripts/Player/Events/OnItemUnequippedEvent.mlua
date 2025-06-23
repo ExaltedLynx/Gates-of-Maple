@@ -1,0 +1,14 @@
+@Event
+script OnItemUnequippedEvent extends EventType
+
+	property string UnequippedItemID = ""
+
+	property integer EquipmentType = 0
+
+	method OnItemUnequippedEvent Init(string unequippedItemID, integer equipmentType)
+		self.UnequippedItemID = unequippedItemID
+		self.EquipmentType = equipmentType
+		return self
+	end
+
+end

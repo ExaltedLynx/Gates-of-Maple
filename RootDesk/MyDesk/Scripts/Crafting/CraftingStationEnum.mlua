@@ -1,0 +1,20 @@
+@Logic
+script CraftingStationEnum extends Logic
+
+	property integer LeatherworkingBench = 1
+
+	property integer Anvil = 2
+
+	property integer ArtificerStation = 3
+
+	property integer Forge = 4
+
+	method void OnBeginPlay()
+		self._T.enumStrings = {"Leatherworking Bench", "Anvil", "Artificer Station", "Forge"}
+	end
+
+	method string AsName(integer stationID)
+		return self._T.enumStrings[stationID]
+	end
+
+end

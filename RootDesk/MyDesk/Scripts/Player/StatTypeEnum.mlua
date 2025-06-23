@@ -1,0 +1,26 @@
+@Logic
+script StatTypeEnum extends Logic
+
+	property number Strength = 1
+
+	property number Dexterity = 2
+
+	property number Intellect = 3
+
+	property number Defense = 4
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		self._T.enumStrings = {"Strength", "Dexterity", "Intellect","Defense"}
+		self._T.enumValues = {}
+		self._T.enumValues["Strength"] = 1
+		self._T.enumValues["Dexterity"] = 2
+		self._T.enumValues["Intellect"] = 3
+		self._T.enumValues["Defense"] = 4
+	end
+
+	method integer FromString(string statTypeStr)
+		return self._T.enumValues[statTypeStr]
+	end
+
+end

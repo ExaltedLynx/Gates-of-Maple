@@ -1,0 +1,224 @@
+@Component
+script PlayerAttackHandler extends AttackComponent
+
+	@HideFromInspector
+	property any Shape = nil
+
+	property table currentSkills = {}
+
+	property table skillRemainingCDs = {}
+
+	@Sync
+	property boolean skillInProgress = false
+
+	@Sync
+	property integer currentSkillNum = 0
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		self._T.deltaTime = 0
+		self._T.skillCooldownTimerIDs = {0, 0, 0}
+		self._T.weaponUnequipped = false
+		self.skillRemainingCDs = {0, 0, 0}
+	end
+
+	@ExecSpace("ServerOnly")
+	method void AttackNormal()
+		self.Shape = BoxShape(Vector2.zero, Vector2.one, 0)
+		local playerController = self.Entity.PlayerControllerComponent
+		local transform = self.Entity.TransformComponent
+		if playerController and transform then
+			local worldPosition = transform.WorldPosition
+			local attackOffset = Vector2(worldPosition.x + 0.5 * playerController.LookDirectionX, worldPosition.y + 0.5)
+			self.Shape.Position = attackOffset
+			
+			self:AttackFast(self.Shape, "NormalAttack", CollisionGroups.Monster)
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	method void HandleSkillAttack(integer usedSkillNum)
+		local usedSkillData = self.currentSkills[usedSkillNum]
+		local playerController = self.Entity.PlayerControllerComponent
+		local transform = self.Entity.TransformComponent
+		local worldPosition = transform.WorldPosition
+		local attackOffset = Vector2(worldPosition.x + 0.5, worldPosition.y + 0.5) --Offset to middle of the player model
+		
+		--Init skill hitbox
+		self.Shape = BoxShape(Vector2.zero, usedSkillData.HitboxSize, 0)
+		self.Shape.Position = attackOffset
+		
+		local position = self.Entity.TransformComponent.Position
+		position = Vector3(position.x, position.y, 0)
+		position = position + Vector3(playerController.LookDirectionX * 0.2, 0, 0)
+		
+		--Determine skill direction
+		local flipX = false
+		if playerController.LookDirectionX == 1 then flipX = true end
+		local options = { ["FlipX"] = flipX }
+		
+		self:AttackFast(self.Shape, "SkillAttack", CollisionGroups.Monster)
+		_PlayerEventDispatcher:SendOnSkillUsedEvent(usedSkillNum, usedSkillData, self.Entity)
+		self:StartSkillCooldown(self.currentSkillNum, usedSkillData.Cooldown)
+			
+		_EffectService:PlayEffectAttached(usedSkillData.AnimRUID, self.Entity, position, 0, Vector3.one, false, options)
+		self:PlaySkillUseSound(usedSkillData.SfxRUID)
+	end
+
+	method int CalcDamage(Entity attacker, Entity defender, string attackInfo)
+		---@type SkillData
+		local usedSkill = self.currentSkills[self.currentSkillNum]
+		
+		if attackInfo == "NormalAttack" then
+			return self._T.playerEquipment:GetEquippedWeapon().BaseDamage
+		else --Skill attack
+			local finalDamage = usedSkill.BaseDamage + (attacker.PlayerStats:GetBuffStatFromWeaponType(usedSkill.ParentWeaponType) * usedSkill.StatBuffPercent)
+			return finalDamage
+		end
+	end
+
+	method boolean CalcCritical(Entity attacker, Entity defender, string attackInfo)
+		return _UtilLogic:RandomDouble() < 0.05
+	end
+
+	method number GetCriticalDamageRate()
+		return 1.5
+	end
+
+	@ExecSpace("ServerOnly")
+	method void StartSkillCooldown(integer skillNum, number cooldown)
+		local cdLeft = cooldown
+		local handleCooldownTimer = function()
+			cdLeft -= self._T.deltaTime
+			math.max(0, cdLeft)
+			
+			if self._T.weaponUnequipped then
+				self.skillRemainingCDs[skillNum] = cdLeft
+			end
+			if cdLeft < 0 then
+				_TimerService:ClearTimer(self._T.skillCooldownTimerIDs[skillNum])
+				_SkillCDTracker:ClearSkillCooldown(self.currentSkills[skillNum].SkillID)
+				self._T.skillCooldownTimerIDs[skillNum] = 0
+				--REMOVE THIS ONCE ANIM CLIP END EVENT IS FIGURED OUT
+				self.skillInProgress = false
+				self.currentSkillNum = 0
+			end
+		end
+		self._T.skillCooldownTimerIDs[skillNum] = _TimerService:SetTimerRepeat(handleCooldownTimer, 0)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void HandleWeaponChange()
+		local newWeapon = self.Entity.PlayerEquipment:GetEquippedWeapon()
+		if newWeapon == nil then
+			--Cache all remaining skill cooldowns
+			for i = 1, 3, 1 do
+				if self._T.skillCooldownTimerIDs[i] > 0 then
+					_SkillCDTracker:AddSkillCooldown(self.currentSkills[i].SkillID, self.skillRemainingCDs[i])
+					_TimerService:ClearTimer(self._T.skillCooldownTimerIDs[i])
+					self._T.skillCooldownTimerIDs[i] = 0
+				end
+			end
+			self.currentSkills = {nil, nil, nil}
+			self.skillInProgress = false
+			self.currentSkillNum = 0
+		else
+			--Restart cooldown timers if the skill isn't ready yet
+			local weaponSkills = newWeapon.Skills
+			table.initialize(self.currentSkills, weaponSkills)
+			for skillNum, skillData in ipairs(weaponSkills) do
+				local remainingCD = _SkillCDTracker.SkillCooldowns[skillData.SkillID]
+				if remainingCD ~= 0 then
+					self:StartSkillCooldown(skillNum, skillData.Cooldown)
+					_SkillCDTracker:SyncSkillCDTimerToClient(skillData.SkillID, skillNum, remainingCD, self.Entity.PlayerComponent.UserId)
+				end
+			end
+		end
+	end
+
+	@ExecSpace("Client")
+	method void PlaySkillUseSound(string useSfxRUID)
+		_SoundService:PlaySound(useSfxRUID, 1)
+	end
+
+	method boolean IsSkillOnCooldown(integer skillNum)
+		return self._T.skillCooldownTimerIDs[skillNum] > 0
+	end
+
+	@ExecSpace("ServerOnly")
+	method void OnUpdate(number delta)
+		self._T.deltaTime = delta
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Self")
+	handler HandlePlayerActionEvent(PlayerActionEvent event)
+		local ActionName = event.ActionName
+		local player = event.PlayerEntity
+		
+		if ActionName == "Attack" then
+			self:AttackNormal()
+		elseif ActionName == "Skill1" and not self:IsSkillOnCooldown(1) then
+			self.skillInProgress = true
+			self.currentSkillNum = 1
+			self:HandleSkillAttack(1)
+			player.StateComponent:ChangeState("ATTACK")
+		elseif ActionName == "Skill2" and not self:IsSkillOnCooldown(2) then
+			self.skillInProgress = true
+			self.currentSkillNum = 2
+			self:HandleSkillAttack(2)
+			player.StateComponent:ChangeState("ATTACK")
+		elseif ActionName == "Skill3" and not self:IsSkillOnCooldown(3) then
+			self.skillInProgress = true
+			self.currentSkillNum = 3
+			self:HandleSkillAttack(3)
+			player.StateComponent:ChangeState("ATTACK")
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Self")
+	handler HandleOnItemEquippedEvent(OnItemEquippedEvent event)
+		local equippedItem = _ItemDataService.ItemTable[event.EquippedItemID]
+		if equippedItem.EquipmentType == _EquipmentTypeEnum.Weapon then
+			self._T.weaponUnequipped = false
+			self:HandleWeaponChange()
+		end
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Self")
+	handler HandleOnItemUnequippedEvent(OnItemUnequippedEvent event)
+		if event.EquipmentType == _EquipmentTypeEnum.Weapon then
+			self._T.weaponUnequipped = true
+			self:HandleWeaponChange()
+		end
+		
+	end
+
+	@EventSender("LocalPlayer")
+	handler HandleSpriteAnimPlayerEndEvent(SpriteAnimPlayerEndEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: SpriteRendererComponent
+		-- Space: Client
+		---------------------------------------------------------
+		log("test")
+		if self.skillInProgress then
+			self.skillInProgress = false
+			self.currentSkillNum = 0
+			--player.StateComponent:ChangeState("IDLE")
+		end
+		
+		
+	end
+
+	@EventSender("Self")
+	handler HandleOnEquipmentLoadedEvent(OnEquipmentLoadedEvent event)
+		---@type WeaponItemData
+		local equippedWeapon = event.EquippedItems[5] 
+		if equippedWeapon ~= nil then
+			table.initialize(self.currentSkills, equippedWeapon.Skills)
+		end
+	end
+
+end

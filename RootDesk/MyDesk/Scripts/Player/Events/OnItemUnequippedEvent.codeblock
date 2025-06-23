@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "codeblock://0bf5463d-0e64-4af3-8d94-afe53949c225",
+  "EntryKey": "codeblock://ab475422-a907-4619-983d-d06cdb50daa2",
   "ContentType": "x-mod/codeblock",
   "Content": "",
   "Usage": 0,
@@ -22,12 +22,12 @@
         "Minor": 1
       },
       "Description": "",
-      "Id": "0bf5463d-0e64-4af3-8d94-afe53949c225",
+      "Id": "ab475422-a907-4619-983d-d06cdb50daa2",
       "Language": 1,
-      "Name": "ArmorItem",
-      "Type": 1,
+      "Name": "OnItemUnequippedEvent",
+      "Type": 3,
       "Source": 0,
-      "Target": "codeblock://d83b1f15-8922-41fc-ab6c-e68d2101bca3"
+      "Target": null
     }
   }
 }

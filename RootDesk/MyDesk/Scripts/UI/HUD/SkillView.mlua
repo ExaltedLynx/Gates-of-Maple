@@ -1,0 +1,81 @@
+@Component
+script SkillView extends Component
+
+	property Entity Skill1View = "0b25d18e-0648-4e62-a93f-d0f363224944"
+
+	property Entity Skill2View = "e35d345e-bc96-4506-90c6-732ee6a949de"
+
+	property Entity Skill3View = "a7601e1b-f0a3-4082-9a5e-ee0e5742280c"
+
+	property string NoSkillIconRUID = "9e9c7144f1e55ce4c8b398d4b7afc8e1"
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		self._T.skillIconRenderers = { self.Skill1View.SpriteGUIRendererComponent, self.Skill2View.SpriteGUIRendererComponent, self.Skill3View.SpriteGUIRendererComponent }
+		self._T.cooldownTimers = {
+			self.Skill1View:GetChildByName("CooldownView"),
+			self.Skill2View:GetChildByName("CooldownView"),
+			self.Skill3View:GetChildByName("CooldownView")
+		}
+	end
+
+	@ExecSpace("ClientOnly")
+	method void UpdateSkillView(table weaponSkills)
+		for i, skillData in ipairs(weaponSkills) do
+			if skillData ~= nil then
+				self._T.skillIconRenderers[i].ImageRUID = skillData.IconRUID
+			else
+				self._T.skillIconRenderers[i].ImageRUID = self.NoSkillIconRUID
+			end
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void StartSkillCDTimer(integer skillNum, number cooldown, number remainingCD)
+		self._T.cooldownTimers[skillNum].CooldownHandler:StartCooldownTimer(cooldown, remainingCD)
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("LocalPlayer")
+	handler HandleOnItemEquippedEvent(OnItemEquippedEvent event)
+		---@type EquipmentItemData
+		local equippedItem = _ItemDataService.ItemTable[event.EquippedItemID]
+		if equippedItem.EquipmentType == _EquipmentTypeEnum.Weapon then
+			self:UpdateSkillView(equippedItem:AsWeaponData().Skills)
+		end
+		
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("LocalPlayer")
+	handler HandleOnItemUnequippedEvent(OnItemUnequippedEvent event)
+		if event.EquipmentType == _EquipmentTypeEnum.Weapon then
+			---@type WeaponItemData
+			local weaponData = _ItemDataService.ItemTable[event.UnequippedItemID]
+			self._T.skillIconRenderers[1].ImageRUID = self.NoSkillIconRUID
+			self._T.skillIconRenderers[2].ImageRUID = self.NoSkillIconRUID
+			self._T.skillIconRenderers[3].ImageRUID = self.NoSkillIconRUID
+			self._T.cooldownTimers[1].CooldownHandler:DisableTimer()
+			self._T.cooldownTimers[2].CooldownHandler:DisableTimer()
+			self._T.cooldownTimers[3].CooldownHandler:DisableTimer()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("LocalPlayer")
+	handler HandleOnEquipmentLoadedEvent(OnEquipmentLoadedEvent event)
+		---@type WeaponItemData
+		local equippedWeapon = event.EquippedItems[5] 
+		if equippedWeapon ~= nil then
+			self:UpdateSkillView(equippedWeapon.Skills)
+		end
+		
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("LocalPlayer")
+	handler HandleOnSkillUsedEvent(OnSkillUsedEvent event)
+		self:StartSkillCDTimer(event.SkillNum, event.UsedSkillData[1].Cooldown, event.UsedSkillData[1].Cooldown)
+	end
+
+end

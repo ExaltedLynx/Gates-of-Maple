@@ -1,0 +1,11 @@
+@Event
+script OnEquipmentLoadedEvent extends EventType
+
+	property table EquippedItems = {}
+
+	method OnEquipmentLoadedEvent Init(table equippedItems)
+		self.EquippedItems = equippedItems
+		return self
+	end
+
+end

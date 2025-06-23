@@ -77,8 +77,8 @@ script InventoryUI extends Component
 	end
 
 	@ExecSpace("ClientOnly")
-	method void SetPlayerHeldItem(integer slotIndex)
-		_InventoryEventDispatcher:SendHeldItemChangedEvent(slotIndex)
+	method void SetPlayerHeldItem(ItemStack newHeldItem)
+		_InventoryEventDispatcher:SendHeldItemChangedEvent(newHeldItem)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -130,8 +130,8 @@ script InventoryUI extends Component
 
 	@EventSender("Logic", "InventoryEventDispatcher")
 	handler HandleHeldItemChangedEvent(HeldItemChangedEvent event)
-		local slotIndex = event.SlotIndex
-		self._T.playerHeldItem = _UserService.LocalPlayer.Inventory.ItemStacks[slotIndex]
+		
+		self._T.playerHeldItem = ItemStack():Init(event.SlotIndex, event.ItemID, event.ItemCount) 
 	end
 
 end
