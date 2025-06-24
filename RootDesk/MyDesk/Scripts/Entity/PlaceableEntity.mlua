@@ -2,17 +2,13 @@
 script PlaceableEntity extends Component
 
 	@Sync
-	@HideFromInspector
-	property boolean isPlaced = false
-
-	@Sync
 	property boolean isPlaceable = true
 
 	@Sync
-	property Color PlaceableColor = Color(0,0,0,0)
+	property Color PlaceableColor = Color(0,255,0,100)
 
 	@Sync
-	property Color ObstructedColor = Color(0,0,0,0)
+	property Color ObstructedColor = Color(255,0,0,100)
 
 	@ExecSpace("ServerOnly")
 	method void EnablePreviewColor()
@@ -21,11 +17,14 @@ script PlaceableEntity extends Component
 
 	@ExecSpace("ClientOnly")
 	method void OnUpdate(number delta)
-		if not self.isPlaced then
-			local mousePosition = _InputService:GetCursorPosition()
-			local worldPos = _UILogic:ScreenToWorldPosition(mousePosition)
-			self.Entity.TransformComponent.WorldPosition = worldPos:ToVector3()
-		end
+		local mousePosition = _InputService:GetCursorPosition()
+		local worldPos = _UILogic:ScreenToWorldPosition(mousePosition)
+		self.Entity.TransformComponent.WorldPosition = worldPos:ToVector3()
+	end
+
+	@ExecSpace("Server")
+	method void RemovePreviewColor()
+		self.Entity.SpriteRendererComponent.Color = Color.white
 	end
 
 	@EventSender("Service", "InputService")
@@ -35,8 +34,10 @@ script PlaceableEntity extends Component
 		-- Space: Client
 		---------------------------------------------------------
 		local key = event.key
-		if not self.isPlaced and not _CraftingUIHandler.isHoveringUI then
+		if not _CraftingUIHandler.isHoveringUI then
 			if key == KeyboardKey.Mouse0 and self.isPlaceable then
+				self:RemovePreviewColor()
+				self.Entity.SpriteRendererComponent.Color = Color.white
 				_EntityEventDispatcher:SendOnEntityPlacedEvent(self.Entity, _ExecSpaceEnum.Both)
 			elseif key == KeyboardKey.Mouse1 then
 				_CraftingUIHandler:CancelCurrentBuild()
@@ -51,8 +52,10 @@ script PlaceableEntity extends Component
 		-- Space: Server, Client
 		---------------------------------------------------------
 		local TriggerBodyEntity = event.TriggerBodyEntity
-		self.isPlaceable = false
-		self.Entity.SpriteRendererComponent.Color = self.ObstructedColor
+		if TriggerBodyEntity.TriggerComponent.CollisionGroup == CollisionGroups.CraftingStation then
+			self.isPlaceable = false
+			self.Entity.SpriteRendererComponent.Color = self.ObstructedColor
+		end
 		
 	end
 
@@ -63,8 +66,12 @@ script PlaceableEntity extends Component
 		-- Space: Server, Client
 		---------------------------------------------------------
 		local TriggerBodyEntity = event.TriggerBodyEntity
-		self.isPlaceable = true
-		self.Entity.SpriteRendererComponent.Color = self.PlaceableColor
+		
+		if TriggerBodyEntity.TriggerComponent.CollisionGroup == CollisionGroups.CraftingStation then
+			self.isPlaceable = true
+			self.Entity.SpriteRendererComponent.Color = self.PlaceableColor
+		end
+		
 		
 	end
 

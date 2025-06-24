@@ -150,6 +150,7 @@ script Inventory extends Component
 		end
 		
 		if stack.Size < itemCount then
+			log(stack.ItemID)
 			log_error("Not enough items to remove from the stack.")
 			return false
 		end
@@ -277,6 +278,15 @@ script Inventory extends Component
 	@ExecSpace("ServerOnly")
 	method void ClearHeldItem()
 		self._T.playerHeldItem = nil
+	end
+
+	method ItemStack ContainsItem(string itemID)
+		for _, itemStack in pairs(self.ItemStacks) do
+			if itemStack.ItemID == itemID then
+				return itemStack
+			end
+		end
+		return nil
 	end
 
 	@ExecSpace("ServerOnly")

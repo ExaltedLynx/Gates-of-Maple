@@ -20,7 +20,6 @@
       "Components": [
         "MOD.Core.TransformComponent",
         "MOD.Core.SpriteRendererComponent",
-        "script.PlaceableEntity",
         "MOD.Core.TagComponent",
         "script.CraftingStation",
         "MOD.Core.TriggerComponent"
@@ -257,54 +256,6 @@
             "type": "System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
           },
           "Value": true
-        },
-        {
-          "TargetType": "script.PlaceableEntity",
-          "Name": "Enable",
-          "ValueType": {
-            "$type": "MODNativeType",
-            "type": "System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
-          },
-          "Value": true
-        },
-        {
-          "TargetType": "script.PlaceableEntity",
-          "Name": "isPlaced",
-          "ValueType": {
-            "$type": "MODNativeType",
-            "type": "System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
-          },
-          "Value": false
-        },
-        {
-          "TargetType": "script.PlaceableEntity",
-          "Name": "PlaceableColor",
-          "ValueType": {
-            "$type": "MODNativeType",
-            "type": "MOD.Core.MODColor, MOD.Core, Version=1.24.0.0, Culture=neutral, PublicKeyToken=null"
-          },
-          "Value": {
-            "$type": "MOD.Core.MODColor, MOD.Core",
-            "r": 0.0,
-            "g": 1.0,
-            "b": 0.192156866,
-            "a": 1.0
-          }
-        },
-        {
-          "TargetType": "script.PlaceableEntity",
-          "Name": "ObstructedColor",
-          "ValueType": {
-            "$type": "MODNativeType",
-            "type": "MOD.Core.MODColor, MOD.Core, Version=1.24.0.0, Culture=neutral, PublicKeyToken=null"
-          },
-          "Value": {
-            "$type": "MOD.Core.MODColor, MOD.Core",
-            "r": 1.0,
-            "g": 0.219607845,
-            "b": 0.219607845,
-            "a": 1.0
-          }
         },
         {
           "TargetType": "MOD.Core.TagComponent",

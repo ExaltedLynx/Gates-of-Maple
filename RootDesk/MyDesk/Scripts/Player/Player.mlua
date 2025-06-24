@@ -2,7 +2,12 @@
 script Player extends Component
 
 	@Sync
+	@HideFromInspector
 	property Inventory Inventory = nil
+
+	@Sync
+	@HideFromInspector
+	property PlayerComponent playerComp = nil
 
 	@Sync
 	@HideFromInspector
@@ -12,13 +17,32 @@ script Player extends Component
 	property boolean IsDevMode = false
 
 	@Sync
+	property number healthRegenAmount = 1
+
+	@Sync
 	property number interactRadius = 1
 
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		self.IsDevMode = false
 		self.Inventory = self.Entity.Inventory
+		self.playerComp = self.Entity.PlayerComponent 
 		_InventoryEventDispatcher:Init(self.Entity)
+		self._T.regenInterval = 2
+		self._T.regenTimer = 0
+	end
+
+	@ExecSpace("ServerOnly")
+	method void OnUpdate(number delta)
+		if self.Entity.CurrentMapName == "Hub" then
+			self._T.regenTimer += delta
+			if self.playerComp.Hp < self.playerComp.MaxHp and self._T.regenTimer >= self._T.regenInterval then
+				self._T.regenTimer = 0
+				self.playerComp.Hp += self.healthRegenAmount
+				self.playerComp.Hp = math.min(self.playerComp.MaxHp, self.playerComp.Hp)
+			end
+		end
+		
 	end
 
 	@ExecSpace("ServerOnly")
@@ -26,11 +50,11 @@ script Player extends Component
 		if enteredMap.MapComponent.TileMapMode == TileMapMode.RectTile then
 			self.IsInsideGate = false
 			self.Entity.MovementComponent.InputSpeed = 2
-			self.Entity:AddComponent(HandleEntityCollision)
+			--self.Entity:AddComponent(HandleEntityCollision)
 		else --MapleTile
 			self.IsInsideGate = true
 			self.Entity.MovementComponent.InputSpeed = 1.1
-			self.Entity:RemoveComponent(HandleEntityCollision)
+			--self.Entity:RemoveComponent(HandleEntityCollision)
 		end 
 	end
 
@@ -61,6 +85,15 @@ script Player extends Component
 	@ExecSpace("Client")
 	method void ToggleMovementComponent()
 		self.Entity.MovementComponent.Enable = not self.Entity.MovementComponent.Enable 
+	end
+
+	@EventSender("Self")
+	handler HandleDeadEvent(DeadEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: StateComponent
+		-- Space: Server, Client
+		---------------------------------------------------------
+		_TeleportService:TeleportToEntityPath(self.Entity, "/maps/Hub/SpawnLocation")
 	end
 
 end

@@ -5,6 +5,9 @@ script PlacedEntityHandler extends Logic
 
 	property table LoadedEntities = {}
 
+	@Sync
+	property boolean placedEntitiesLoaded = false
+
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		self._T.globalDataStorage = _DataStorageService:GetGlobalDataStorage("GlobalData")
@@ -57,8 +60,10 @@ script PlacedEntityHandler extends Logic
 			log(entityName)
 			local xyzTokens = _UtilLogic:Split(posStr, ",")
 			local x = tonumber(xyzTokens[1]) local y = tonumber(xyzTokens[2]) local z = tonumber(xyzTokens[3])
-			local placedEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(entityName), entityName, Vector3(x, y, z), parent)
-			placedEntity:RemoveComponent(PlaceableEntity)
+			local placedEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(entityName), entityName, Vector3.zero, parent)
+			--placedEntity:RemoveComponent(PlaceableEntity)
+			--log(placedEntity.PlaceableEntity)
+			placedEntity.TransformComponent.WorldPosition = Vector3(x, y, z)
 			placedEntity.SpriteRendererComponent.OrderInLayer = 3
 			placedEntity.TagComponent:AddTag("Sortable")
 			placedEntity.TagComponent:AddTag("Collidable")
@@ -75,8 +80,12 @@ script PlacedEntityHandler extends Logic
 		---------------------------------------------------------
 		local UserId = event.UserId
 		local player = _UserService:GetUserEntityByUserId(UserId)
-		self:LoadPlacedEntities(player.CurrentMap)
-		_EntityEventDispatcher:SendOnEntitiesLoadedEvent(self.LoadedEntities)
+		
+		if player.CurrentMapName == "Hub" then
+			self:LoadPlacedEntities(player.CurrentMap)
+			_EntityEventDispatcher:SendOnEntitiesLoadedEvent(self.LoadedEntities)
+			self.placedEntitiesLoaded = true
+		end
 	end
 
 	@EventSender("Service", "UserService")
@@ -92,6 +101,20 @@ script PlacedEntityHandler extends Logic
 	@EventSender("Logic", "EntityEventDispatcher")
 	handler HandleOnEntityPlacedEvent(OnEntityPlacedEvent event)
 		table.insert(self.UnsavedPlacedEntities, event.PlacedEntity)
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Model", "defaultplayer")
+	handler HandleEntityMapChangedEvent(EntityMapChangedEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: MODEntity
+		-- Space: Server, Client
+		---------------------------------------------------------
+		if not self.placedEntitiesLoaded and event.NewMap.Name == "Hub" then
+			self:LoadPlacedEntities(event.NewMap)
+			_EntityEventDispatcher:SendOnEntitiesLoadedEvent(self.LoadedEntities)
+			self.placedEntitiesLoaded = true
+		end
 	end
 
 end

@@ -52,7 +52,7 @@
               "AudioClipRUID": "34317917801643d2a22f6c17e979e949",
               "Bgm": true,
               "PlayOnEnable": true,
-              "Volume": 1.0,
+              "Volume": 0.73,
               "Enable": true
             }
           ],
@@ -7448,6 +7448,4422 @@
                     "y": 15
                   },
                   "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 0,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -1,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -1,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 0,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 1,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 2,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 3,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 4,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 5,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 6,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 7,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 8,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 9,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 10,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 11,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 12,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 13,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 14,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 15,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 16,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 17,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 17,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 16,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 15,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 14,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 13,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 12,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 11,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 10,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 9,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -18,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -18,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -18,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -18,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -17,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -17,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -17,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -17,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -16,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -16,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -16,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -16,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -15,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -15,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -15,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -15,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -14,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -14,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -14,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -14,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -13,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -13,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -13,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -13,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -12,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -12,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -12,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -12,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -11,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -11,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -11,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -11,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -10,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -10,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -10,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -10,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -9,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -9,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -9,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -9,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -8,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -8,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -8,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -8,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -7,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -7,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -7,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -7,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -6,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -6,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -6,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -6,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -5,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -5,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -5,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -5,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -4,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -4,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -4,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -4,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -3,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -3,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -3,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -3,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -2,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -2,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -2,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -2,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -1,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -1,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -1,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 0,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 0,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 0,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 1,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 1,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 1,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 1,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 2,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 2,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 2,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 2,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 3,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 3,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 3,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 3,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 4,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 4,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 4,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 4,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 5,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 5,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 5,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 5,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 6,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 6,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 6,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 6,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 7,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 7,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 7,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 7,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 8,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 8,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 8,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 8,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 9,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 9,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 9,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 10,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 10,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 10,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 11,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 11,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 11,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 12,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 12,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 12,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 13,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 13,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 13,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 14,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 14,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 14,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 15,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 15,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 15,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 16,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 16,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 16,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 17,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 17,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 17,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -18,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -17,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -16,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -15,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -14,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -13,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -12,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -11,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -10,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -9,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -8,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -7,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -6,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -5,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -4,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -3,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -2,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 0
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 13
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 14
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 15
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 0
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 13
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 14
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": 15
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 0
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 0
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 0
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 13
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 14
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 15
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 13
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 14
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 15
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 13
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 14
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 15
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -23,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -22,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -21,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -20,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -19,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -18,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -18,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -18,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -17,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -17,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -17,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -16,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -16,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -16,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -15,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -15,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -15,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -14,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -14,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -14,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -13,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -13,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -13,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -12,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -12,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -12,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -11,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -11,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -11,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -10,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -10,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -10,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -9,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -9,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -9,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -8,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -8,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -8,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -7,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -7,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -7,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -6,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -6,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -6,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -5,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -5,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -5,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -4,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -4,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -4,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -3,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -3,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -3,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -2,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -2,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -2,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -1,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -1,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": -1,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 0,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 0,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 0,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 1,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 1,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 1,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 2,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 2,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 2,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 3,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 3,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 3,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 4,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 4,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 4,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 5,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 5,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 5,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 6,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 6,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 6,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 7,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 7,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 7,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 8,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 8,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 8,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 9,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 9,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 9,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 10,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 10,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 10,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 11,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 11,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 11,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 12,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 12,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 12,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 13,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 13,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 13,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 14,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 14,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 14,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 15,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 15,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 15,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 16,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 16,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 16,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 17,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 17,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 17,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 13
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 14
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 15
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 13
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 14
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 15
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 13
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 14
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 15
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 16
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 17
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 18
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 19
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 20
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 0
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": 3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 0
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": 3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -4
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 0
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 1
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 2
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": 3
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 18,
+                    "y": -5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 19,
+                    "y": -5
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -12
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -11
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -10
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -9
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -8
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -7
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -6
+                  },
+                  "tileIndex": 25
+                },
+                {
+                  "type": 0,
+                  "position": {
+                    "x": 20,
+                    "y": -5
+                  },
+                  "tileIndex": 25
                 }
               ]
             }
@@ -7508,16 +11924,33 @@
                 "y": 0.3
               },
               "IsLegacy": false,
-              "PortalEntityRef": {
-                "tempEntityId": null,
-                "IsRelative": false,
-                "EntityId": "085cf859-2df5-4b5a-9252-f63e9b01484d"
-              },
+              "PortalEntityRef": null,
               "Enable": true
             },
             {
               "@type": "script.Gate",
-              "Enable": true
+              "Enable": true,
+              "isUnlocked": true,
+              "HubSpawnPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "gatePortal": {
+                "IsRelative": false,
+                "ComponentId": "daefb2d8-c3e3-4e91-909b-ae150edf12b7:PortalComponent"
+              },
+              "gateExitPortal": {
+                "tempEntityId": null,
+                "IsRelative": false,
+                "EntityId": "085cf859-2df5-4b5a-9252-f63e9b01484d"
+              },
+              "gateExitPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "gateExitMap": ""
             },
             {
               "@type": "MOD.Core.TagComponent",
@@ -7724,18 +12157,200 @@
         }
       },
       {
-        "id": "f6b3c317-a318-4189-b57a-3ca8cc93e647",
-        "path": "/maps/Hub/EmptyEntity",
-        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent",
+        "id": "ee824805-cb13-464d-a2d9-2d79d34b9d99",
+        "path": "/maps/Hub/Gate1/CSStationCollision",
+        "componentNames": "MOD.Core.TriggerComponent,MOD.Core.TransformComponent",
         "jsonString": {
-          "name": "EmptyEntity",
-          "path": "/maps/Hub/EmptyEntity",
+          "name": "CSStationCollision",
+          "path": "/maps/Hub/Gate1/CSStationCollision",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 2,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TriggerComponent",
+              "BoxSize": {
+                "x": 3.3,
+                "y": 2.5
+              },
+              "ColliderOffset": {
+                "x": 0.430129051,
+                "y": 1.05640841
+              },
+              "CollisionGroup": {
+                "Id": "d2ddeb72506f466f94d41a95ae101061"
+              },
+              "IsLegacy": false,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "f6b3c317-a318-4189-b57a-3ca8cc93e647",
+        "path": "/maps/Hub/Gate2",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.TagComponent",
+        "jsonString": {
+          "name": "Gate2",
+          "path": "/maps/Hub/Gate2",
           "nameEditable": true,
           "enable": true,
           "visible": true,
           "localize": false,
           "displayOrder": 5,
           "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "572d9fb8-8640-4469-a56f-8f2fbe48adf6",
+            "sub_entity_id": null
+          },
+          "modelId": "572d9fb8-8640-4469-a56f-8f2fbe48adf6",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Position": {
+                "x": 5.54738045,
+                "y": 4.48005,
+                "z": 999.998047
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "RenderSetting": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TagComponent",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "727080d3-f39c-46fe-a2b7-c510220c8e26",
+        "path": "/maps/Hub/Gate2/Portal",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent,script.Gate,MOD.Core.TouchReceiveComponent",
+        "jsonString": {
+          "name": "Portal",
+          "path": "/maps/Hub/Gate2/Portal",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 0,
+          "pathConstraints": "////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "572d9fb8-8640-4469-a56f-8f2fbe48adf6",
+            "sub_entity_id": "42c4418e-3077-437e-84b9-b43806528a4a"
+          },
+          "modelId": "42c4418e-3077-437e-84b9-b43806528a4a",
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteRendererComponent",
+              "ActionSheet": {},
+              "RenderSetting": 0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.PortalComponent",
+              "IsLegacy": false,
+              "Enable": true
+            },
+            {
+              "@type": "script.Gate",
+              "Enable": true,
+              "HubSpawnPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "gatePortal": {
+                "IsRelative": false,
+                "ComponentId": "727080d3-f39c-46fe-a2b7-c510220c8e26:PortalComponent"
+              },
+              "gateExitPortal": {
+                "tempEntityId": null,
+                "IsRelative": false,
+                "EntityId": "5193439c-7943-4d1e-9b1b-6c7531a69b0f"
+              },
+              "gateExitPos": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "gateExitMap": ""
+            },
+            {
+              "@type": "MOD.Core.TouchReceiveComponent",
+              "AutoFitOnce": true,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "1868987d-ea87-4a8e-85d5-ba2a082fc064",
+        "path": "/maps/Hub/Gate2/CSStationComponent",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.TriggerComponent",
+        "jsonString": {
+          "name": "CSStationComponent",
+          "path": "/maps/Hub/Gate2/CSStationComponent",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 1,
+          "pathConstraints": "////",
           "revision": 1,
           "modelId": null,
           "@components": [
@@ -7747,9 +12362,9 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 5.523771,
-                "y": 4.661688,
-                "z": 999.998047
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
               },
               "QuaternionRotation": {
                 "x": 0.0,
@@ -7761,12 +12376,19 @@
               "Enable": true
             },
             {
-              "@type": "MOD.Core.SpriteRendererComponent",
-              "ActionSheet": {},
-              "EndFrameIndex": 2147483647,
-              "RenderSetting": 0,
-              "SpriteRUID": "6578f917c8dc4f759e8807d7553cfb37",
-              "StartFrameIndex": 0,
+              "@type": "MOD.Core.TriggerComponent",
+              "BoxSize": {
+                "x": 4.0,
+                "y": 2.0
+              },
+              "ColliderOffset": {
+                "x": -0.0264625549,
+                "y": 0.7064011
+              },
+              "CollisionGroup": {
+                "Id": "d2ddeb72506f466f94d41a95ae101061"
+              },
+              "IsLegacy": false,
               "Enable": true
             }
           ],

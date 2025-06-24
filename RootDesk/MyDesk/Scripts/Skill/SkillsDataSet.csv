@@ -1,3 +1,3 @@
 ﻿Name,ParentWeaponType,BaseDamage,StatBuffPercent,Cooldown,HitboxSize,IconRUID,AnimRUID,SfxRUID
-Stab,Dagger,10,0.3,3,"1.5,1",3efb106bddcd4b2ebf8c0cbc930840f0,fd6480f606ff42679af06c915b014d6b,078020c2e00a4bd2897ca6c1d7e1c6fb
+Stab,Dagger,15,0.3,3,"1.5,1",3efb106bddcd4b2ebf8c0cbc930840f0,fd6480f606ff42679af06c915b014d6b,078020c2e00a4bd2897ca6c1d7e1c6fb
 Slash,Sword,15,0.4,5,"1,1.5",,,

@@ -1,5 +1,6 @@
 ﻿Monster,Drops
 GreenMushroom,"{GreenShroomCap,2,1.0}"
 GreenSlime,"{SlimeAntenna,2,1.0}"
-LivingStump,"{RoughPlank,2,1.0}{ScrapMetal,1,0.5}"
-Pig,"{ScrapLeather,2,1.0}"
+LivingStump,"{RoughPlank,3,0.8}{ScrapMetal,2,0.7}"
+Pig,"{ScrapLeather,3,0.8}"
+KingSlime,"{SlimeAntenna.3,0.5}{SlimeCrystal,2,0.3}{T2GateKey,1,1.0}"

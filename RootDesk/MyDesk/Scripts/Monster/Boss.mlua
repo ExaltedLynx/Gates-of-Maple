@@ -1,0 +1,18 @@
+@Component
+script Boss extends Monster
+
+	property PortalComponent ReturnPortal = "55c162c7-507d-4d09-9edf-be5a15d40c9e"
+
+	@ExecSpace("ServerOnly")
+	method void UnlockReturnPortal()
+		self.ReturnPortal.Enable = true
+		self.ReturnPortal.Entity.SpriteRendererComponent.Enable = true
+	end
+
+	@ExecSpace("ServerOnly")
+	method void Dead()
+		self:UnlockReturnPortal()
+		__base:Dead()
+	end
+
+end

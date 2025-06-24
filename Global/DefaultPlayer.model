@@ -22,7 +22,6 @@
         "script.Player",
         "script.PlayerControls",
         "script.YSortComponent",
-        "script.HandleEntityCollision",
         "script.Inventory",
         "script.PlayerEquipment",
         "script.PlayerStats",

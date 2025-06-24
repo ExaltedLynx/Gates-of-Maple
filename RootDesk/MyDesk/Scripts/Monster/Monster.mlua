@@ -25,6 +25,7 @@ script Monster extends Component
 	method void OnBeginPlay()
 		self.Hp = self.MaxHp
 		_DropTableHelper:GetAllDrops(self.Entity.Model.Name, self.DropTable)
+		self._T.spawnPos = self.Entity.TransformComponent.WorldPosition
 	end
 
 	@ExecSpace("ServerOnly")
@@ -40,9 +41,7 @@ script Monster extends Component
 			self.Entity:SetVisible(false)
 			self.Entity:SetEnable(false)
 			
-			if self.RespawnOn == false then
-				self.Entity:Destroy()
-			end
+			self:HandleDropItems()
 		end
 		
 		_TimerService:SetTimerOnce(delayHide, self.DestroyDelay)
@@ -52,6 +51,7 @@ script Monster extends Component
 	method void Respawn()
 		log("Respawn")
 		self.IsDead = false
+		self.Entity.TransformComponent.WorldPosition = self._T.spawnPos
 		self.Entity:SetVisible(true)
 		self.Entity:SetEnable(true)
 		
@@ -63,7 +63,7 @@ script Monster extends Component
 	end
 
 	@ExecSpace("ServerOnly")
-	method void OnDestroy()
+	method void HandleDropItems()
 		local worldPos = self.Entity.TransformComponent.WorldPosition
 		for _,drop in ipairs(self.DropTable) do
 			---@type DropData
@@ -104,6 +104,23 @@ script Monster extends Component
 		if self.RespawnOn then
 			_TimerService:SetTimerOnce(timerFunc, self.RespawnDelay)
 		end
+	end
+
+	@ExecSpace("ServerOnly")
+	@EventSender("Model", "defaultplayer")
+	handler HandleEntityMapChangedEvent(EntityMapChangedEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: MODEntity
+		-- Space: Server, Client
+		---------------------------------------------------------
+		if event.OldMap.Name == "Hub" then
+			if self.IsDead == true then
+				self:Respawn()
+			else
+				self.Hp = self.MaxHp
+			end
+		end
+		
 	end
 
 end

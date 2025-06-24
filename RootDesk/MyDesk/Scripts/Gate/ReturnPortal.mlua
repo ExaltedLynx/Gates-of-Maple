@@ -1,0 +1,19 @@
+@Component
+script ReturnPortal extends Component
+
+	@ExecSpace("Server")
+	method void DisableReturnPortal()
+		self.Entity.PortalComponent.Enable = false
+		self.Entity.SpriteRendererComponent.Enable = false
+	end
+
+	@EventSender("Self")
+	handler HandlePortalUseEvent(PortalUseEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: PortalComponent
+		-- Space: Client
+		---------------------------------------------------------
+		self:DisableReturnPortal()
+	end
+
+end

@@ -7,8 +7,9 @@ SlimeAntenna,Material,Slime Antenna,99,1,,,,,,,0c4f4c97ae3d4e76b85dc954ee05e061
 SlimeCrystal,Material,Slime Crystal,99,1,,,,,,,ae1fe3ffc8c5478a86f5e1f458c47b07
 ScrapMetal,Material,Scrap Metal,99,1,,,,,,,285ba0d4f0c5494dafc34a0273e72657
 CutPlank,Material,Cut Plank,99,2,,,,,,,825e319c7b064767a3d3094cf38d68fa
-LeatherCap,Armor,Leather Cap,1,1,Helmet,,,"0,3,0,2","ScrapLeather,4",Leatherworking Bench,thumbnail://14e0915ea0db4732851ada9324463d42
-LeatherTunic,Armor,Leather Tunic,1,1,Chestplate,,,"0,5,0,3","ScrapLeather,8",Leatherworking Bench,thumbnail://de4911c0107641798c1b6609e325e259
-LeatherPants,Armor,Leather Pants,1,1,Leggings,,,"0,4,0,2","ScrapLeather,6",Leatherworking Bench,thumbnail://f526977550ce412685b6766d04765bad
-LeatherBoots,Armor,Leather Boots,1,1,Boots,,,"0,3,0,1","ScrapLeather,4",Leatherworking Bench,thumbnail://0483933a476a41159fc8a8ae57da7a0f
-T1Dagger,Weapon,Makeshift Dagger,1,1,Weapon,5,Stab,,"ScrapMetal,4,ScrapLeather,3",Anvil,thumbnail://1489702f013a4ba4a1ec080da4df17c3
+LeatherCap,Armor,Leather Cap,1,1,Helmet,,,"0,3,0,2","ScrapLeather,3",Leatherworking Bench,thumbnail://14e0915ea0db4732851ada9324463d42
+LeatherTunic,Armor,Leather Tunic,1,1,Chestplate,,,"0,5,0,3","ScrapLeather,6",Leatherworking Bench,thumbnail://de4911c0107641798c1b6609e325e259
+LeatherPants,Armor,Leather Pants,1,1,Leggings,,,"0,4,0,2","ScrapLeather,4",Leatherworking Bench,thumbnail://f526977550ce412685b6766d04765bad
+LeatherBoots,Armor,Leather Boots,1,1,Boots,,,"0,3,0,1","ScrapLeather,3",Leatherworking Bench,thumbnail://0483933a476a41159fc8a8ae57da7a0f
+T1Dagger,Weapon,Makeshift Dagger,1,1,Weapon,10,Stab,,"ScrapMetal,2,ScrapLeather,3",Anvil,thumbnail://1489702f013a4ba4a1ec080da4df17c3
+T2GateKey,Material,Tier 2 Gate Key,1,1,,,,,,,0f307b20b185414a84605f9ad6945926

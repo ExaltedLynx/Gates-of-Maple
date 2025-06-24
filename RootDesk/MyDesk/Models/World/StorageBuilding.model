@@ -14,7 +14,7 @@
     "Use": "Json",
     "Json": {
       "Version": 1,
-      "Name": "Model_object-5924",
+      "Name": "StorageBuilding",
       "BaseModelId": null,
       "Id": "f854613e-fd7d-4815-89d5-954a21784327",
       "Components": [

@@ -15,6 +15,7 @@ script CraftingUIHandler extends Logic
 			_EntityService:Destroy(self._T.currentBuildEntity)
 		end
 		self._T.currentBuildEntity = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName(stationName), stationName, Vector3.zero, self.hubMap)
+		self._T.currentBuildEntity:AddComponent(PlaceableEntity)
 		self._T.currentBuildEntity.PlaceableEntity:EnablePreviewColor()
 		self.isPlayerBuilding = true
 	end

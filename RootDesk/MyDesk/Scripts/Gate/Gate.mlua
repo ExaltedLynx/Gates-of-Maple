@@ -1,6 +1,7 @@
 @Component
 script Gate extends Component
 
+	@Sync
 	@MinValue(1)
 	@MaxValue(9)
 	property integer Tier = 1
@@ -9,15 +10,55 @@ script Gate extends Component
 	property boolean isUnlocked = false
 
 	@Sync
+	@HideFromInspector
 	property Vector3 HubSpawnPos = Vector3(0,0,0)
 
-	method void UnlockGate()
-		
-	end
+	@Sync
+	property PortalComponent gatePortal = nil
+
+	@Sync
+	property EntityRef gateExitPortal = nil
+
+	@Sync
+	@HideFromInspector
+	property Vector3 gateExitPos = Vector3(0,0,0)
+
+	@Sync
+	@HideFromInspector
+	property string gateExitMap = ""
 
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		self.HubSpawnPos = _EntityService:GetEntityByPath("/maps/Hub/SpawnLocation").TransformComponent.WorldPosition
+		
+		if self.gateExitPortal ~= nil then
+			self.gateExitPos = self.gateExitPortal.TransformComponent.WorldPosition:Clone()
+			self.gateExitMap = self.gateExitPortal.CurrentMapName
+		end
+	end
+
+	@ExecSpace("Client")
+	method ItemStack CanUnlockGate(Entity player)
+		if self.isUnlocked == false then
+			local playerInv = player.Inventory
+			if self.Tier == 2 then
+				local itemStack = playerInv:ContainsItem("T2GateKey")
+				if  itemStack ~= nil then
+					return itemStack
+				end
+			end
+		end
+		return nil
+	end
+
+	@ExecSpace("Multicast")
+	method void SetUnlockState(boolean unlockState)
+		self.isUnlocked = unlockState
+	end
+
+	@ExecSpace("Server")
+	method void ConsumeKeyFromInv(integer keySlotIndex, Entity player)
+		player.Inventory:RemoveItemAt(keySlotIndex, 1)
 	end
 
 	@EventSender("Self")
@@ -28,15 +69,44 @@ script Gate extends Component
 		---------------------------------------------------------
 		local player = event.PortalUser.Player
 		
-		if _CraftingUIHandler.isPlayerBuilding then
-			return
-		end
-		
 		if player.IsInsideGate then
 			if player.IsDevMode then
 				_TeleportService:TeleportToMapPosition(player.Entity, self.HubSpawnPos, "Hub")
 			else
 				_UIToast:ShowMessage("A mysterious force stops you from using the portal.")
+			end
+			
+		else
+			if _CraftingUIHandler.isPlayerBuilding then
+				return
+			end
+			
+			if not self.isUnlocked then
+				log("test")
+				_UIToast:ShowMessage("Gate is locked.")
+				return
+			else
+				_TeleportService:TeleportToMapPosition(player.Entity, self.gateExitPos, self.gateExitMap)
+			end
+		end
+	end
+
+	@EventSender("Self")
+	handler HandleTouchEvent(TouchEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: TouchReceiveComponent
+		-- Space: Client
+		---------------------------------------------------------
+		log("test")
+		if self.Tier > 1 and not self.isUnlocked then
+			local wasUnlocked = false
+			local keyItem = self:CanUnlockGate(_UserService.LocalPlayer)
+			if keyItem ~= nil then
+				self:ConsumeKeyFromInv(keyItem.SlotIndex, _UserService.LocalPlayer)
+				self.isUnlocked = true
+				_UIToast:ShowMessage("Gate is now unlocked!")
+			else
+				_UIToast:ShowMessage("Requires a key to unlock.")
 			end
 		end
 		

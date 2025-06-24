@@ -4,8 +4,6 @@ script EntityEventDispatcher extends Logic
 	@ExecSpace("ClientOnly")
 	method void SendOnEntityPlacedEvent(Entity placedEntity, integer direction)
 		local event = OnEntityPlacedEvent():Init(placedEntity, _UserService.LocalPlayer.Player)
-		placedEntity.PlaceableEntity.isPlaced = true
-		placedEntity.SpriteRendererComponent.Color = Color.white
 		placedEntity:SendEvent(event)
 		
 		if direction == _ExecSpaceEnum.Client then

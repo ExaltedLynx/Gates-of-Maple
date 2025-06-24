@@ -10,14 +10,15 @@ script PlayerControls extends Component
 		
 		--Reassign base attack to Left Mouse Button
 		playerController:RemoveActionKey(KeyboardKey.LeftControl)
-		playerController:SetActionKey(KeyboardKey.Mouse0, "Attack", function() return not _UIInputManager:IsAnyUIOpen() end )
+		playerController:SetActionKey(KeyboardKey.Mouse0, "Attack", function() return self:CanPlayerAttack() end )
 		--Assign weapon skill keys
-		playerController:SetActionKey(KeyboardKey.Alpha1, "Skill1", function() return self:CanPlayerUseSkill() end )
-		playerController:SetActionKey(KeyboardKey.Alpha2, "Skill2", function() return self:CanPlayerUseSkill() end )
-		playerController:SetActionKey(KeyboardKey.Alpha3, "Skill3", function() return self:CanPlayerUseSkill() end )
+		playerController:SetActionKey(KeyboardKey.Alpha1, "Skill1", function() return self:CanPlayerAttack() end )
+		playerController:SetActionKey(KeyboardKey.Alpha2, "Skill2", function() return self:CanPlayerAttack() end )
+		playerController:SetActionKey(KeyboardKey.Alpha3, "Skill3", function() return self:CanPlayerAttack() end )
 	end
 
-	method boolean CanPlayerUseSkill()
+	method boolean CanPlayerAttack()
+		--log(not _UIInputManager:IsAnyUIOpen() and not self.Entity.PlayerAttackHandler.skillInProgress)
 		return not _UIInputManager:IsAnyUIOpen() and not self.Entity.PlayerAttackHandler.skillInProgress
 	end
 

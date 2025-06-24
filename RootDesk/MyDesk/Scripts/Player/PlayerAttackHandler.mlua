@@ -38,11 +38,12 @@ script PlayerAttackHandler extends AttackComponent
 
 	@ExecSpace("ServerOnly")
 	method void HandleSkillAttack(integer usedSkillNum)
+		---@type SkillData
 		local usedSkillData = self.currentSkills[usedSkillNum]
 		local playerController = self.Entity.PlayerControllerComponent
 		local transform = self.Entity.TransformComponent
 		local worldPosition = transform.WorldPosition
-		local attackOffset = Vector2(worldPosition.x + 0.5, worldPosition.y + 0.5) --Offset to middle of the player model
+		local attackOffset = Vector2(worldPosition.x + 0.5 * playerController.LookDirectionX, worldPosition.y + 0.5) --Offset to middle of the player model
 		
 		--Init skill hitbox
 		self.Shape = BoxShape(Vector2.zero, usedSkillData.HitboxSize, 0)
@@ -50,7 +51,8 @@ script PlayerAttackHandler extends AttackComponent
 		
 		local position = self.Entity.TransformComponent.Position
 		position = Vector3(position.x, position.y, 0)
-		position = position + Vector3(playerController.LookDirectionX * 0.2, 0, 0)
+		position:Cross(Vector3(playerController.LookDirectionX, 1, 1))
+		--position *= Vector3(playerController.LookDirectionX, 1, 1)
 		
 		--Determine skill direction
 		local flipX = false
@@ -61,16 +63,22 @@ script PlayerAttackHandler extends AttackComponent
 		_PlayerEventDispatcher:SendOnSkillUsedEvent(usedSkillNum, usedSkillData, self.Entity)
 		self:StartSkillCooldown(self.currentSkillNum, usedSkillData.Cooldown)
 			
-		_EffectService:PlayEffectAttached(usedSkillData.AnimRUID, self.Entity, position, 0, Vector3.one, false, options)
+		_EffectService:PlayEffectAttached(usedSkillData.AnimRUID, self.Entity, position, 0, Vector3.one, false, nil)
 		self:PlaySkillUseSound(usedSkillData.SfxRUID)
 	end
 
 	method int CalcDamage(Entity attacker, Entity defender, string attackInfo)
+		if attacker.Player.IsDevMode then return 9999 end
+		
 		---@type SkillData
 		local usedSkill = self.currentSkills[self.currentSkillNum]
-		
 		if attackInfo == "NormalAttack" then
-			return self._T.playerEquipment:GetEquippedWeapon().BaseDamage
+			local currWeapon = self.Entity.PlayerEquipment:GetEquippedWeapon()
+			if currWeapon ~= nil then
+				return currWeapon.BaseDamage
+			else
+				return 6
+			end
 		else --Skill attack
 			local finalDamage = usedSkill.BaseDamage + (attacker.PlayerStats:GetBuffStatFromWeaponType(usedSkill.ParentWeaponType) * usedSkill.StatBuffPercent)
 			return finalDamage
@@ -82,7 +90,7 @@ script PlayerAttackHandler extends AttackComponent
 	end
 
 	method number GetCriticalDamageRate()
-		return 1.5
+		return 1.75
 	end
 
 	@ExecSpace("ServerOnly")
@@ -99,9 +107,6 @@ script PlayerAttackHandler extends AttackComponent
 				_TimerService:ClearTimer(self._T.skillCooldownTimerIDs[skillNum])
 				_SkillCDTracker:ClearSkillCooldown(self.currentSkills[skillNum].SkillID)
 				self._T.skillCooldownTimerIDs[skillNum] = 0
-				--REMOVE THIS ONCE ANIM CLIP END EVENT IS FIGURED OUT
-				self.skillInProgress = false
-				self.currentSkillNum = 0
 			end
 		end
 		self._T.skillCooldownTimerIDs[skillNum] = _TimerService:SetTimerRepeat(handleCooldownTimer, 0)
@@ -158,17 +163,17 @@ script PlayerAttackHandler extends AttackComponent
 		
 		if ActionName == "Attack" then
 			self:AttackNormal()
-		elseif ActionName == "Skill1" and not self:IsSkillOnCooldown(1) then
+		elseif ActionName == "Skill1" and self.currentSkills[1] ~= nil and not self:IsSkillOnCooldown(1) then
 			self.skillInProgress = true
 			self.currentSkillNum = 1
 			self:HandleSkillAttack(1)
 			player.StateComponent:ChangeState("ATTACK")
-		elseif ActionName == "Skill2" and not self:IsSkillOnCooldown(2) then
+		elseif ActionName == "Skill2" and self.currentSkills[2] ~= nil and not self:IsSkillOnCooldown(2) then
 			self.skillInProgress = true
 			self.currentSkillNum = 2
 			self:HandleSkillAttack(2)
 			player.StateComponent:ChangeState("ATTACK")
-		elseif ActionName == "Skill3" and not self:IsSkillOnCooldown(3) then
+		elseif ActionName == "Skill3" and self.currentSkills[3] ~= nil and not self:IsSkillOnCooldown(3) then
 			self.skillInProgress = true
 			self.currentSkillNum = 3
 			self:HandleSkillAttack(3)
@@ -196,28 +201,24 @@ script PlayerAttackHandler extends AttackComponent
 		
 	end
 
-	@EventSender("LocalPlayer")
-	handler HandleSpriteAnimPlayerEndEvent(SpriteAnimPlayerEndEvent event)
-		--------------- Native Event Sender Info ----------------
-		-- Sender: SpriteRendererComponent
-		-- Space: Client
-		---------------------------------------------------------
-		log("test")
-		if self.skillInProgress then
-			self.skillInProgress = false
-			self.currentSkillNum = 0
-			--player.StateComponent:ChangeState("IDLE")
-		end
-		
-		
-	end
-
 	@EventSender("Self")
 	handler HandleOnEquipmentLoadedEvent(OnEquipmentLoadedEvent event)
 		---@type WeaponItemData
 		local equippedWeapon = event.EquippedItems[5] 
 		if equippedWeapon ~= nil then
 			table.initialize(self.currentSkills, equippedWeapon.Skills)
+		end
+	end
+
+	@EventSender("Self")
+	handler HandleStateChangeEvent(StateChangeEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: StateComponent
+		-- Space: Server, Client
+		---------------------------------------------------------
+		if self.skillInProgress and event.PrevStateName == "ATTACK_WAIT" or event.PrevStateName == "IDLE" then
+			self.skillInProgress = false
+			self.currentSkillNum = 0
 		end
 	end
 

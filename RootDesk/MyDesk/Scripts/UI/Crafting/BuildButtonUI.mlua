@@ -26,7 +26,6 @@ script BuildButtonUI extends Component
 		-- Sender: ButtonComponent
 		-- Space: Client
 		---------------------------------------------------------
-		log(self.playerCanCraft)
 		if self.playerCanCraft or _UserService.LocalPlayer.Player.IsDevMode then
 			_CraftingUIHandler:SpawnCraftingStation(self._T.stationName)
 		end

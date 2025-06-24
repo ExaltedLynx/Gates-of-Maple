@@ -9,6 +9,8 @@ script InventoryItemSlotUI extends Component
 
 	property InventoryUI inventoryUI = "b46353dd-cee4-4399-905e-73ac8ddf282c"
 
+	property boolean isTrashSlot = false
+
 	@ExecSpace("ClientOnly")
 	method void SetData(string itemID, integer stackSize)
 		---@type ItemData
@@ -55,6 +57,10 @@ script InventoryItemSlotUI extends Component
 				self.inventoryUI:SetPlayerHeldItem(newHeldItem)
 			end
 		else --player is holding an item
+			if self.isTrashSlot then
+				_InventoryEventDispatcher:SendHeldItemClearedEventToServer()
+				return
+			end
 			inventory:HandlePlaceHeldItem(self.SlotIndex)
 		end
 		

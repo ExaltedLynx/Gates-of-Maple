@@ -4,11 +4,13 @@ script CraftingHelper extends Logic
 	@ExecSpace("ServerOnly")
 	method boolean FindRecipeItemsInInventory(table recipeItems, table itemIndexes, Player player)
 		local playerInv = player.Inventory
+		local matches = 0
 		for _, itemStack in pairs(playerInv.ItemStacks) do
 			for _, recipeData in ipairs(recipeItems) do
 				if itemStack.ItemID == recipeData.ItemID and itemStack.Size >= recipeData.ItemCount then
-					table.insert(itemIndexes, itemStack.SlotIndex)
-					if #itemIndexes == #recipeItems then
+					itemIndexes[recipeData.ItemID] = itemStack.SlotIndex
+					matches += 1
+					if matches == #recipeItems then
 						return true
 					end
 				end
@@ -22,8 +24,9 @@ script CraftingHelper extends Logic
 	method boolean TryConsumeRecipeFromInventory(table recipeItems, Player player)
 		local itemIndexes = {}
 		if self:FindRecipeItemsInInventory(recipeItems, itemIndexes, player) == true then
-			for i,recipeItem in ipairs(recipeItems) do
-			player.Inventory:RemoveItemAt(itemIndexes[i], recipeItem.ItemCount)
+			for i,recipeData in ipairs(recipeItems) do
+				log(itemIndexes[recipeData.ItemID], recipeData.ItemID, recipeData.ItemCount)
+				player.Inventory:RemoveItemAt(itemIndexes[recipeData.ItemID], recipeData.ItemCount)
 			end
 			return true
 		end

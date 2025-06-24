@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "directory://ce1504bc07604e46a1af69080c106077",
+  "EntryKey": "directory://35d183b2bbfd46b3a08fd9686d97b962",
   "ContentType": "x-mod/directory",
   "Content": "",
   "Usage": 0,
@@ -13,8 +13,8 @@
   "ContentProto": {
     "Use": "Json",
     "Json": {
-      "entry_id": "directory://ce1504bc07604e46a1af69080c106077",
-      "name": "Enviroment",
+      "entry_id": "directory://35d183b2bbfd46b3a08fd9686d97b962",
+      "name": "GateKeys",
       "lock": false,
       "folding": false,
       "nameEditable": true

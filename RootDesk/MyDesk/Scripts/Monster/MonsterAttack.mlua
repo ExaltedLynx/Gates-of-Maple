@@ -13,6 +13,8 @@ script MonsterAttack extends AttackComponent
 	@HideFromInspector
 	property Vector2 PositionOffset = Vector2(0,0)
 
+	property integer Damage = 0
+
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		local monster = self.Entity.Monster
@@ -64,6 +66,10 @@ script MonsterAttack extends AttackComponent
 		end
 		
 		return __base:IsAttackTarget(defender, attackInfo)
+	end
+
+	method integer CalcDamage(Entity attacker, Entity defender, string attackInfo)
+		return math.max(self.Damage - defender.PlayerStats.Defense, 1)
 	end
 
 end

@@ -1,0 +1,62 @@
+@Logic
+script UnlockedGateHandler extends Logic
+
+	@Sync
+	property GateRef Gate2 = "727080d3-f39c-46fe-a2b7-c510220c8e26"
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		self._T.globalDataStorage = _DataStorageService:GetGlobalDataStorage("GlobalData")
+	end
+
+	@ExecSpace("ServerOnly")
+	method void SaveGateUnlockedStates()
+		local gateUnlockedStates = {}
+		gateUnlockedStates[1] = self.Gate2.isUnlocked
+		
+		local serializedData = _HttpService:JSONEncode(gateUnlockedStates)
+		
+		self._T.globalDataStorage:SetAsync("GateUnlockStates", serializedData, 	function(errorCode, key) 
+				if errorCode ~= 0 then
+					log_error("Error has occured while saving gate unlock states: " .. tostring(errorCode))
+				end
+			end)
+	end
+
+	@ExecSpace("ServerOnly")
+	method void LoadGateUnlockedStates()
+		local errorCode, serializedData = self._T.globalDataStorage:GetAndWait("GateUnlockStates")
+		
+		if errorCode ~= 0 then
+			log_error("Failed to load gate unlock states: " .. tostring(errorCode))
+			return
+		end
+		
+		if serializedData == nil then
+			log("No gate unlock states to load")
+			return
+		end
+		
+		local gateUnlockedStates = _HttpService:JSONDecode(serializedData)
+		self.Gate2:SetUnlockState(gateUnlockedStates[1])
+	end
+
+	@EventSender("Service", "UserService")
+	handler HandleUserEnterEvent(UserEnterEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: UserService
+		-- Space: Server
+		---------------------------------------------------------
+		self:LoadGateUnlockedStates()
+	end
+
+	@EventSender("Service", "UserService")
+	handler HandleUserLeaveEvent(UserLeaveEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: UserService
+		-- Space: Server
+		---------------------------------------------------------
+		self:SaveGateUnlockedStates()
+	end
+
+end
