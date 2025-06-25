@@ -86,4 +86,10 @@ script EquipmentItemSlot extends Component
 		end
 	end
 
+	@ExecSpace("ClientOnly")
+	@EventSender("LocalPlayer")
+	handler HandleClearEquipmentEvent(ClearEquipmentEvent event)
+		self:ClearEquipmentSlot()
+	end
+
 end

@@ -29,4 +29,9 @@ script EntityEventDispatcher extends Logic
 		self:SendEvent(OnEntitiesLoadedEvent():Init(placedEntities))
 	end
 
+	@ExecSpace("Multicast")
+	method void SendClearedPlaceableEntitiesEvent()
+		self:SendEvent(ClearPlacedEntitiesEvent())
+	end
+
 end

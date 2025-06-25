@@ -72,6 +72,14 @@ script PlacedEntityHandler extends Logic
 		end
 	end
 
+	@ExecSpace("ServerOnly")
+	method void ClearPlacedEntities()
+		self._T.globalDataStorage:DeleteAsync("PlacedEntities", function(key, error) 
+			log(string.format("Error occured when clearing placed entities: %s"), error)
+		end)
+		_EntityEventDispatcher:SendClearedPlaceableEntitiesEvent()
+	end
+
 	@EventSender("Service", "UserService")
 	handler HandleUserEnterEvent(UserEnterEvent event)
 		--------------- Native Event Sender Info ----------------

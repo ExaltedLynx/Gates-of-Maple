@@ -41,6 +41,14 @@ script UnlockedGateHandler extends Logic
 		self.Gate2:SetUnlockState(gateUnlockedStates[1])
 	end
 
+	@ExecSpace("ServerOnly")
+	method void ResetUnlockedGates()
+		self._T.globalDataStorage:DeleteAsync("GateUnlockStates", function(key, error) 
+			log(string.format("Error occured when resetting unlocked gates: %s"), error)
+		end)
+		self.Gate2:SetUnlockState(false)
+	end
+
 	@EventSender("Service", "UserService")
 	handler HandleUserEnterEvent(UserEnterEvent event)
 		--------------- Native Event Sender Info ----------------

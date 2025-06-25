@@ -67,4 +67,10 @@ script BuildButtonUI extends Component
 		end
 	end
 
+	@ExecSpace("ClientOnly")
+	@EventSender("Logic", "EntityEventDispatcher")
+	handler HandleClearPlacedEntitiesEvent(ClearPlacedEntitiesEvent event)
+		self.Entity.ButtonComponent.Enable = true
+	end
+
 end

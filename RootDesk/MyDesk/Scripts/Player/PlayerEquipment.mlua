@@ -57,6 +57,17 @@ script PlayerEquipment extends Component
 	end
 
 	@ExecSpace("ServerOnly")
+	method void ClearAllEquipment()
+		self:UnequipItem(1)
+		self:UnequipItem(2)
+		self:UnequipItem(3)
+		self:UnequipItem(4)
+		self:UnequipItem(5)
+		local playerStats = self.Entity.PlayerStats
+		_PlayerEventDispatcher:SendUpdateStatsDisplayEvent(playerStats.Strength, playerStats.Dexterity, playerStats.Intellect, playerStats.Defense)
+	end
+
+	@ExecSpace("ServerOnly")
 	@EventSender("Self")
 	handler HandleOnItemEquippedEvent(OnItemEquippedEvent event)
 		---@type EquipmentItemData

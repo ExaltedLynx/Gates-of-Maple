@@ -1,0 +1,13 @@
+@Logic
+script ResetDataHandler extends Logic
+
+	@ExecSpace("Server")
+	method void ResetPlayerData()
+		local player = _UserService:GetUserEntityByUserId(senderUserId)
+		player.Inventory:ClearInventory()
+		_PlacedEntityHandler:ClearPlacedEntities()
+		_PlayerEquipmentHandler:ResetPlayerEquipment(senderUserId)
+		_UnlockedGateHandler:ResetUnlockedGates()
+	end
+
+end

@@ -32,4 +32,10 @@ script CraftingStation extends Component
 		self.craftableItems = _ItemDataService.csCraftableItems[self.stationName]
 	end
 
+	@ExecSpace("ServerOnly")
+	@EventSender("Logic", "EntityEventDispatcher")
+	handler HandleClearPlacedEntitiesEvent(ClearPlacedEntitiesEvent event)
+		self.Entity:Destroy()
+	end
+
 end

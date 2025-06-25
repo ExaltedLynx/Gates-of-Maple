@@ -42,4 +42,9 @@ script PlayerEventDispatcher extends Logic
 		_UserService.LocalPlayer:SendEvent(UpdateStatsDisplayEvent():Init(str, dex, int, def))
 	end
 
+	@ExecSpace("Client")
+	method void SendPlayerEquipmentClearedEvent()
+		_UserService.LocalPlayer:SendEvent(ClearEquipmentEvent())
+	end
+
 end
