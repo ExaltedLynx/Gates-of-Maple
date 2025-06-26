@@ -466,12 +466,17 @@
             "SIT": {
               "AvatarBodyActionStateName": "sit",
               "PlayRate": 1.0
-            },
-            "SKILL": {
-              "AvatarBodyActionStateName": "attack",
-              "PlayRate": 1.33
             }
           }
+        },
+        {
+          "TargetType": "MOD.Core.AvatarStateAnimationComponent",
+          "Name": "Enable",
+          "ValueType": {
+            "$type": "MODNativeType",
+            "type": "System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+          },
+          "Value": true
         }
       ],
       "EventLinks": [],

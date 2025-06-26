@@ -18,8 +18,7 @@ script PlayerControls extends Component
 	end
 
 	method boolean CanPlayerAttack()
-		--log(not _UIInputManager:IsAnyUIOpen() and not self.Entity.PlayerAttackHandler.skillInProgress)
-		return not _UIInputManager:IsAnyUIOpen() and not self.Entity.PlayerAttackHandler.skillInProgress
+		return not _UIInputManager:IsAnyUIOpen() and not self.Entity.PlayerAttackHandler.attackInProgress
 	end
 
 end

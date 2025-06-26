@@ -9,7 +9,7 @@ script PlayerAttackHandler extends AttackComponent
 	property table skillRemainingCDs = {}
 
 	@Sync
-	property boolean skillInProgress = false
+	property boolean attackInProgress = false
 
 	@Sync
 	property integer currentSkillNum = 0
@@ -49,21 +49,21 @@ script PlayerAttackHandler extends AttackComponent
 		self.Shape = BoxShape(Vector2.zero, usedSkillData.HitboxSize, 0)
 		self.Shape.Position = attackOffset
 		
-		local position = self.Entity.TransformComponent.Position
-		position = Vector3(position.x, position.y, 0)
-		position:Cross(Vector3(playerController.LookDirectionX, 1, 1))
-		--position *= Vector3(playerController.LookDirectionX, 1, 1)
+		local animPos = Vector3(playerController.LookDirectionX, 0.2, 0)
 		
 		--Determine skill direction
 		local flipX = false
-		if playerController.LookDirectionX == 1 then flipX = true end
-		local options = { ["FlipX"] = flipX }
+		log(playerController.LookDirectionX)
+		if playerController.LookDirectionX == 1.0 then flipX = true end
+		local options = {
+			["FlipX"] = flipX
+		}
 		
 		self:AttackFast(self.Shape, "SkillAttack", CollisionGroups.Monster)
 		_PlayerEventDispatcher:SendOnSkillUsedEvent(usedSkillNum, usedSkillData, self.Entity)
 		self:StartSkillCooldown(self.currentSkillNum, usedSkillData.Cooldown)
 			
-		_EffectService:PlayEffectAttached(usedSkillData.AnimRUID, self.Entity, position, 0, Vector3.one, false, nil)
+		_EffectService:PlayEffectAttached(usedSkillData.AnimRUID, self.Entity, animPos, 0, Vector3.one, false, options)
 		self:PlaySkillUseSound(usedSkillData.SfxRUID)
 	end
 
@@ -162,19 +162,20 @@ script PlayerAttackHandler extends AttackComponent
 		local player = event.PlayerEntity
 		
 		if ActionName == "Attack" then
+			self.attackInProgress = true
 			self:AttackNormal()
 		elseif ActionName == "Skill1" and self.currentSkills[1] ~= nil and not self:IsSkillOnCooldown(1) then
-			self.skillInProgress = true
+			self.attackInProgress = true
 			self.currentSkillNum = 1
 			self:HandleSkillAttack(1)
 			player.StateComponent:ChangeState("ATTACK")
 		elseif ActionName == "Skill2" and self.currentSkills[2] ~= nil and not self:IsSkillOnCooldown(2) then
-			self.skillInProgress = true
+			self.attackInProgress = true
 			self.currentSkillNum = 2
 			self:HandleSkillAttack(2)
 			player.StateComponent:ChangeState("ATTACK")
 		elseif ActionName == "Skill3" and self.currentSkills[3] ~= nil and not self:IsSkillOnCooldown(3) then
-			self.skillInProgress = true
+			self.attackInProgress = true
 			self.currentSkillNum = 3
 			self:HandleSkillAttack(3)
 			player.StateComponent:ChangeState("ATTACK")
@@ -216,8 +217,8 @@ script PlayerAttackHandler extends AttackComponent
 		-- Sender: StateComponent
 		-- Space: Server, Client
 		---------------------------------------------------------
-		if self.skillInProgress and event.PrevStateName == "ATTACK_WAIT" or event.PrevStateName == "IDLE" then
-			self.skillInProgress = false
+		if self.attackInProgress and event.PrevStateName == "ATTACK_WAIT" or event.PrevStateName == "IDLE" then
+			self.attackInProgress = false
 			self.currentSkillNum = 0
 		end
 	end

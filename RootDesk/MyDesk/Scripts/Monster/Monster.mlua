@@ -79,6 +79,7 @@ script Monster extends Component
 			---@type ItemData
 			local droppedItemData = _ItemDataService.ItemTable[dropData.itemID]
 			spawnedItem.ItemBase:Init(droppedItemData.Name, droppedItemData.ItemID, droppedItemData.Tier, dropAmount, droppedItemData.IconRUID)
+			spawnedItem.SpriteRendererComponent.SortingLayer = self.Entity.SpriteRendererComponent.SortingLayer
 		end
 	end
 
@@ -98,9 +99,9 @@ script Monster extends Component
 		self.Hp = self.Hp - TotalDamage
 		
 		if self.Hp > 0 or originalHp <= 0 then
-			return	
+			return
 		end
-		
+		self._T.Attacker = event.AttackerEntity
 		self:Dead()
 		local timerFunc = function() self:Respawn() end
 		

@@ -23,7 +23,6 @@ script ItemBase extends Component
 
 	@ExecSpace("ServerOnly")
 	method void PickupItem(Inventory inventory)
-		
 		if inventory:HasSpaceFor(self.ItemID, self.StackSize) then
 			local remainingStackSize = inventory:AddItem(self.ItemID, self.StackSize)
 			if remainingStackSize == 0 then
