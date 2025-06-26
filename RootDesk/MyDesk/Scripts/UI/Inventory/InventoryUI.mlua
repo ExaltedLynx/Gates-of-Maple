@@ -53,6 +53,7 @@ script InventoryUI extends Component
 	@ExecSpace("ClientOnly")
 	method void ToggleInventory(boolean toggle)
 		self.Entity:SetEnable(toggle)
+		self.playerHeldItemUI.Entity:SetEnable(toggle)
 		if toggle == false and self._T.playerHeldItem ~= nil then
 			_InventoryEventDispatcher:ReturnHeldItemToInventory()
 		end

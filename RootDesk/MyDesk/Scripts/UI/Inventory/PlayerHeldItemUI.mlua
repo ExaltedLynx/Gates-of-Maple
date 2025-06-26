@@ -10,17 +10,17 @@ script PlayerHeldItemUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void OnUpdate(number delta)
+		local screenWidth = _UILogic.ScreenWidth
+		local screenHeight = _UILogic.ScreenHeight
 		local mousePosition = _InputService:GetCursorPosition()
 		local parentRectSize = self.Entity.Parent.UITransformComponent.RectSize
-		local x = (mousePosition.x * 2 - self._T.screenWidth) * (parentRectSize.x * .5 / self._T.screenWidth) 
-		local y = (mousePosition.y * 2 - self._T.screenHeight) * (parentRectSize.y * .5 / self._T.screenHeight)
+		local x = (mousePosition.x * 2 - screenWidth) * (parentRectSize.x * .5 / screenWidth) 
+		local y = (mousePosition.y * 2 - screenHeight) * (parentRectSize.y * .5 / screenHeight)
 		self.Entity.UITransformComponent.anchoredPosition = FastVector2(x, y)
 	end
 
 	@ExecSpace("ClientOnly")
 	method void InitHeldItemUI(string iconRUID, integer stackSize)
-		self._T.screenWidth = _UILogic.ScreenWidth
-		self._T.screenHeight = _UILogic.ScreenHeight
 		self._T.spriteRenderer.ImageRUID = iconRUID
 		if stackSize > 1 then
 			self._T.textRenderer.Text = tostring(stackSize)
@@ -39,7 +39,7 @@ script PlayerHeldItemUI extends Component
 		---@type ItemData
 		local itemData = _ItemDataService.ItemTable[event.ItemID]
 		self:InitHeldItemUI(itemData.IconRUID, event.ItemCount)
-		self.Entity:SetEnable(true)
+		self.Entity:SetVisible(true)
 	end
 
 	@EventSender("Logic", "InventoryEventDispatcher")
@@ -49,7 +49,8 @@ script PlayerHeldItemUI extends Component
 
 	@EventSender("Logic", "InventoryEventDispatcher")
 	handler HandleHeldItemClearedEvent(HeldItemClearedEvent event)
-		self.Entity:SetEnable(false)
+		self.Entity:SetVisible(false)
+		self._T.spriteRenderer.ImageRUID = nil
 	end
 
 end

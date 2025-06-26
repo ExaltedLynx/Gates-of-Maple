@@ -12,7 +12,6 @@ script UIInputManager extends Logic
 	@Sync
 	property integer currentOpenUI = 0
 
-	@ExecSpace("ClientOnly")
 	method boolean IsTheSameOrNoUIOpen(integer UIType)
 		return self.currentOpenUI == _UITypeEnum.None or self.currentOpenUI == UIType
 	end

@@ -4885,7 +4885,7 @@
           "path": "/ui/InventoryGroup/PlayerHeldItem",
           "nameEditable": true,
           "enable": false,
-          "visible": true,
+          "visible": false,
           "localize": true,
           "displayOrder": 2,
           "pathConstraints": "///",
