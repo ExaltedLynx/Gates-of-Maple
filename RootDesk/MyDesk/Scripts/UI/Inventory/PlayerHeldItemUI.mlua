@@ -3,27 +3,25 @@ script PlayerHeldItemUI extends Component
 
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
-		self._T.transform = self.Entity.UITransformComponent
 		self._T.spriteRenderer = self.Entity.SpriteGUIRendererComponent
 		self._T.textRenderer = self.Entity:GetFirstChildComponentByTypeName("TextComponent")
+		
 	end
 
 	@ExecSpace("ClientOnly")
 	method void OnUpdate(number delta)
-		local screenWidth = _UILogic.ScreenWidth
-		local screenHeight = _UILogic.ScreenHeight
 		local mousePosition = _InputService:GetCursorPosition()
 		local parentRectSize = self.Entity.Parent.UITransformComponent.RectSize
-		
-		local x = (mousePosition.x * 2 - screenWidth) * (parentRectSize.x * .5 / screenWidth) 
-		local y = (mousePosition.y * 2 - screenHeight) * (parentRectSize.y * .5 / screenHeight)
-		self._T.transform.anchoredPosition = FastVector2(x, y)
+		local x = (mousePosition.x * 2 - self._T.screenWidth) * (parentRectSize.x * .5 / self._T.screenWidth) 
+		local y = (mousePosition.y * 2 - self._T.screenHeight) * (parentRectSize.y * .5 / self._T.screenHeight)
+		self.Entity.UITransformComponent.anchoredPosition = FastVector2(x, y)
 	end
 
 	@ExecSpace("ClientOnly")
 	method void InitHeldItemUI(string iconRUID, integer stackSize)
+		self._T.screenWidth = _UILogic.ScreenWidth
+		self._T.screenHeight = _UILogic.ScreenHeight
 		self._T.spriteRenderer.ImageRUID = iconRUID
-		
 		if stackSize > 1 then
 			self._T.textRenderer.Text = tostring(stackSize)
 			self._T.textRenderer.Entity:SetEnable(true)
@@ -42,7 +40,6 @@ script PlayerHeldItemUI extends Component
 		local itemData = _ItemDataService.ItemTable[event.ItemID]
 		self:InitHeldItemUI(itemData.IconRUID, event.ItemCount)
 		self.Entity:SetEnable(true)
-		
 	end
 
 	@EventSender("Logic", "InventoryEventDispatcher")

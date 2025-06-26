@@ -13,6 +13,14 @@ script ItemBase extends Component
 	@HideFromInspector
 	property integer StackSize = 0
 
+	method void Init(string name, string itemID, integer tier, integer stackSize, string iconRUID)
+		self.Name = name
+		self.ItemID = itemID
+		self.Tier= tier
+		self.StackSize = stackSize
+		self.Entity.SpriteRendererComponent.SpriteRUID = iconRUID
+	end
+
 	@ExecSpace("ServerOnly")
 	method void PickupItem(Inventory inventory)
 		

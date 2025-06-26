@@ -67,7 +67,7 @@ script PlayerEquipmentHandler extends Logic
 	method void ResetPlayerEquipment(string userID)
 		local userDataStorage = _DataStorageService:GetUserDataStorage(userID)
 		userDataStorage:DeleteAsync("PlayerEquipment", function(key, error) 
-			log(string.format("Error occured when deleting player equipment: %s"), error)
+			log(string.format("Error occured when deleting player equipment: %s", tostring(error)))
 		end)
 		local player = _UserService:GetUserEntityByUserId(userID)
 		player.PlayerEquipment:ClearAllEquipment()

@@ -44,7 +44,7 @@ script UnlockedGateHandler extends Logic
 	@ExecSpace("ServerOnly")
 	method void ResetUnlockedGates()
 		self._T.globalDataStorage:DeleteAsync("GateUnlockStates", function(key, error) 
-			log(string.format("Error occured when resetting unlocked gates: %s"), error)
+			log(string.format("Error occured when resetting unlocked gates: %s", tostring(error)))
 		end)
 		self.Gate2:SetUnlockState(false)
 	end

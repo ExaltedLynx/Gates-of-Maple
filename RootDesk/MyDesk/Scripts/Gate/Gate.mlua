@@ -97,7 +97,7 @@ script Gate extends Component
 		-- Sender: TouchReceiveComponent
 		-- Space: Client
 		---------------------------------------------------------
-		log("test")
+		--log("test")
 		if self.Tier > 1 and not self.isUnlocked then
 			local wasUnlocked = false
 			local keyItem = self:CanUnlockGate(_UserService.LocalPlayer)

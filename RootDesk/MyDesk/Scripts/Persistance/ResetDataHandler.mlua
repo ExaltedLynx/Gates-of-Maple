@@ -2,7 +2,7 @@
 script ResetDataHandler extends Logic
 
 	@ExecSpace("Server")
-	method void ResetPlayerData()
+	method void ResetAllData()
 		local player = _UserService:GetUserEntityByUserId(senderUserId)
 		player.Inventory:ClearInventory()
 		_PlacedEntityHandler:ClearPlacedEntities()

@@ -4,4 +4,28 @@ script MaterialItem extends ItemBase
 	@HideFromInspector
 	property string ItemType = "Material"
 
+	property number DropTweenTime = 0.8
+
+	method void OnBeginPlay()
+		if self:IsClient() then
+			self:BeginPlayClient()
+		else
+			self:BeginPlayServer()
+		end
+	end
+
+	method void BeginPlayClient()
+		local tweenTime = self.DropTweenTime
+		local jumpHeight = 0.5
+		local tweenUp = _TweenLogic:MoveOffset(self.Entity, Vector2(0, jumpHeight), tweenTime / 2, EaseType.QuadEaseOut)
+		tweenUp:SetOnEndCallback(function() 
+			local tweenDown = _TweenLogic:MoveOffset(self.Entity, Vector2(0, -jumpHeight), tweenTime / 2, EaseType.QuadEaseIn)
+			tweenDown:SetOnEndCallback(function() self.Entity.TweenFloatingComponent.Enable = true end)
+		end)
+	end
+
+	method void BeginPlayServer()
+		_TimerService:SetTimerOnce(function() self.Entity.TriggerComponent.Enable = true end, self.DropTweenTime + 0.1)
+	end
+
 end

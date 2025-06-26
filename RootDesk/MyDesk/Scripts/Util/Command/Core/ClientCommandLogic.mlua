@@ -5,6 +5,7 @@ script ClientCommandLogic extends Logic
 		local temp = {}
 		
 		temp["test"] = self:GetTestActions()
+		temp["reset"] = self:GetResetActions()
 		
 		return temp
 	end
@@ -34,6 +35,18 @@ script ClientCommandLogic extends Logic
 			},
 		}
 		
+		return actions
+	end
+
+	method table GetResetActions()
+		local actions = {
+			["all"] = {
+				["desc"] = "Resets all game progress",
+				["func"] = function()
+					_ResetDataHandler:ResetAllData()
+				end
+			}
+		}
 		return actions
 	end
 

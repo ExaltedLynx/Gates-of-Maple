@@ -58,13 +58,14 @@ script PlayerEquipment extends Component
 
 	@ExecSpace("ServerOnly")
 	method void ClearAllEquipment()
+		self:UnequipItem(0)
 		self:UnequipItem(1)
 		self:UnequipItem(2)
 		self:UnequipItem(3)
 		self:UnequipItem(4)
-		self:UnequipItem(5)
 		local playerStats = self.Entity.PlayerStats
 		_PlayerEventDispatcher:SendUpdateStatsDisplayEvent(playerStats.Strength, playerStats.Dexterity, playerStats.Intellect, playerStats.Defense)
+		_PlayerEventDispatcher:SendPlayerEquipmentClearedEvent()
 	end
 
 	@ExecSpace("ServerOnly")

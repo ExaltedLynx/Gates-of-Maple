@@ -74,9 +74,13 @@ script PlacedEntityHandler extends Logic
 
 	@ExecSpace("ServerOnly")
 	method void ClearPlacedEntities()
+		--local errorCode, serializedData = self._T.globalDataStorage:GetAndWait("PlacedEntities")
+		
 		self._T.globalDataStorage:DeleteAsync("PlacedEntities", function(key, error) 
-			log(string.format("Error occured when clearing placed entities: %s"), error)
+			log("Error occured when clearing placed entities:".. error)
 		end)
+		self.UnsavedPlacedEntities = {}
+		self.LoadedEntities = {}
 		_EntityEventDispatcher:SendClearedPlaceableEntitiesEvent()
 	end
 
