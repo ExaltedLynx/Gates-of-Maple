@@ -23,10 +23,12 @@ script InventoryItemSlotUI extends Component
 		local imageEntity = self.Entity:GetChildByName("img_slot")
 		imageEntity.SpriteGUIRendererComponent.ImageRUID = itemData.IconRUID
 		
+		local countEntity = imageEntity:GetChildByName("item_count")
 		if stackSize > 1 then
-			local countEntity = imageEntity:GetChildByName("item_count")
 			countEntity.TextComponent.Text = tostring(stackSize)
 			countEntity:SetEnable(true)
+		else --stackSize is 1
+			countEntity:SetEnable(false)
 		end
 		self.ItemID = itemID
 		self.ItemCount = stackSize

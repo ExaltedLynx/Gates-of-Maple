@@ -53,7 +53,6 @@ script PlayerAttackHandler extends AttackComponent
 		
 		--Determine skill direction
 		local flipX = false
-		log(playerController.LookDirectionX)
 		if playerController.LookDirectionX == 1.0 then flipX = true end
 		local options = {
 			["FlipX"] = flipX
@@ -125,7 +124,7 @@ script PlayerAttackHandler extends AttackComponent
 				end
 			end
 			self.currentSkills = {nil, nil, nil}
-			self.skillInProgress = false
+			self.attackInProgress = false
 			self.currentSkillNum = 0
 		else
 			--Restart cooldown timers if the skill isn't ready yet
