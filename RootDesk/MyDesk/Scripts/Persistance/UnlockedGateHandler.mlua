@@ -16,6 +16,8 @@ script UnlockedGateHandler extends Logic
 		
 		local serializedData = _HttpService:JSONEncode(gateUnlockedStates)
 		
+		log(self.Gate2.isUnlocked)
+		
 		self._T.globalDataStorage:SetAsync("GateUnlockStates", serializedData, 	function(errorCode, key) 
 				if errorCode ~= 0 then
 					log_error("Error has occured while saving gate unlock states: " .. tostring(errorCode))
@@ -38,6 +40,7 @@ script UnlockedGateHandler extends Logic
 		end
 		
 		local gateUnlockedStates = _HttpService:JSONDecode(serializedData)
+		log(gateUnlockedStates[1])
 		self.Gate2:SetUnlockState(gateUnlockedStates[1])
 	end
 

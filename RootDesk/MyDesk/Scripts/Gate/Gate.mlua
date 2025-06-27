@@ -6,7 +6,6 @@ script Gate extends Component
 	@MaxValue(9)
 	property integer Tier = 1
 
-	@Sync
 	property boolean isUnlocked = false
 
 	@Sync
@@ -61,6 +60,21 @@ script Gate extends Component
 		player.Inventory:RemoveItemAt(keySlotIndex, 1)
 	end
 
+	@ExecSpace("Server")
+	method void SetUnlockStateFromClient(boolean unlockedState)
+		self:SetUnlockState(unlockedState)
+	end
+
+	@ExecSpace("Server")
+	method void RequestLoadGateUnlockState()
+		_UnlockedGateHandler:LoadGateUnlockedStates()
+	end
+
+	@ExecSpace("Server")
+	method void RequestSaveGateUnlockState()
+		_UnlockedGateHandler:SaveGateUnlockedStates()
+	end
+
 	@EventSender("Self")
 	handler HandlePortalUseEvent(PortalUseEvent event)
 		--------------- Native Event Sender Info ----------------
@@ -72,6 +86,7 @@ script Gate extends Component
 		if player.IsInsideGate then
 			if player.IsDevMode then
 				_TeleportService:TeleportToMapPosition(player.Entity, self.HubSpawnPos, "Hub")
+				self:RequestLoadGateUnlockState()
 			else
 				_UIToast:ShowMessage("A mysterious force stops you from using the portal.")
 			end
@@ -86,6 +101,7 @@ script Gate extends Component
 				_UIToast:ShowMessage("Gate is locked.")
 				return
 			else
+				self:RequestSaveGateUnlockState()
 				_TeleportService:TeleportToMapPosition(player.Entity, self.gateExitPos, self.gateExitMap)
 			end
 		end
@@ -97,13 +113,11 @@ script Gate extends Component
 		-- Sender: TouchReceiveComponent
 		-- Space: Client
 		---------------------------------------------------------
-		--log("test")
 		if self.Tier > 1 and not self.isUnlocked then
-			local wasUnlocked = false
 			local keyItem = self:CanUnlockGate(_UserService.LocalPlayer)
 			if keyItem ~= nil then
 				self:ConsumeKeyFromInv(keyItem.SlotIndex, _UserService.LocalPlayer)
-				self.isUnlocked = true
+				self:SetUnlockStateFromClient(true)
 				_UIToast:ShowMessage("Gate is now unlocked!")
 			else
 				_UIToast:ShowMessage("Requires a key to unlock.")
