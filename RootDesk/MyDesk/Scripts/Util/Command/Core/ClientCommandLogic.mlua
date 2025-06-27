@@ -3,10 +3,7 @@ script ClientCommandLogic extends Logic
 
 	method table GetAllActions()
 		local temp = {}
-		
-		temp["test"] = self:GetTestActions()
 		temp["reset"] = self:GetResetActions()
-		
 		return temp
 	end
 

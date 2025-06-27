@@ -3,11 +3,8 @@ script ServerCommandLogic extends Logic
 
 	method table GetAllActions()
 		local temp = {}
-		
-		temp["test"] = self:GetTestActions()
 		temp["inventory"] = self:GetInventoryCommands()
-		temp["dev"] = self:GetDevCommands() 
-		
+		temp["dev"] = self:GetDevCommands()
 		return temp
 	end
 
@@ -53,8 +50,14 @@ script ServerCommandLogic extends Logic
 					["func"] = function(cmdStr, userId)
 						local cmdTokens = _UtilLogic:Split(cmdStr, ",")
 						local player = _UserService:GetUserEntityByUserId(userId)
-						player.Inventory:AddItem(cmdTokens[1], tonumber(cmdTokens[2]))
-						log(string.format("Gave %s %s %s", player.PlayerComponent.Nickname, cmdTokens[2], cmdTokens[1]))
+						local itemID = cmdTokens[1]
+						local giveAmount = tonumber(cmdTokens[2])
+						if _ItemDataService.ItemTable[itemID] ~= nil then
+							player.Inventory:AddItem(itemID, giveAmount)
+							log(string.format("Gave %s %i %s", player.PlayerComponent.Nickname, giveAmount, itemID))
+						else
+							log("Cannot execute command, item ID is not valid.")
+						end
 					end
 				}
 			}
