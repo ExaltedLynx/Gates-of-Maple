@@ -1,0 +1,19 @@
+@Component
+script MainMenuUI extends Component
+
+	@HideFromInspector
+	property boolean menuWindowIsOpen = false
+
+	@HideFromInspector
+	property Entity currentOpenMenu = nil
+
+	method void HandleMainMenuKey()
+		if self.menuWindowIsOpen then
+			self.currentOpenMenu:SetEnable(false)
+			self.menuWindowIsOpen = false
+		else
+			self.Entity:SetEnable(not self.Entity.Enable)
+		end
+	end
+
+end

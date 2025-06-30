@@ -1,0 +1,19 @@
+@Component
+script MenuButton extends Component
+
+	property Entity menuEntity = nil
+
+	property MainMenuUI mainMenu = "97747f9b-bbf7-476f-a0be-0be173f82a02"
+
+	@EventSender("Self")
+	handler HandleButtonClickEvent(ButtonClickEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: ButtonComponent
+		-- Space: Client
+		---------------------------------------------------------
+		self.menuEntity:SetEnable(true)
+		self.mainMenu.menuWindowIsOpen = true
+		self.mainMenu.currentOpenMenu = self.menuEntity
+	end
+
+end

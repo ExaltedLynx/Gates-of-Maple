@@ -33,6 +33,7 @@ script PlayerStats extends Component
 		end
 	end
 
+	@ExecSpace("Multicast")
 	method void AddStatsFromArmor(ArmorItemData armor)
 		self:AddToStat(_StatTypeEnum.Strength, armor.Stats[_StatTypeEnum.Strength])
 		self:AddToStat(_StatTypeEnum.Dexterity, armor.Stats[_StatTypeEnum.Dexterity])
@@ -41,6 +42,7 @@ script PlayerStats extends Component
 		_PlayerEventDispatcher:SendUpdateStatsDisplayEvent(self.Strength, self.Dexterity, self.Intellect, self.Defense)
 	end
 
+	@ExecSpace("Multicast")
 	method void RemoveStatsFromArmor(ArmorItemData armor)
 		self:RemoveFromStat(_StatTypeEnum.Strength, armor.Stats[_StatTypeEnum.Strength])
 		self:RemoveFromStat(_StatTypeEnum.Dexterity, armor.Stats[_StatTypeEnum.Dexterity])

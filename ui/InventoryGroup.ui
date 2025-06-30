@@ -2859,7 +2859,7 @@
             {
               "@type": "script.EquipmentItemSlot",
               "Enable": true,
-              "slotEquipmentType": 0,
+              "slotEquipmentType": 1,
               "isItemEquipped": false
             }
           ],
@@ -3190,7 +3190,7 @@
             {
               "@type": "script.EquipmentItemSlot",
               "Enable": true,
-              "slotEquipmentType": 1,
+              "slotEquipmentType": 2,
               "isItemEquipped": false
             }
           ],
@@ -3521,7 +3521,7 @@
             {
               "@type": "script.EquipmentItemSlot",
               "Enable": true,
-              "slotEquipmentType": 2,
+              "slotEquipmentType": 3,
               "isItemEquipped": false
             }
           ],
@@ -3852,7 +3852,7 @@
             {
               "@type": "script.EquipmentItemSlot",
               "Enable": true,
-              "slotEquipmentType": 3,
+              "slotEquipmentType": 4,
               "isItemEquipped": false
             }
           ],
@@ -4183,7 +4183,7 @@
             {
               "@type": "script.EquipmentItemSlot",
               "Enable": true,
-              "slotEquipmentType": 4,
+              "slotEquipmentType": 5,
               "isItemEquipped": false
             }
           ],

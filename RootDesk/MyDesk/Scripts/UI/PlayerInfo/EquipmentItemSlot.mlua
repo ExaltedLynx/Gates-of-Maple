@@ -80,7 +80,7 @@ script EquipmentItemSlot extends Component
 	handler HandleOnEquipmentLoadedEvent(OnEquipmentLoadedEvent event)
 		local equippedItems = event.EquippedItems
 		---@type EquipmentItemData
-		local equippedItemData = equippedItems[self.slotEquipmentType+1]
+		local equippedItemData = equippedItems[self.slotEquipmentType]
 		if equippedItemData ~= nil then
 			self:InitEquipmentSlot(equippedItemData.ItemID, equippedItemData.IconRUID)
 		end

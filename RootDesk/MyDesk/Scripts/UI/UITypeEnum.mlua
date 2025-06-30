@@ -9,4 +9,7 @@ script UITypeEnum extends Logic
 
 	property integer Crafting = 3
 
+	@Sync
+	property integer MainMenu = 4
+
 end

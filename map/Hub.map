@@ -52,7 +52,7 @@
               "AudioClipRUID": "34317917801643d2a22f6c17e979e949",
               "Bgm": true,
               "PlayOnEnable": true,
-              "Volume": 0.45,
+              "Volume": 0.25,
               "Enable": true
             }
           ],

@@ -9,6 +9,8 @@ script UIInputManager extends Logic
 
 	property Entity CraftingUI = "484181d8-3fa1-4555-ae7d-52f059901e84"
 
+	property MainMenuUI MainMenuUI = "97747f9b-bbf7-476f-a0be-0be173f82a02"
+
 	@Sync
 	property integer currentOpenUI = 0
 
@@ -62,6 +64,14 @@ script UIInputManager extends Logic
 				self.CraftingUI:GetChildByName("RecipeItemsView").RecipeItemsView:Reset()
 				self.currentOpenUI = _UITypeEnum.None
 				player.Player:ToggleMovementComponent() --on
+			end
+			
+		elseif key == KeyboardKey.Escape and self:IsTheSameOrNoUIOpen(_UITypeEnum.MainMenu) then
+			self.MainMenuUI:HandleMainMenuKey()
+			if self.MainMenuUI.Entity.Enable then
+				self.currentOpenUI = _UITypeEnum.MainMenu
+			else --Disabled
+				self.currentOpenUI = _UITypeEnum.None
 			end
 		end
 	end

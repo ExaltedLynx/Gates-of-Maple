@@ -20,7 +20,7 @@ script PlayerEquipmentHandler extends Logic
 		local equippedItemIDs = {}
 		for _,equippedItem in pairs(equippedItems) do
 			if equippedItem ~= nil then
-				equippedItemIDs[equippedItem.EquipmentType+1] = equippedItem.ItemID
+				equippedItemIDs[equippedItem.EquipmentType] = equippedItem.ItemID
 			end
 		end
 		
@@ -57,7 +57,7 @@ script PlayerEquipmentHandler extends Logic
 			if equippedItemID ~= nil then
 				---@type EquipmentItemData
 				local equippedItemData = _ItemDataService.ItemTable[equippedItemID]
-				equippedItems[equippedItemData.EquipmentType+1] = equippedItemData
+				equippedItems[equippedItemData.EquipmentType] = equippedItemData
 			end
 		end
 		_PlayerEventDispatcher:SendOnEquipmentLoadedEvent(equippedItems, _UserService:GetUserEntityByUserId(userID))
