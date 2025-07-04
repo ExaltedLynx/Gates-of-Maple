@@ -4,9 +4,6 @@ script SkillCDTracker extends Logic
 	@Sync
 	property SyncTable<number> SkillCooldowns
 
-	@Sync
-	property number NewValue1 = 0
-
 	property SkillView skillViewUI = "97b96681-5c9e-44db-9f28-489b0dbfaf43"
 
 	@ExecSpace("ServerOnly")
@@ -25,8 +22,8 @@ script SkillCDTracker extends Logic
 	end
 
 	@ExecSpace("Client")
-	method void SyncSkillCDTimerToClient(integer skillID, integer skillNum, number cooldown)
-		self.skillViewUI:StartSkillCDTimer(skillNum, cooldown, self.SkillCooldowns[skillID])
+	method void SyncSkillCDTimerToClient(integer skillID, integer skillNum, number skillCooldown)
+		self.skillViewUI:StartSkillCDTimer(skillNum, skillCooldown, self.SkillCooldowns[skillID])
 	end
 
 end

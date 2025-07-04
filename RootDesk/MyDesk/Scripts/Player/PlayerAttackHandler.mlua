@@ -18,7 +18,6 @@ script PlayerAttackHandler extends AttackComponent
 	method void OnBeginPlay()
 		self._T.deltaTime = 0
 		self._T.skillCooldownTimerIDs = {0, 0, 0}
-		self._T.weaponUnequipped = false
 		self.skillRemainingCDs = {0, 0, 0}
 	end
 
@@ -98,11 +97,9 @@ script PlayerAttackHandler extends AttackComponent
 		local handleCooldownTimer = function()
 			cdLeft -= self._T.deltaTime
 			math.max(0, cdLeft)
+			self.skillRemainingCDs[skillNum] = cdLeft
 			
-			if self._T.weaponUnequipped then
-				self.skillRemainingCDs[skillNum] = cdLeft
-			end
-			if cdLeft < 0 then
+			if cdLeft <= 0 then
 				_TimerService:ClearTimer(self._T.skillCooldownTimerIDs[skillNum])
 				_SkillCDTracker:ClearSkillCooldown(self.currentSkills[skillNum].SkillID)
 				self._T.skillCooldownTimerIDs[skillNum] = 0
@@ -132,9 +129,9 @@ script PlayerAttackHandler extends AttackComponent
 			table.initialize(self.currentSkills, weaponSkills)
 			for skillNum, skillData in ipairs(weaponSkills) do
 				local remainingCD = _SkillCDTracker.SkillCooldowns[skillData.SkillID]
-				if remainingCD ~= 0 then
-					self:StartSkillCooldown(skillNum, skillData.Cooldown)
-					_SkillCDTracker:SyncSkillCDTimerToClient(skillData.SkillID, skillNum, remainingCD, self.Entity.PlayerComponent.UserId)
+				if remainingCD > 0 then
+					self:StartSkillCooldown(skillNum, remainingCD)
+					_SkillCDTracker:SyncSkillCDTimerToClient(skillData.SkillID, skillNum, skillData.Cooldown, self.Entity.PlayerComponent.UserId)
 				end
 			end
 		end
@@ -186,7 +183,6 @@ script PlayerAttackHandler extends AttackComponent
 	handler HandleOnItemEquippedEvent(OnItemEquippedEvent event)
 		local equippedItem = _ItemDataService.ItemTable[event.EquippedItemID]
 		if equippedItem.EquipmentType == _EquipmentTypeEnum.Weapon then
-			self._T.weaponUnequipped = false
 			self:HandleWeaponChange()
 		end
 	end
@@ -195,7 +191,6 @@ script PlayerAttackHandler extends AttackComponent
 	@EventSender("Self")
 	handler HandleOnItemUnequippedEvent(OnItemUnequippedEvent event)
 		if event.EquipmentType == _EquipmentTypeEnum.Weapon then
-			self._T.weaponUnequipped = true
 			self:HandleWeaponChange()
 		end
 		
