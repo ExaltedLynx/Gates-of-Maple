@@ -487,26 +487,26 @@
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
-              "AlignmentOption": 0,
+              "AlignmentOption": 2,
               "AnchorsMax": {
-                "x": 0.5,
+                "x": 1.0,
                 "y": 0.5
               },
               "AnchorsMin": {
-                "x": 0.5,
+                "x": 1.0,
                 "y": 0.5
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 375.0,
+                "x": 0.0,
                 "y": 465.0
               },
               "OffsetMin": {
-                "x": -375.0,
+                "x": -750.0,
                 "y": -465.0
               },
               "Pivot": {
-                "x": 0.5,
+                "x": 1.0,
                 "y": 0.5
               },
               "RectSize": {
@@ -520,7 +520,7 @@
                 "y": 0.0
               },
               "Position": {
-                "x": 0.0,
+                "x": 960.0,
                 "y": 0.0,
                 "z": 0.0
               },
@@ -538,6 +538,12 @@
                 "DataId": "3e9d52ed52d64794bbd6f72bab8ee3d9"
               },
               "OverrideSorting": false,
+              "Color": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
               "RaycastTarget": true,
               "Enable": true
             },
@@ -610,7 +616,7 @@
                 "y": 0.0
               },
               "Position": {
-                "x": 0.0,
+                "x": -375.0,
                 "y": 0.0,
                 "z": 0.0
               },
@@ -754,22 +760,22 @@
           "@components": [
             {
               "@type": "MOD.Core.UITransformComponent",
-              "AlignmentOption": 5,
+              "AlignmentOption": 4,
               "AnchorsMax": {
-                "x": 1.0,
+                "x": 0.0,
                 "y": 1.0
               },
               "AnchorsMin": {
-                "x": 1.0,
+                "x": 0.0,
                 "y": 1.0
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 280.0,
+                "x": 0.0,
                 "y": 0.0
               },
               "OffsetMin": {
-                "x": 0.0,
+                "x": -280.0,
                 "y": -100.0
               },
               "Pivot": {
@@ -783,11 +789,11 @@
               "UIMode": 1,
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
+                "x": -280.0,
                 "y": 0.0
               },
               "Position": {
-                "x": 375.0,
+                "x": -1030.0,
                 "y": 465.0,
                 "z": 0.0
               },

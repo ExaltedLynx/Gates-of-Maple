@@ -98,7 +98,7 @@
           "Value": {
             "$type": "MOD.Core.MODVector2, MOD.Core",
             "x": 0.0,
-            "y": -100.0
+            "y": 0.0
           }
         },
         {

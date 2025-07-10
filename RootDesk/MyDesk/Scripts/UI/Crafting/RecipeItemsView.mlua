@@ -23,6 +23,7 @@ script RecipeItemsView extends Component
 		---@type ItemData
 		local itemData = _ItemDataService.ItemTable[itemID]
 		local recipeItem  = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("RecipeItem"), itemData.Name .. "RecipeItem", FastVector3(140, -(self.RecipeItemHeight * (recipeItemNum - 1)), 0), self.Entity)
+		log(-(self.RecipeItemHeight * (recipeItemNum - 1)))
 		recipeItem:GetChildByName("ItemIcon").SpriteGUIRendererComponent.ImageRUID = itemData.IconRUID
 		recipeItem:GetChildByName("ItemAmount").TextComponent.Text = "x" .. itemCount
 		self._T.recipeItemsUI[recipeItemNum] = recipeItem
