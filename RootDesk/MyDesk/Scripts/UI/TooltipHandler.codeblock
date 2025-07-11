@@ -24,7 +24,7 @@
       "Description": "",
       "Id": "8bcd2447-cd74-4450-94a7-fd32498ac011",
       "Language": 1,
-      "Name": "TooltipUI",
+      "Name": "TooltipHandler",
       "Type": 1,
       "Source": 0,
       "Target": null

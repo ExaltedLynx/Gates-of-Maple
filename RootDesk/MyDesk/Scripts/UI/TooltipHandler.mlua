@@ -1,0 +1,83 @@
+@Component
+script TooltipHandler extends Component
+
+	property TextComponent tooltipText = "0ddc0b5f-ddcd-478f-97ba-9f9377768c32"
+
+	property TextComponent itemNameText = "c8b5d213-7848-411c-a0b9-a0a2ac9f52b9"
+
+	property UITransformComponent bgTransform = "a55993ad-2f52-46d6-9ec5-d026e981da85"
+
+	@ExecSpace("ClientOnly")
+	method void InitEquipmentTooltip(string itemName, table stats)
+		self.itemNameText.Text = itemName
+		for statIndex, statVal in ipairs(stats) do
+			local statName = ""
+			
+			if statVal > 0 then
+				if statIndex == _StatTypeEnum.Strength then
+					statName = "Str: "
+				elseif statIndex == _StatTypeEnum.Dexterity then
+					statName = "Dex: "
+				elseif statIndex == _StatTypeEnum.Intellect then
+					statName = "Int: "
+				elseif statIndex == _StatTypeEnum.Defense then
+					statName = "Def: "
+				end
+			end
+			local statText = statName .. statVal
+			self:AddTooltipText(statText)
+		end
+		
+	end
+
+	@ExecSpace("ClientOnly")
+	method void InitMaterialTooltip(string itemName)
+		 self.itemNameText.Text = itemName
+	end
+
+	@ExecSpace("ClientOnly")
+	method void AddTooltipText(string textToAdd)
+		local currTooltip = self.tooltipText.Text
+		if _UtilLogic:IsNilorEmptyString(currTooltip) then
+			self.tooltipText.Text = textToAdd
+		else --Tooltip already has some text
+			local newTooltip = currTooltip .. "\n" .. textToAdd
+			self.tooltipText.Text = newTooltip
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	method void AdjustTooltipBGSize()
+		local itemNameTextSize = self.itemNameText.Entity.UITransformComponent.RectSize
+		local tooltipTextSize = self.tooltipText.Entity.UITransformComponent.RectSize
+		local tooltipBGWidth = math.max(itemNameTextSize.x, tooltipTextSize.x)
+		local tooltipBGHeight = itemNameTextSize.y + tooltipTextSize.y
+	end
+
+	@ExecSpace("ClientOnly")
+	method void ToggleTooltip(boolean toggle)
+		self.Entity:SetEnable(toggle)
+	end
+
+	method void ToggleVisibility(boolean toggle)
+		self:AdjustTooltipBGSize()
+		self.Entity:SetVisible(toggle)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnUpdate(number delta)
+		local screenWidth = _UILogic.ScreenWidth
+		local screenHeight = _UILogic.ScreenHeight
+		local mousePosition = _InputService:GetCursorPosition()
+		local parentRectSize = self.Entity.Parent.UITransformComponent.RectSize
+		local x = (mousePosition.x * 2 - screenWidth) * (parentRectSize.x * .5 / screenWidth) 
+		local y = (mousePosition.y * 2 - screenHeight) * (parentRectSize.y * .5 / screenHeight)
+		self.Entity.UITransformComponent.anchoredPosition = FastVector2(x, y)
+	end
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		self.tooltipText.Text = ""
+	end
+
+end

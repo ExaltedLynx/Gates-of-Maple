@@ -4723,12 +4723,12 @@
       {
         "id": "a55993ad-2f52-46d6-9ec5-d026e981da85",
         "path": "/ui/DefaultGroup/Tooltip",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.TooltipHandler",
         "jsonString": {
           "name": "Tooltip",
           "path": "/ui/DefaultGroup/Tooltip",
           "nameEditable": true,
-          "enable": true,
+          "enable": false,
           "visible": false,
           "localize": true,
           "displayOrder": 6,
@@ -4800,6 +4800,10 @@
                 "b": 0.0,
                 "a": 0.5
               },
+              "Enable": true
+            },
+            {
+              "@type": "script.TooltipHandler",
               "Enable": true
             }
           ],
