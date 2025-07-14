@@ -13,6 +13,8 @@ script InventoryUI extends Component
 
 	property PlayerHeldItemUI playerHeldItemUI = "3a581150-e2b7-48c3-afe3-fb30b5d590ee"
 
+	property TooltipHandler ItemTooltip = "a55993ad-2f52-46d6-9ec5-d026e981da85"
+
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		self.itemUI =_EntityService:GetEntityByPath(self.Entity.Path .. "/InventoryPanel/Inventory_ScrollView/item_slot")
@@ -53,6 +55,7 @@ script InventoryUI extends Component
 	@ExecSpace("ClientOnly")
 	method void ToggleInventory(boolean toggle)
 		self.Entity:SetEnable(toggle)
+		self.ItemTooltip:ToggleTooltip(toggle)
 		self.playerHeldItemUI.Entity:SetEnable(toggle)
 		if toggle == false and self._T.playerHeldItem ~= nil then
 			_InventoryEventDispatcher:ReturnHeldItemToInventory()

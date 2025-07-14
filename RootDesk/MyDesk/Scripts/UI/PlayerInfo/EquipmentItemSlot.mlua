@@ -10,6 +10,8 @@ script EquipmentItemSlot extends Component
 	@HideFromInspector
 	property boolean isItemEquipped = false
 
+	property TooltipHandler ItemTooltip = "a55993ad-2f52-46d6-9ec5-d026e981da85"
+
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		self._T.SpriteRenderer = self.Entity:GetFirstChildComponentByTypeName("SpriteGUIRendererComponent")
@@ -73,6 +75,31 @@ script EquipmentItemSlot extends Component
 				_InventoryEventDispatcher.inventoryUI:SetPlayerHeldItem(itemStack)
 			end
 		end
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Self")
+	handler HandleButtonStateChangeEvent(ButtonStateChangeEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: ButtonComponent
+		-- Space: Client
+		---------------------------------------------------------
+		local state = event.state
+		if state == ButtonState.Hover and self.isItemEquipped then
+			---@type EquipmentItemData
+			local equippedItemData = _ItemDataService.ItemTable[self.equippedItemID]
+			if equippedItemData.ItemType == _ItemTypes.Armor then
+				local armorData = equippedItemData:AsArmorData()
+				self.ItemTooltip:InitArmorTooltip(armorData.Name, armorData.Stats)
+			else --Weapon
+				local weaponData = equippedItemData:AsWeaponData()
+				self.ItemTooltip:InitWeaponTooltip(weaponData.Name, weaponData.BaseDamage, weaponData.Skills)
+			end
+			self.ItemTooltip:ToggleVisibility(true)
+		else --Item not hovered anymore
+			self.ItemTooltip:ToggleVisibility(false)
+		end
+		
 	end
 
 	@ExecSpace("ClientOnly")
