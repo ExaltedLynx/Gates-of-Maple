@@ -77,24 +77,25 @@ script InventoryItemSlotUI extends Component
 		-- Space: Client
 		---------------------------------------------------------
 		local state = event.state
-		log(state)
-		if state == ButtonState.Hover and self.ItemCount > 0 then
+		if self.ItemCount > 0 then
+			if state == ButtonState.Hover then
 			---@type ItemData
 			local slotItemData = _ItemDataService.ItemTable[self.ItemID]
-			if slotItemData.ItemType == _ItemTypes.Material then
-				self.ItemTooltip:InitMaterialTooltip(slotItemData.Name)
-			elseif slotItemData.ItemType == _ItemTypes.Armor then
-				---@type ArmorItemData
-				local armorData = _ItemDataService.ItemTable[self.ItemID]
-				self.ItemTooltip:InitArmorTooltip(armorData.Name, armorData.Stats)
-			elseif slotItemData.ItemType == _ItemTypes.Weapon then
-				---@type WeaponItemData
-				local weaponData = _ItemDataService.ItemTable[self.ItemID]
-				self.ItemTooltip:InitWeaponTooltip(weaponData.Name, weaponData.BaseDamage, weaponData.Skills)
+				if slotItemData.ItemType == _ItemTypes.Material then
+					self.ItemTooltip:InitMaterialTooltip(slotItemData.Name)
+				elseif slotItemData.ItemType == _ItemTypes.Armor then
+					---@type ArmorItemData
+					local armorData = _ItemDataService.ItemTable[self.ItemID]
+					self.ItemTooltip:InitArmorTooltip(armorData.Name, armorData.Stats)
+				elseif slotItemData.ItemType == _ItemTypes.Weapon then
+					---@type WeaponItemData
+					local weaponData = _ItemDataService.ItemTable[self.ItemID]
+					self.ItemTooltip:InitWeaponTooltip(weaponData.Name, weaponData.BaseDamage, weaponData.Skills)
+				end
+				self.ItemTooltip:EnableTooltipVisibility()
+			else --Item not hovered anymore
+				self.ItemTooltip:HandleDisableVisibility()
 			end
-			self.ItemTooltip:ToggleVisibility(true)
-		else --Item not hovered anymore
-			self.ItemTooltip:ToggleVisibility(false)
 		end
 	end
 

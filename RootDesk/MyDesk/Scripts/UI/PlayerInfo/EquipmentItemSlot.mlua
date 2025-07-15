@@ -85,20 +85,23 @@ script EquipmentItemSlot extends Component
 		-- Space: Client
 		---------------------------------------------------------
 		local state = event.state
-		if state == ButtonState.Hover and self.isItemEquipped then
+		if self.isItemEquipped then
+			if state == ButtonState.Hover then
 			---@type EquipmentItemData
 			local equippedItemData = _ItemDataService.ItemTable[self.equippedItemID]
-			if equippedItemData.ItemType == _ItemTypes.Armor then
-				local armorData = equippedItemData:AsArmorData()
-				self.ItemTooltip:InitArmorTooltip(armorData.Name, armorData.Stats)
-			else --Weapon
-				local weaponData = equippedItemData:AsWeaponData()
-				self.ItemTooltip:InitWeaponTooltip(weaponData.Name, weaponData.BaseDamage, weaponData.Skills)
+				if equippedItemData.ItemType == _ItemTypes.Armor then
+					local armorData = equippedItemData:AsArmorData()
+					self.ItemTooltip:InitArmorTooltip(armorData.Name, armorData.Stats)
+				else --Weapon
+					local weaponData = equippedItemData:AsWeaponData()
+					self.ItemTooltip:InitWeaponTooltip(weaponData.Name, weaponData.BaseDamage, weaponData.Skills)
+				end
+				self.ItemTooltip:EnableTooltipVisibility()
+			else --Item not hovered anymore
+				self.ItemTooltip:HandleDisableVisibility()
 			end
-			self.ItemTooltip:ToggleVisibility(true)
-		else --Item not hovered anymore
-			self.ItemTooltip:ToggleVisibility(false)
 		end
+		
 		
 	end
 

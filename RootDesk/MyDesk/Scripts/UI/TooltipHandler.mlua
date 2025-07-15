@@ -11,7 +11,8 @@ script TooltipHandler extends Component
 
 	@ExecSpace("ClientOnly")
 	method void InitMaterialTooltip(string itemName)
-		 self.itemNameText.Text = itemName
+		self.itemNameText.Text = itemName
+		self:AdjustTooltipBGSize()
 	end
 
 	@ExecSpace("ClientOnly")
@@ -36,19 +37,19 @@ script TooltipHandler extends Component
 			self:AppendTooltipText(statText)
 			end
 		end
-		
+		self:AdjustTooltipBGSize()
 	end
 
 	method void InitWeaponTooltip(string itemName, number damage, table skills)
 		self.itemNameText.Text = itemName
-		local damageText = "Damage: " tostring(damage)
+		local damageText = "Damage: " .. damage
 		self:AppendTooltipText(damageText)
 		
 		self:AppendTooltipText("Skills:")
 		for _, skillData in ipairs(skills) do
 			self:AppendTooltipText(skillData.Name)
 		end
-			
+		self:AdjustTooltipBGSize()
 	end
 
 	@ExecSpace("ClientOnly")
@@ -64,10 +65,22 @@ script TooltipHandler extends Component
 
 	@ExecSpace("ClientOnly")
 	method void AdjustTooltipBGSize()
-		local itemNameTextSize = self.itemNameText.Entity.UITransformComponent.RectSize
-		local tooltipTextSize = self.tooltipText.Entity.UITransformComponent.RectSize
-		local tooltipBGWidth = math.max(itemNameTextSize.x, tooltipTextSize.x)
-		local tooltipBGHeight = itemNameTextSize.y + tooltipTextSize.y
+		local itemNameTextWidth = self.itemNameText:GetPreferredWidth(self.itemNameText.Text)
+		local itemNameTextHeight = self.itemNameText:GetPreferredHeight(self.itemNameText.Text, itemNameTextWidth)
+		local tooltipTextWidth = self.tooltipText:GetPreferredWidth(self.tooltipText.Text)
+		local tooltipTextHeight = self.tooltipText:GetPreferredHeight(self.tooltipText.Text, tooltipTextWidth)
+		local itemNameTextPadding = self.itemNameText.Padding
+		local tooltipTextPadding = self.tooltipText.Padding
+		
+		local tooltipBGWidth = math.max(itemNameTextWidth + itemNameTextPadding.left + itemNameTextPadding.right, tooltipTextWidth + tooltipTextPadding.left)
+		
+		local tooltipBGHeight = itemNameTextHeight + itemNameTextPadding.top
+		if not _UtilLogic:IsNilorEmptyString(self.tooltipText.Text) then
+			tooltipBGHeight += tooltipTextHeight + tooltipTextPadding.bottom
+		else --tooltip text is empty
+			tooltipBGHeight += itemNameTextPadding.bottom
+		end
+		self.bgTransform.RectSize = Vector2(tooltipBGWidth, tooltipBGHeight)
 	end
 
 	@ExecSpace("ClientOnly")
@@ -75,16 +88,33 @@ script TooltipHandler extends Component
 		self.Entity:SetEnable(toggle)
 	end
 
-	method void ToggleVisibility(boolean toggle)
+	method void EnableTooltipVisibility()
 		if self.playerIsHoldingItem then 
 			self.tooltipText.Text = ""
-		else 
-			self:AdjustTooltipBGSize()
-			self.Entity:SetVisible(toggle)
-			if toggle == false then
-				self.tooltipText.Text = ""
-			end
+			self.itemNameText.Text = ""
+			return
 		end
+		self.Entity:SetVisible(true)
+		--[[
+		local enableVisibility = function() 
+			self.Entity:SetVisible(true)
+			self._T.tooltipTimerID = 0
+		end
+		self._T.tooltipTimerID = _TimerService:SetTimerOnce(enableVisibility, 0.1)
+		]]
+		
+		
+	end
+
+	method void HandleDisableVisibility()
+		if self._T.tooltipTimerID > 0 then
+			_TimerService:ClearTimer(self._T.tooltipTimerID)
+			self._T.tooltipTimerID = 0
+		else
+			self.Entity:SetVisible(false)
+		end
+		self.tooltipText.Text = ""
+		self.itemNameText.Text = ""
 		
 	end
 
@@ -94,14 +124,15 @@ script TooltipHandler extends Component
 		local screenHeight = _UILogic.ScreenHeight
 		local mousePosition = _InputService:GetCursorPosition()
 		local parentRectSize = self.Entity.Parent.UITransformComponent.RectSize
-		local x = (mousePosition.x * 2 - screenWidth) * (parentRectSize.x * .5 / screenWidth) 
-		local y = (mousePosition.y * 2 - screenHeight) * (parentRectSize.y * .5 / screenHeight)
+		local x = (mousePosition.x * 2 - screenWidth) * (parentRectSize.x * .5 / screenWidth) - (self.bgTransform.RectSize.x / 2)
+		local y = (mousePosition.y * 2 - screenHeight) * (parentRectSize.y * .5 / screenHeight) + (self.bgTransform.RectSize.y / 2)
 		self.Entity.UITransformComponent.anchoredPosition = FastVector2(x, y)
 	end
 
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		self.tooltipText.Text = ""
+		self._T.tooltipTimerID = 0
 	end
 
 	@ExecSpace("ClientOnly")

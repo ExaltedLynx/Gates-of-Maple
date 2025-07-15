@@ -7,7 +7,7 @@ script Inventory extends Component
 	property boolean IsInitialized = false
 
 	@Sync
-	property integer Capacity = 32
+	property integer Capacity = 30
 
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
