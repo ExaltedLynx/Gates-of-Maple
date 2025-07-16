@@ -9,6 +9,8 @@ script TooltipHandler extends Component
 
 	property boolean playerIsHoldingItem = false
 
+	property boolean playerIsHoveringItem = false
+
 	@ExecSpace("ClientOnly")
 	method void InitMaterialTooltip(string itemName)
 		self.itemNameText.Text = itemName
@@ -94,28 +96,30 @@ script TooltipHandler extends Component
 			self.itemNameText.Text = ""
 			return
 		end
-		self.Entity:SetVisible(true)
-		--[[
-		local enableVisibility = function() 
-			self.Entity:SetVisible(true)
+		
+		local enableVisibility = function()
+			if self.playerIsHoveringItem then
+				self.Entity:SetVisible(true)
+			end
 			self._T.tooltipTimerID = 0
 		end
-		self._T.tooltipTimerID = _TimerService:SetTimerOnce(enableVisibility, 0.1)
-		]]
 		
+		self.playerIsHoveringItem = true
+		if self._T.tooltipTimerID > 0 then
+			--Stop existing timer
+			_TimerService:ClearTimer(self._T.tooltipTimerID)
+			self._T.tooltipTimerID = 0
+		elseif self._T.tooltipTimerID == 0 then
+			self._T.tooltipTimerID = _TimerService:SetTimerOnce(enableVisibility, 0.15)
+		end
 		
 	end
 
 	method void HandleDisableVisibility()
-		if self._T.tooltipTimerID > 0 then
-			_TimerService:ClearTimer(self._T.tooltipTimerID)
-			self._T.tooltipTimerID = 0
-		else
-			self.Entity:SetVisible(false)
-		end
+		self.playerIsHoveringItem = false
+		self.Entity:SetVisible(false)
 		self.tooltipText.Text = ""
 		self.itemNameText.Text = ""
-		
 	end
 
 	@ExecSpace("ClientOnly")
