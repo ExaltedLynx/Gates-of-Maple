@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "directory://2ddfb9272d0d4f9fa864f6d94e96e79a",
+  "ContentType": "x-mod/directory",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "entry_id": "directory://2ddfb9272d0d4f9fa864f6d94e96e79a",
+      "name": "Images",
+      "lock": false,
+      "folding": false,
+      "nameEditable": true
+    }
+  }
+}

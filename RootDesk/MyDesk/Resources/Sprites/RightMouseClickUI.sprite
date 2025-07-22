@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "sprite://335843be306e4c468a08a0ee8a360b39",
+  "ContentType": "x-mod/sprite",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "upload_keyname": "92/a5/92a57ab4c7d44acab29466c6c6c83580/sprite/335843be306e4c468a08a0ee8a360b39/638885523726092373",
+      "upload_hash": "A41D54B2C8FD299DB1286F7B45334C4F2E540A4C694A90FAF9121DAF064C80F7",
+      "name": "RightMouseClickUI",
+      "resource_guid": "335843be306e4c468a08a0ee8a360b39",
+      "resource_version": "687bfab4973de47265a7ef96"
+    }
+  }
+}

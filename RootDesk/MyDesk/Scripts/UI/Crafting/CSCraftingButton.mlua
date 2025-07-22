@@ -5,6 +5,8 @@ script CSCraftingButton extends Component
 
 	property boolean playerCanCraft = false
 
+	property TooltipHandler tooltip = "a55993ad-2f52-46d6-9ec5-d026e981da85"
+
 	@ExecSpace("ClientOnly")
 	method void Init(string itemID, string itemName, string iconRUID, table recipe)
 		self._T.ItemID = itemID
@@ -45,8 +47,22 @@ script CSCraftingButton extends Component
 		if state == ButtonState.Hover then
 			self.recipeItemsView:InitRecipeItemsUI(self._T.Recipe)
 			self.recipeItemsView:ToggleVisibility(true)
+			
+			---@type EquipmentItemData
+			local itemData = _ItemDataService.ItemTable[self._T.ItemID]
+			if itemData.ItemType == _ItemTypes.Armor then
+				self.tooltip:InitArmorTooltip(itemData.Name, itemData:AsArmorData().Stats)
+				self.tooltip:EnableTooltipVisibility()
+			elseif itemData.ItemType == _ItemTypes.Weapon then
+				---@type WeaponItemData
+				local weaponData = itemData:AsWeaponData()
+				self.tooltip:InitWeaponTooltip(itemData.Name, weaponData.BaseDamage, weaponData.Skills)
+				self.tooltip:EnableTooltipVisibility()
+			end
+		
 		else
 			self.recipeItemsView:ToggleVisibility(false)
+			self.tooltip:HandleDisableVisibility()
 		end
 		
 	end

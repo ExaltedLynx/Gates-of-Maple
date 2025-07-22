@@ -1,0 +1,6 @@
+@Logic
+script TooltipHolder extends Logic
+
+	property TooltipHandler tooltip = "a55993ad-2f52-46d6-9ec5-d026e981da85"
+
+end

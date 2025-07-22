@@ -1,0 +1,45 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "model://maplestoryitem$1b806dd405c341fea98739d8e46c35e9",
+  "ContentType": "x-mod/model",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "Type": "MODLazyModel",
+      "Name": "ItemAsset_item-2475",
+      "Id": "maplestoryitem$1b806dd405c341fea98739d8e46c35e9",
+      "ModelId": "ItemAsset",
+      "DataSetId": "ItemDataSet",
+      "DataId": "1b806dd405c341fea98739d8e46c35e9",
+      "Target": {
+        "Version": 1,
+        "Name": "ItemAsset_item-2475",
+        "BaseModelId": "itemasset",
+        "Id": "maplestoryitem$1b806dd405c341fea98739d8e46c35e9",
+        "Components": [],
+        "Properties": [],
+        "Values": [
+          {
+            "TargetType": null,
+            "Name": "renderguid",
+            "ValueType": {
+              "$type": "MODNativeType",
+              "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+            },
+            "Value": "88caa3e3a3e54f28bb5ac99a8b6b6aae"
+          }
+        ],
+        "EventLinks": [],
+        "Children": []
+      }
+    }
+  }
+}

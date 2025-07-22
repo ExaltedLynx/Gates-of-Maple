@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "directory://c11b0d16c6ac41668c45d438d376a6d3",
+  "ContentType": "x-mod/directory",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "entry_id": "directory://c11b0d16c6ac41668c45d438d376a6d3",
+      "name": "Gate1",
+      "lock": false,
+      "folding": false,
+      "nameEditable": true
+    }
+  }
+}

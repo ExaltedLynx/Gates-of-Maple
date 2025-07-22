@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "sprite://b8c83f3a973e4a03acd41875ea5df87b",
+  "ContentType": "x-mod/sprite",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "upload_keyname": "92/a5/92a57ab4c7d44acab29466c6c6c83580/sprite/b8c83f3a973e4a03acd41875ea5df87b/638887535344769250",
+      "upload_hash": "EC90A128E8E3C8B721985B8580547D479CD575E1CEBF07EA48E96CD3F80F411D",
+      "name": "T2LeatherworkingBenchSprite",
+      "resource_guid": "b8c83f3a973e4a03acd41875ea5df87b",
+      "resource_version": "687f0c7ef64596d0ca78f553"
+    }
+  }
+}

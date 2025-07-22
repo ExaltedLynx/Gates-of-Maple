@@ -1,0 +1,30 @@
+@Component
+script TitleScreenHandler extends Component
+
+	property ButtonComponent StartGameButton = "ddaebe48-ff68-4e63-868d-6702c686feaf"
+
+	property ButtonComponent OptionsButton = "f67a72b7-551b-4e3b-9e20-b7e1d41c0b34"
+
+	property MainMenuUI MainMenu = "97747f9b-bbf7-476f-a0be-0be173f82a02"
+
+	@ExecSpace("ClientOnly")
+	method void OnBeginPlay()
+		if Environment:IsMakerPlay() then
+			self.Entity:SetEnable(false)
+			return
+		end
+		
+		_UserService.LocalPlayer.Player:ToggleMovementComponent()
+		local disableTitleScreen = function() 
+			self.Entity:SetEnable(false)
+			_UserService.LocalPlayer.Player:ToggleMovementComponent()
+		end
+		local enableMainMenuUI = function() 
+			self.MainMenu:EnableMainMenu() 
+		end
+		
+		self.StartGameButton.Entity:ConnectEvent(ButtonClickEvent, disableTitleScreen)
+		self.OptionsButton.Entity:ConnectEvent(ButtonClickEvent, enableMainMenuUI)
+	end
+
+end

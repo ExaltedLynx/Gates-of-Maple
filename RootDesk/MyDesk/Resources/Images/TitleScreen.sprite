@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "sprite://dff267049df54e04b1012bfb93970aba",
+  "ContentType": "x-mod/sprite",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "upload_keyname": "92/a5/92a57ab4c7d44acab29466c6c6c83580/sprite/dff267049df54e04b1012bfb93970aba/638885688560439498",
+      "upload_hash": "5383D2E1BE7B9425F3D3DA9880578B9B67F0D5656A04A1AEF1A081EA6F94C05F",
+      "name": "TitleScreen",
+      "resource_guid": "dff267049df54e04b1012bfb93970aba",
+      "resource_version": "687c3e493d7e576379c2feae"
+    }
+  }
+}

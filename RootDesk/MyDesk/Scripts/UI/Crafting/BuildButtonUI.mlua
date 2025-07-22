@@ -12,6 +12,7 @@ script BuildButtonUI extends Component
 		self._T.stationID = stationID
 		self._T.stationName = stationName
 		self._T.stationRecipe = _CSDataService.CraftingStationsTable[stationID].Recipe
+		self._T.stationDesc = _CSDataService.CraftingStationsTable[stationID].Desc
 	end
 
 	@ExecSpace("ClientOnly")
@@ -44,9 +45,12 @@ script BuildButtonUI extends Component
 			self.recipeItemsView:InitRecipeItemsUI(self._T.stationRecipe)
 			self.recipeItemsView:ToggleVisibility(true)
 			_CraftingUIHandler.isHoveringUI = true
+			_TooltipHolder.tooltip:InitCSTooltip(self._T.stationDesc, self._T.stationName)
+			_TooltipHolder.tooltip:EnableTooltipVisibility()
 		else
 			self.recipeItemsView:ToggleVisibility(false)
 			_CraftingUIHandler.isHoveringUI = false
+			_TooltipHolder.tooltip:HandleDisableVisibility()
 		end
 	end
 

@@ -11,12 +11,15 @@ script CraftingStationData
 
 	property integer BuildTime = 0
 
-	method CraftingStationData Init(integer ID, string name, integer tier, table recipe, integer buildTime)
+	property string Desc = ""
+
+	method CraftingStationData Init(integer ID, string name, integer tier, table recipe, integer buildTime, string desc)
 		self.ID = ID
 		self.Name = name
 		self.Tier = tier
 		self.Recipe = recipe
 		self.BuildTime = buildTime
+		self.Desc = desc
 		return self
 	end
 

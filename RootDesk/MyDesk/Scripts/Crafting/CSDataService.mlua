@@ -13,8 +13,9 @@ script CSDataService extends Logic
 			local tier = tonumber(csDataSet:GetCell(i, "Tier"))
 			local recipe = _RecipeHelper:ParseRecipe(csDataSet:GetCell(i, "Recipe"))
 			local buildTime = tonumber(csDataSet:GetCell(i, "BuildTime"))
+			local csDesc = csDataSet:GetCell(i, "Description")
 			
-			local csData = CraftingStationData():Init(ID, name, tier, recipe, buildTime)
+			local csData = CraftingStationData():Init(ID, name, tier, recipe, buildTime, csDesc)
 			table.insert(self.CraftingStationsTable, csData)
 		end
 	end

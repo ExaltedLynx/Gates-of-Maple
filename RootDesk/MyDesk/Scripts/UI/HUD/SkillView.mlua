@@ -12,6 +12,7 @@ script SkillView extends Component
 	@ExecSpace("ClientOnly")
 	method void OnBeginPlay()
 		self._T.skillIconRenderers = { self.Skill1View.SpriteGUIRendererComponent, self.Skill2View.SpriteGUIRendererComponent, self.Skill3View.SpriteGUIRendererComponent }
+		self._T.skillUIHandlers = { self.Skill1View.SkillUIHandler, self.Skill2View.SkillUIHandler, self.Skill3View.SkillUIHandler }
 		self._T.cooldownTimers = {
 			self.Skill1View:GetChildByName("CooldownView"),
 			self.Skill2View:GetChildByName("CooldownView"),
@@ -23,6 +24,7 @@ script SkillView extends Component
 	method void UpdateSkillView(table weaponSkills)
 		for i, skillData in ipairs(weaponSkills) do
 			if skillData ~= nil then
+				self._T.skillUIHandlers[i].skillName = skillData.Name
 				self._T.skillIconRenderers[i].ImageRUID = skillData.IconRUID
 			else
 				self._T.skillIconRenderers[i].ImageRUID = self.NoSkillIconRUID
@@ -65,7 +67,7 @@ script SkillView extends Component
 	@EventSender("LocalPlayer")
 	handler HandleOnEquipmentLoadedEvent(OnEquipmentLoadedEvent event)
 		---@type WeaponItemData
-		local equippedWeapon = event.EquippedItems[5] 
+		local equippedWeapon = event.EquippedItems[5]
 		if equippedWeapon ~= nil then
 			self:UpdateSkillView(equippedWeapon.Skills)
 		end

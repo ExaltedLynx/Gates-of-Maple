@@ -1,0 +1,45 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "model://maplestorymapobject$08163b017d1648e1bb22f340d8080371",
+  "ContentType": "x-mod/model",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "Type": "MODLazyModel",
+      "Name": "TitleScreenPlaceholder",
+      "Id": "maplestorymapobject$08163b017d1648e1bb22f340d8080371",
+      "ModelId": "MapObject",
+      "DataSetId": "MapObjectDataSet",
+      "DataId": "08163b017d1648e1bb22f340d8080371",
+      "Target": {
+        "Version": 1,
+        "Name": "TitleScreenPlaceholder",
+        "BaseModelId": "mapobject",
+        "Id": "maplestorymapobject$08163b017d1648e1bb22f340d8080371",
+        "Components": [],
+        "Properties": [],
+        "Values": [
+          {
+            "TargetType": null,
+            "Name": "renderguid",
+            "ValueType": {
+              "$type": "MODNativeType",
+              "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+            },
+            "Value": "0efecdb186004ee6b27fc7ebfe429665"
+          }
+        ],
+        "EventLinks": [],
+        "Children": []
+      }
+    }
+  }
+}

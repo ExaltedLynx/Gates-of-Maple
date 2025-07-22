@@ -32,6 +32,7 @@ script CSCraftingWindow extends Component
 		
 			--Spawn new buttons
 			local recipeItems = _ItemDataService.csCraftableItems[self.parentStation.stationName]
+			if recipeItems == nil then return end
 			for _, itemData in ipairs(recipeItems) do
 				self:AddButton(itemData)
 			end

@@ -1,7 +1,7 @@
 {
   "Id": "",
   "GameId": "",
-  "EntryKey": "model://maplestorymapobject$80363e82289b4d82abf7d3671b5c3ae9",
+  "EntryKey": "model://maplestorymapobject$c0234b40c17046c894d9b9265679d6ab",
   "ContentType": "x-mod/model",
   "Content": "",
   "Usage": 0,
@@ -15,15 +15,15 @@
     "Json": {
       "Type": "MODLazyModel",
       "Name": "Gate3",
-      "Id": "maplestorymapobject$80363e82289b4d82abf7d3671b5c3ae9",
+      "Id": "maplestorymapobject$c0234b40c17046c894d9b9265679d6ab",
       "ModelId": "MapObject",
       "DataSetId": "MapObjectDataSet",
-      "DataId": "80363e82289b4d82abf7d3671b5c3ae9",
+      "DataId": "c0234b40c17046c894d9b9265679d6ab",
       "Target": {
         "Version": 1,
         "Name": "Gate3",
         "BaseModelId": "mapobject",
-        "Id": "maplestorymapobject$80363e82289b4d82abf7d3671b5c3ae9",
+        "Id": "maplestorymapobject$c0234b40c17046c894d9b9265679d6ab",
         "Components": [],
         "Properties": [],
         "Values": [
@@ -34,7 +34,7 @@
               "$type": "MODNativeType",
               "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
             },
-            "Value": "99c939d8cf4e4582a44ed73e1a3d0ed2"
+            "Value": "b3a18384d9964c238b52209ff61c1b8e"
           }
         ],
         "EventLinks": [],

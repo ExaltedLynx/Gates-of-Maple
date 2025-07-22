@@ -1,0 +1,45 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "model://maplestoryitem$1a39cc3f6f544fea9b2a4a0eefff1d45",
+  "ContentType": "x-mod/model",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "Type": "MODLazyModel",
+      "Name": "ScrapSword",
+      "Id": "maplestoryitem$1a39cc3f6f544fea9b2a4a0eefff1d45",
+      "ModelId": "ItemAsset",
+      "DataSetId": "ItemDataSet",
+      "DataId": "1a39cc3f6f544fea9b2a4a0eefff1d45",
+      "Target": {
+        "Version": 1,
+        "Name": "ScrapSword",
+        "BaseModelId": "itemasset",
+        "Id": "maplestoryitem$1a39cc3f6f544fea9b2a4a0eefff1d45",
+        "Components": [],
+        "Properties": [],
+        "Values": [
+          {
+            "TargetType": null,
+            "Name": "renderguid",
+            "ValueType": {
+              "$type": "MODNativeType",
+              "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+            },
+            "Value": "d0ff3ba326c74df4b81f37108d3cd2ce"
+          }
+        ],
+        "EventLinks": [],
+        "Children": []
+      }
+    }
+  }
+}

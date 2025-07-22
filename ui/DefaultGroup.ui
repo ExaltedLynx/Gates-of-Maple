@@ -4125,7 +4125,7 @@
       {
         "id": "0b25d18e-0648-4e62-a93f-d0f363224944",
         "path": "/ui/DefaultGroup/SkillView/WeaponSkill1",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.SkillUIHandler",
         "jsonString": {
           "name": "WeaponSkill1",
           "path": "/ui/DefaultGroup/SkillView/WeaponSkill1",
@@ -4214,6 +4214,11 @@
               "OverrideSorting": false,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "script.SkillUIHandler",
+              "Enable": true,
+              "skillName": ""
             }
           ],
           "@version": 1
@@ -4317,7 +4322,7 @@
       {
         "id": "e35d345e-bc96-4506-90c6-732ee6a949de",
         "path": "/ui/DefaultGroup/SkillView/WeaponSkill2",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.SkillUIHandler",
         "jsonString": {
           "name": "WeaponSkill2",
           "path": "/ui/DefaultGroup/SkillView/WeaponSkill2",
@@ -4406,6 +4411,11 @@
               "OverrideSorting": false,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "script.SkillUIHandler",
+              "Enable": true,
+              "skillName": ""
             }
           ],
           "@version": 1
@@ -4520,7 +4530,7 @@
       {
         "id": "a7601e1b-f0a3-4082-9a5e-ee0e5742280c",
         "path": "/ui/DefaultGroup/SkillView/WeaponSkill3",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.SkillUIHandler",
         "jsonString": {
           "name": "WeaponSkill3",
           "path": "/ui/DefaultGroup/SkillView/WeaponSkill3",
@@ -4609,6 +4619,11 @@
               "OverrideSorting": false,
               "Type": 0,
               "Enable": true
+            },
+            {
+              "@type": "script.SkillUIHandler",
+              "Enable": true,
+              "skillName": ""
             }
           ],
           "@version": 1

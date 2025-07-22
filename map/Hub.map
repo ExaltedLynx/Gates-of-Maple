@@ -12214,6 +12214,57 @@
         }
       },
       {
+        "id": "ebaf01cd-e162-4a36-b578-cbea2fbe3b5f",
+        "path": "/maps/Hub/Gate1/NameTag",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.NameTagComponent",
+        "jsonString": {
+          "name": "NameTag",
+          "path": "/maps/Hub/Gate1/NameTag",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 3,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": 2.3,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.NameTagComponent",
+              "Bold": true,
+              "FontSize": 1.2,
+              "Name": "Gate 1",
+              "NameTagRUID": {
+                "DataId": "9bf18287398c44699c20fc5123d1a1ae"
+              },
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
         "id": "f6b3c317-a318-4189-b57a-3ca8cc93e647",
         "path": "/maps/Hub/Gate2",
         "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.TagComponent",
@@ -12264,6 +12315,58 @@
         }
       },
       {
+        "id": "38b457bd-32ec-4be4-9bbb-0da15739fdb3",
+        "path": "/maps/Hub/Gate2/NameTag",
+        "componentNames": "MOD.Core.TransformComponent,MOD.Core.NameTagComponent",
+        "jsonString": {
+          "name": "NameTag",
+          "path": "/maps/Hub/Gate2/NameTag",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": false,
+          "displayOrder": 0,
+          "pathConstraints": "////",
+          "revision": 1,
+          "modelId": null,
+          "@components": [
+            {
+              "@type": "MOD.Core.TransformComponent",
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": -0.2121,
+                "y": 1.8204,
+                "z": -0.0001
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.NameTagComponent",
+              "Bold": true,
+              "FontSize": 1.2,
+              "Name": "Gate 2",
+              "NameTagRUID": {
+                "DataId": "9bf18287398c44699c20fc5123d1a1ae"
+              },
+              "OffsetY": 0.0,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
         "id": "727080d3-f39c-46fe-a2b7-c510220c8e26",
         "path": "/maps/Hub/Gate2/Portal",
         "componentNames": "MOD.Core.TransformComponent,MOD.Core.SpriteRendererComponent,MOD.Core.PortalComponent,script.Gate,MOD.Core.TouchReceiveComponent",
@@ -12274,7 +12377,7 @@
           "enable": true,
           "visible": true,
           "localize": false,
-          "displayOrder": 0,
+          "displayOrder": 1,
           "pathConstraints": "////",
           "revision": 1,
           "origin": {
@@ -12349,7 +12452,7 @@
           "enable": true,
           "visible": true,
           "localize": false,
-          "displayOrder": 1,
+          "displayOrder": 2,
           "pathConstraints": "////",
           "revision": 1,
           "modelId": null,

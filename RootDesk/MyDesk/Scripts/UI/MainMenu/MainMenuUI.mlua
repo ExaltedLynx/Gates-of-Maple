@@ -16,4 +16,8 @@ script MainMenuUI extends Component
 		end
 	end
 
+	method void EnableMainMenu()
+		self.Entity:SetEnable(true)
+	end
+
 end

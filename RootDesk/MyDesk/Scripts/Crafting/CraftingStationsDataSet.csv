@@ -1,5 +1,7 @@
-﻿Name,Tier,Recipe,BuildTime
-Leatherworking Bench,1,"RoughPlank,3,ScrapLeather,3",5
-Anvil,1,"ScrapMetal,4",5
-Artificer Station (NYI),1,"RoughPlank,3,SlimeAntenna,3",5
-Forge (NYI),1,"ScrapMetal,10,RoughPlank,5",20
+﻿Name,Tier,Recipe,BuildTime,CSTierRUIDs,Description
+Leatherworking Bench,1,"RoughPlank,3,ScrapLeather,3",5,,Used for crafting armor made from leather.
+Anvil,1,"ScrapMetal,4",5,,Used to craft weapons and metal armor.
+Tailoring Table,1,"RoughPlank,3,SlimeAntenna,3",5,,Used to craft cloth armor.
+Forge,2,"ScrapMetal,10,CutPlank,5,SturdyRock,5",30,,Crafts raw materials into refined ones.
+Leatherworking Station,2,"IronBar,3,CutPlank,6",50,,Used for crafting Tier 2 leather armor
+Apothecary(NYI),2,"CutPlank,6,IronBar,3,SlimeCrystal,1",60,,Used to craft different potions.

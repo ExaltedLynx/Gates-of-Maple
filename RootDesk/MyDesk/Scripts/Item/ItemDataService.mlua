@@ -17,7 +17,11 @@ script ItemDataService extends Logic
 		log("Retreiving ItemData from ItemsDataSet")
 		for i = 1, rowCount do
 			local id = itemsDataSet:GetCell(i, "ID")
-		
+			--Skip empty row
+			if _UtilLogic:IsNilorEmptyString(id) then
+				continue
+			end
+			
 			local itemType = _ItemTypes:FromString(itemsDataSet:GetCell(i, "ItemType"))
 			local name = itemsDataSet:GetCell(i, "Name")
 			local iconRUID = itemsDataSet:GetCell(i, "IconRUID")

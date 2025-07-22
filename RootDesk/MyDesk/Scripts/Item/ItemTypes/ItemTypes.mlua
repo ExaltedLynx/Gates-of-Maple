@@ -10,16 +10,21 @@ script ItemTypes extends Logic
 	@Sync
 	property integer Weapon = 3
 
+	@Sync
+	property integer ShopItem = 4
+
 	method void Init()
 		self._T.enumStrings = {
 			[self.Material] = "Material",
 			[self.Armor] = "Armor",
-			[self.Weapon] = "Weapon"
+			[self.Weapon] = "Weapon",
+			[self.ShopItem] = "ShopItem"
 		}
 		self._T.enumValues = {
 			["Material"] = 1,
 			["Armor"] = 2,
-			["Weapon"] = 3
+			["Weapon"] = 3,
+			["ShopItem"] = 4
 		}
 	end
 

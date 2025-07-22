@@ -97,6 +97,537 @@
         }
       },
       {
+        "id": "d86cc8fc-8c4a-4503-86ee-e17554525c4f",
+        "path": "/ui/MainMenuGroup/TitleScreen",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.TitleScreenHandler",
+        "jsonString": {
+          "name": "TitleScreen",
+          "path": "/ui/MainMenuGroup/TitleScreen",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "///",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uisprite",
+            "sub_entity_id": null
+          },
+          "modelId": "uisprite",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 15,
+              "AnchorsMax": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OffsetMin": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 1920.0,
+                "y": 1080.0
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "ImageRUID": {
+                "DataId": "dff267049df54e04b1012bfb93970aba"
+              },
+              "OverrideSorting": false,
+              "RaycastTarget": false,
+              "Type": 0,
+              "Enable": true
+            },
+            {
+              "@type": "script.TitleScreenHandler",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "ddaebe48-ff68-4e63-868d-6702c686feaf",
+        "path": "/ui/MainMenuGroup/TitleScreen/StartGame",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent",
+        "jsonString": {
+          "name": "StartGame",
+          "path": "/ui/MainMenuGroup/TitleScreen/StartGame",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uibutton",
+            "sub_entity_id": null
+          },
+          "modelId": "uibutton",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 6,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": -276.155579,
+                "y": 277.827454
+              },
+              "OffsetMin": {
+                "x": -643.8444,
+                "y": 175.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "RectSize": {
+                "x": 367.688843,
+                "y": 102.827454
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": -460.0,
+                "y": 175.0
+              },
+              "Position": {
+                "x": -460.0,
+                "y": -365.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "RaycastTarget": true,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ButtonComponent",
+              "Colors": {
+                "NormalColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "HighlightedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "PressedColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 1.0
+                },
+                "SelectedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "DisabledColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 0.5019608
+                },
+                "ColorMultiplier": 1.0,
+                "FadeDuration": 0.1
+              },
+              "ImageRUIDs": {
+                "HighlightedSprite": null,
+                "PressedSprite": null,
+                "SelectedSprite": null,
+                "DisabledSprite": null
+              },
+              "OverrideSorting": false,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "ca56ceb9-6d41-4a29-a3ca-5c50a95b524f",
+        "path": "/ui/MainMenuGroup/TitleScreen/StartGame/ButtonText",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "ButtonText",
+          "path": "/ui/MainMenuGroup/TitleScreen/StartGame/ButtonText",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uitext",
+            "sub_entity_id": null
+          },
+          "modelId": "uitext",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 15,
+              "AnchorsMax": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OffsetMin": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 367.688843,
+                "y": 102.827454
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": 51.4137268,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "FlipX": true,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Bold": true,
+              "Font": 1,
+              "FontColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FontSize": 35,
+              "MaxSize": 40,
+              "MinSize": 10,
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Text": "Play",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "f67a72b7-551b-4e3b-9e20-b7e1d41c0b34",
+        "path": "/ui/MainMenuGroup/TitleScreen/Options",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.ButtonComponent",
+        "jsonString": {
+          "name": "Options",
+          "path": "/ui/MainMenuGroup/TitleScreen/Options",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 1,
+          "pathConstraints": "////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uibutton",
+            "sub_entity_id": null
+          },
+          "modelId": "uibutton",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 6,
+              "AnchorsMax": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "AnchorsMin": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 668.8444,
+                "y": 277.827454
+              },
+              "OffsetMin": {
+                "x": 301.155579,
+                "y": 175.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "RectSize": {
+                "x": 367.688843,
+                "y": 102.827454
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 485.0,
+                "y": 175.0
+              },
+              "Position": {
+                "x": 485.0,
+                "y": -365.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "RaycastTarget": true,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.ButtonComponent",
+              "Colors": {
+                "NormalColor": {
+                  "r": 1.0,
+                  "g": 1.0,
+                  "b": 1.0,
+                  "a": 1.0
+                },
+                "HighlightedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "PressedColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 1.0
+                },
+                "SelectedColor": {
+                  "r": 0.9607843,
+                  "g": 0.9607843,
+                  "b": 0.9607843,
+                  "a": 1.0
+                },
+                "DisabledColor": {
+                  "r": 0.784313738,
+                  "g": 0.784313738,
+                  "b": 0.784313738,
+                  "a": 0.5019608
+                },
+                "ColorMultiplier": 1.0,
+                "FadeDuration": 0.1
+              },
+              "ImageRUIDs": {
+                "HighlightedSprite": null,
+                "PressedSprite": null,
+                "SelectedSprite": null,
+                "DisabledSprite": null
+              },
+              "OverrideSorting": false,
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "9dc646ea-f133-4da7-8ba4-0e5a87733700",
+        "path": "/ui/MainMenuGroup/TitleScreen/Options/ButtonText",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "ButtonText",
+          "path": "/ui/MainMenuGroup/TitleScreen/Options/ButtonText",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 0,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uitext",
+            "sub_entity_id": null
+          },
+          "modelId": "uitext",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 15,
+              "AnchorsMax": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "OffsetMin": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 367.688843,
+                "y": 102.827454
+              },
+              "UIMode": 1,
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "Position": {
+                "x": 0.0,
+                "y": 51.4137268,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": 1.0
+              },
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "SortingLayer": "MapLayer0",
+              "FlipX": true,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Bold": true,
+              "Font": 1,
+              "FontColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FontSize": 35,
+              "MaxSize": 40,
+              "MinSize": 10,
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Text": "Options",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
         "id": "97747f9b-bbf7-476f-a0be-0be173f82a02",
         "path": "/ui/MainMenuGroup/MainMenu",
         "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.MainMenuUI",
@@ -107,7 +638,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 0,
+          "displayOrder": 1,
           "pathConstraints": "///",
           "revision": 1,
           "origin": {
@@ -589,7 +1120,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 1,
+          "displayOrder": 2,
           "pathConstraints": "///",
           "revision": 1,
           "origin": {
@@ -708,20 +1239,20 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 250.0,
-                "y": 0.0
+                "x": 336.409,
+                "y": -29.8276749
               },
               "OffsetMin": {
-                "x": -250.0,
-                "y": 10.0
+                "x": -340.511169,
+                "y": 33.65969
               },
               "Pivot": {
                 "x": 0.5,
                 "y": 0.5
               },
               "RectSize": {
-                "x": 500.0,
-                "y": 810.0
+                "x": 676.920166,
+                "y": 756.512634
               },
               "UIMode": 1,
               "UIScale": {
@@ -731,12 +1262,12 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 0.0,
-                "y": 5.0
+                "x": -2.0511,
+                "y": 1.91600764
               },
               "Position": {
-                "x": 0.0,
-                "y": 5.0,
+                "x": -2.0511,
+                "y": 1.91601563,
                 "z": 0.0
               },
               "QuaternionRotation": {
@@ -889,11 +1420,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 456.793579,
+                "x": 535.7936,
                 "y": -10.0
               },
               "OffsetMin": {
-                "x": 42.0,
+                "x": 121.0,
                 "y": -110.0
               },
               "Pivot": {
@@ -912,7 +1443,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -60.0
               },
               "Rotation": {
@@ -921,7 +1452,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -60.0,
                 "z": 0.0
               },
@@ -1002,11 +1533,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 456.793579,
+                "x": 535.7936,
                 "y": -110.0
               },
               "OffsetMin": {
-                "x": 42.0,
+                "x": 121.0,
                 "y": -210.0
               },
               "Pivot": {
@@ -1025,7 +1556,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -160.0
               },
               "Rotation": {
@@ -1034,7 +1565,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -160.0,
                 "z": 0.0
               },
@@ -1116,11 +1647,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 456.793579,
+                "x": 535.7936,
                 "y": -210.0
               },
               "OffsetMin": {
-                "x": 42.0,
+                "x": 121.0,
                 "y": -310.0
               },
               "Pivot": {
@@ -1139,7 +1670,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -260.0
               },
               "Rotation": {
@@ -1148,7 +1679,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -260.0,
                 "z": 0.0
               },
@@ -1230,11 +1761,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 456.793579,
+                "x": 535.7936,
                 "y": -310.0
               },
               "OffsetMin": {
-                "x": 42.0,
+                "x": 121.0,
                 "y": -410.0
               },
               "Pivot": {
@@ -1253,7 +1784,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -360.0
               },
               "Rotation": {
@@ -1262,7 +1793,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -360.0,
                 "z": 0.0
               },
@@ -1344,11 +1875,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 456.793579,
+                "x": 535.7936,
                 "y": -410.0
               },
               "OffsetMin": {
-                "x": 42.0,
+                "x": 121.0,
                 "y": -510.0
               },
               "Pivot": {
@@ -1367,7 +1898,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -460.0
               },
               "Rotation": {
@@ -1376,7 +1907,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -460.0,
                 "z": 0.0
               },
@@ -1458,11 +1989,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 456.793579,
+                "x": 535.7936,
                 "y": -510.0
               },
               "OffsetMin": {
-                "x": 42.0,
+                "x": 121.0,
                 "y": -610.0
               },
               "Pivot": {
@@ -1481,7 +2012,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -560.0
               },
               "Rotation": {
@@ -1490,7 +2021,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -560.0,
                 "z": 0.0
               },
@@ -1572,11 +2103,11 @@
               },
               "MobileOnly": false,
               "OffsetMax": {
-                "x": 456.793579,
+                "x": 535.7936,
                 "y": -610.0
               },
               "OffsetMin": {
-                "x": 42.0,
+                "x": 121.0,
                 "y": -710.0
               },
               "Pivot": {
@@ -1595,7 +2126,7 @@
               },
               "UIVersion": 2,
               "anchoredPosition": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -660.0
               },
               "Rotation": {
@@ -1604,7 +2135,7 @@
                 "z": 0.0
               },
               "Position": {
-                "x": 249.39679,
+                "x": 328.3968,
                 "y": -660.0,
                 "z": 0.0
               },
@@ -1645,7 +2176,350 @@
                 "y": -1.0
               },
               "OverrideSorting": false,
-              "Text": "1 - Weapon Skill 1",
+              "Text": "1 - 1st Weapon Skill",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "0469c2be-69f6-4cda-b661-9f3eec7c15dd",
+        "path": "/ui/MainMenuGroup/ControlsWindow/ControlsScrollView/WeaponSkill2Text",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "WeaponSkill2Text",
+          "path": "/ui/MainMenuGroup/ControlsWindow/ControlsScrollView/WeaponSkill2Text",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 7,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uitext",
+            "sub_entity_id": null
+          },
+          "modelId": "uitext",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 4,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 535.7936,
+                "y": -710.0
+              },
+              "OffsetMin": {
+                "x": 121.0,
+                "y": -810.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 414.793579,
+                "y": 100.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 328.3968,
+                "y": -760.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 328.3968,
+                "y": -760.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": -1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "SortingLayer": "MapLayer0",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Bold": false,
+              "FontColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FontSize": 30,
+              "MaxSize": 40,
+              "MinSize": 10,
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Text": "2 - 2nd Weapon Skill",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "ef6a5fe5-a8e6-4bb7-b00d-16d44427845a",
+        "path": "/ui/MainMenuGroup/ControlsWindow/ControlsScrollView/WeaponSkill3Text",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "WeaponSkill3Text",
+          "path": "/ui/MainMenuGroup/ControlsWindow/ControlsScrollView/WeaponSkill3Text",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 8,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uitext",
+            "sub_entity_id": null
+          },
+          "modelId": "uitext",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 4,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 535.7936,
+                "y": -810.0
+              },
+              "OffsetMin": {
+                "x": 121.0,
+                "y": -910.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 414.793579,
+                "y": 100.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 328.3968,
+                "y": -860.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 328.3968,
+                "y": -860.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": -1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "SortingLayer": "MapLayer0",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Bold": false,
+              "FontColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FontSize": 30,
+              "MaxSize": 40,
+              "MinSize": 10,
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Text": "3 - 3rd Weapon Skill",
+              "Enable": true
+            }
+          ],
+          "@version": 1
+        }
+      },
+      {
+        "id": "9d66776f-4bd1-4c87-9e38-9f6e7ca1be66",
+        "path": "/ui/MainMenuGroup/ControlsWindow/ControlsScrollView/OptionsKeyText",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,MOD.Core.TextComponent",
+        "jsonString": {
+          "name": "OptionsKeyText",
+          "path": "/ui/MainMenuGroup/ControlsWindow/ControlsScrollView/OptionsKeyText",
+          "nameEditable": true,
+          "enable": true,
+          "visible": true,
+          "localize": true,
+          "displayOrder": 9,
+          "pathConstraints": "/////",
+          "revision": 1,
+          "origin": {
+            "type": "Model",
+            "entry_id": "uitext",
+            "sub_entity_id": null
+          },
+          "modelId": "uitext",
+          "@components": [
+            {
+              "@type": "MOD.Core.UITransformComponent",
+              "AlignmentOption": 4,
+              "AnchorsMax": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "AnchorsMin": {
+                "x": 0.0,
+                "y": 1.0
+              },
+              "MobileOnly": false,
+              "OffsetMax": {
+                "x": 535.7936,
+                "y": -910.0
+              },
+              "OffsetMin": {
+                "x": 121.0,
+                "y": -1010.0
+              },
+              "Pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "RectSize": {
+                "x": 414.793579,
+                "y": 100.0
+              },
+              "UIMode": 1,
+              "UIScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "UIVersion": 2,
+              "anchoredPosition": {
+                "x": 328.3968,
+                "y": -960.0
+              },
+              "Rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "Position": {
+                "x": 328.3968,
+                "y": -960.0,
+                "z": 0.0
+              },
+              "QuaternionRotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0,
+                "w": -1.0
+              },
+              "Scale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+              },
+              "ZRotation": 0.0,
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.SpriteGUIRendererComponent",
+              "OverrideSorting": false,
+              "SortingLayer": "MapLayer0",
+              "Enable": true
+            },
+            {
+              "@type": "MOD.Core.TextComponent",
+              "Bold": false,
+              "FontColor": {
+                "r": 1.0,
+                "g": 1.0,
+                "b": 1.0,
+                "a": 1.0
+              },
+              "FontSize": 30,
+              "IsLocalizationKey": false,
+              "MaxSize": 40,
+              "MinSize": 10,
+              "OutlineDistance": {
+                "x": 1.0,
+                "y": -1.0
+              },
+              "OverrideSorting": false,
+              "Text": "Esc - Options Menu",
               "Enable": true
             }
           ],
@@ -1663,7 +2537,7 @@
           "enable": false,
           "visible": true,
           "localize": true,
-          "displayOrder": 2,
+          "displayOrder": 3,
           "pathConstraints": "///",
           "revision": 1,
           "origin": {
@@ -1750,7 +2624,7 @@
           "enable": false,
           "visible": false,
           "localize": true,
-          "displayOrder": 3,
+          "displayOrder": 4,
           "pathConstraints": "///",
           "revision": 1,
           "origin": {

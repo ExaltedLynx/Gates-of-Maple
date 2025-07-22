@@ -11,6 +11,8 @@ script UIInputManager extends Logic
 
 	property MainMenuUI MainMenuUI = "97747f9b-bbf7-476f-a0be-0be173f82a02"
 
+	property TooltipHandler tooltip = "a55993ad-2f52-46d6-9ec5-d026e981da85"
+
 	@Sync
 	property integer currentOpenUI = 0
 
@@ -53,14 +55,17 @@ script UIInputManager extends Logic
 		elseif key == KeyboardKey.E and self:IsTheSameOrNoUIOpen(_UITypeEnum.Crafting) then
 			local csComp = player.Player:FindClosestCraftingStation()
 			if csComp == nil then return end
-			
 			self.CraftingUI:SetEnable(not self.CraftingUI.Enable)
 			if self.CraftingUI.Enable then
+				
+				self.tooltip:ToggleTooltip(true)
 				self.CraftingUI.CSCraftingWindow:SetParentStation(csComp)
 				self.CraftingUI.CSCraftingWindow:RefreshButtons()
 				self.currentOpenUI = _UITypeEnum.Crafting
 				player.Player:ToggleMovementComponent() --off
 			else --Disabled
+				
+				self.tooltip:ToggleTooltip(false)
 				self.CraftingUI:GetChildByName("RecipeItemsView").RecipeItemsView:Reset()
 				self.currentOpenUI = _UITypeEnum.None
 				player.Player:ToggleMovementComponent() --on

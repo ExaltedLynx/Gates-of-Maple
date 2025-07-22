@@ -1,0 +1,33 @@
+@Component
+script SkillUIHandler extends Component
+
+	@HideFromInspector
+	property string skillName = ""
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Self")
+	handler HandleUITouchEnterEvent(UITouchEnterEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: UITouchReceiveComponent
+		-- Space: Client
+		---------------------------------------------------------
+		if not _UtilLogic:IsNilorEmptyString(self.skillName) then
+			local skillData = _SkillDataService.Skills[self.skillName]
+			_TooltipHolder.tooltip:InitSkillTooltip(skillData)
+			_TooltipHolder.tooltip:EnableTooltipVisibility()
+		end
+	end
+
+	@ExecSpace("ClientOnly")
+	@EventSender("Self")
+	handler HandleUITouchExitEvent(UITouchExitEvent event)
+		--------------- Native Event Sender Info ----------------
+		-- Sender: UITouchReceiveComponent
+		-- Space: Client
+		---------------------------------------------------------
+		if not _UtilLogic:IsNilorEmptyString(self.skillName) then
+			_TooltipHolder.tooltip:HandleDisableVisibility()
+		end
+	end
+
+end

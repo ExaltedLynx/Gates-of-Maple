@@ -65,21 +65,23 @@ script Monster extends Component
 	@ExecSpace("ServerOnly")
 	method void HandleDropItems()
 		local worldPos = self.Entity.TransformComponent.WorldPosition
-		local dropAmount = 0
 		for _,drop in ipairs(self.DropTable) do
+			local dropAmount = 0
 			---@type DropData
 			local dropData = drop
 			for i = 1, dropData.maxDropAmount, 1 do
-				--Always drops at least one then rolls on the remaining drops
-				if i == 1 or (_UtilLogic:RandomIntegerRange(0, 100) / 100) >= dropData.dropChance then
+				if (_UtilLogic:RandomIntegerRange(0, 100) / 100) <= dropData.dropChance then
 					dropAmount += 1
 				end
 			end
-			local spawnedItem = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("DroppedItem"), dropData.itemID, worldPos, self.Entity.Parent)
-			---@type ItemData
-			local droppedItemData = _ItemDataService.ItemTable[dropData.itemID]
-			spawnedItem.ItemBase:Init(droppedItemData.Name, droppedItemData.ItemID, droppedItemData.Tier, dropAmount, droppedItemData.IconRUID)
-			spawnedItem.SpriteRendererComponent.SortingLayer = self.Entity.SpriteRendererComponent.SortingLayer
+			
+			if dropAmount > 0 then
+				local spawnedItem = _SpawnService:SpawnByModelId(_EntryService:GetModelIdByName("DroppedItem"), dropData.itemID, worldPos, self.Entity.Parent)
+				---@type ItemData
+				local droppedItemData = _ItemDataService.ItemTable[dropData.itemID]
+				spawnedItem.ItemBase:Init(droppedItemData.Name, droppedItemData.ItemID, droppedItemData.Tier, dropAmount, droppedItemData.IconRUID)
+				spawnedItem.SpriteRendererComponent.SortingLayer = self.Entity.SpriteRendererComponent.SortingLayer
+			end
 		end
 	end
 

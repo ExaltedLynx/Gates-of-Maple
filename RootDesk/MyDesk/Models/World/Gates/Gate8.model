@@ -1,0 +1,45 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "model://maplestorymapobject$38a4cc8cdcbb46ad945e021100b3cd5c",
+  "ContentType": "x-mod/model",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "Type": "MODLazyModel",
+      "Name": "Gate8",
+      "Id": "maplestorymapobject$38a4cc8cdcbb46ad945e021100b3cd5c",
+      "ModelId": "MapObject",
+      "DataSetId": "MapObjectDataSet",
+      "DataId": "38a4cc8cdcbb46ad945e021100b3cd5c",
+      "Target": {
+        "Version": 1,
+        "Name": "Gate8",
+        "BaseModelId": "mapobject",
+        "Id": "maplestorymapobject$38a4cc8cdcbb46ad945e021100b3cd5c",
+        "Components": [],
+        "Properties": [],
+        "Values": [
+          {
+            "TargetType": null,
+            "Name": "renderguid",
+            "ValueType": {
+              "$type": "MODNativeType",
+              "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+            },
+            "Value": "a9f32ec54a35406aa3261dcf054fd1cb"
+          }
+        ],
+        "EventLinks": [],
+        "Children": []
+      }
+    }
+  }
+}

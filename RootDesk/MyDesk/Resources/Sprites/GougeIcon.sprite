@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "sprite://cfd61530c77d47d98833e1f0744984fb",
+  "ContentType": "x-mod/sprite",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "upload_keyname": "92/a5/92a57ab4c7d44acab29466c6c6c83580/sprite/cfd61530c77d47d98833e1f0744984fb/638887529619152823",
+      "upload_hash": "6F2EE30B11EE3C245361905D60B0766874C5DAFD9DDA1B2A382E716DF3BAFC37",
+      "name": "GougeIcon",
+      "resource_guid": "cfd61530c77d47d98833e1f0744984fb",
+      "resource_version": "687f0a415d10f5eaf1beab76"
+    }
+  }
+}

@@ -54,6 +54,18 @@ script TooltipHandler extends Component
 		self:AdjustTooltipBGSize()
 	end
 
+	method void InitSkillTooltip(SkillData skill)
+		self.itemNameText.Text = skill.Name
+		local buffingStatStr = _StatTypeEnum:ToString(_StatTypeEnum:GetBuffStatFromWeaponType(skill.ParentWeaponType))
+		self:AppendTooltipText(string.format("Damage: %i + (%2f * %s)", skill.BaseDamage, skill.StatBuffPercent, buffingStatStr))
+		self:AppendTooltipText("Cooldown: " .. skill.Cooldown .. " Seconds")
+	end
+
+	method void InitCSTooltip(string stationDesc, string stationName)
+		self.itemNameText.Text = stationName
+		self:AppendTooltipText(stationDesc)
+	end
+
 	@ExecSpace("ClientOnly")
 	method void AppendTooltipText(string textToAdd)
 		local currTooltip = self.tooltipText.Text
@@ -88,6 +100,9 @@ script TooltipHandler extends Component
 	@ExecSpace("ClientOnly")
 	method void ToggleTooltip(boolean toggle)
 		self.Entity:SetEnable(toggle)
+		if toggle == false then
+			self:HandleDisableVisibility()
+		end
 	end
 
 	method void EnableTooltipVisibility()

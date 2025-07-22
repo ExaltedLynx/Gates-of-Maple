@@ -1,0 +1,45 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "model://maplestoryitem$2b0a639e964c4301b60dcd2197a5bc5b",
+  "ContentType": "x-mod/model",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.24.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "Type": "MODLazyModel",
+      "Name": "SpikyMushroomCap",
+      "Id": "maplestoryitem$2b0a639e964c4301b60dcd2197a5bc5b",
+      "ModelId": "ItemAsset",
+      "DataSetId": "ItemDataSet",
+      "DataId": "2b0a639e964c4301b60dcd2197a5bc5b",
+      "Target": {
+        "Version": 1,
+        "Name": "SpikyMushroomCap",
+        "BaseModelId": "itemasset",
+        "Id": "maplestoryitem$2b0a639e964c4301b60dcd2197a5bc5b",
+        "Components": [],
+        "Properties": [],
+        "Values": [
+          {
+            "TargetType": null,
+            "Name": "renderguid",
+            "ValueType": {
+              "$type": "MODNativeType",
+              "type": "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+            },
+            "Value": "c326f912b8ea4d5aa0febbc864d90ac3"
+          }
+        ],
+        "EventLinks": [],
+        "Children": []
+      }
+    }
+  }
+}

@@ -23,4 +23,18 @@ script StatTypeEnum extends Logic
 		return self._T.enumValues[statTypeStr]
 	end
 
+	method string ToString(integer statType)
+		return self._T.enumStrings[statType]
+	end
+
+	method integer GetBuffStatFromWeaponType(integer weaponType)
+		if weaponType == _EquipmentTypeEnum.Sword then
+			return self.Strength
+		elseif weaponType == _EquipmentTypeEnum.Dagger then
+			return self.Dexterity
+		elseif weaponType == _EquipmentTypeEnum.Wand then
+			return self.Intellect
+		end
+	end
+
 end
