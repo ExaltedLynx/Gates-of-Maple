@@ -42,7 +42,7 @@ script SkillView extends Component
 	handler HandleOnItemEquippedEvent(OnItemEquippedEvent event)
 		---@type EquipmentItemData
 		local equippedItem = _ItemDataService.ItemTable[event.EquippedItemID]
-		if equippedItem.EquipmentType == _EquipmentTypeEnum.Weapon then
+		if _EquipmentTypeEnum:IsTypeAWeapon(equippedItem.EquipmentType) then
 			self:UpdateSkillView(equippedItem:AsWeaponData().Skills)
 		end
 		
@@ -51,7 +51,7 @@ script SkillView extends Component
 	@ExecSpace("ClientOnly")
 	@EventSender("LocalPlayer")
 	handler HandleOnItemUnequippedEvent(OnItemUnequippedEvent event)
-		if event.EquipmentType == _EquipmentTypeEnum.Weapon then
+		if _EquipmentTypeEnum:IsTypeAWeapon(event.EquipmentType) then
 			---@type WeaponItemData
 			local weaponData = _ItemDataService.ItemTable[event.UnequippedItemID]
 			self._T.skillIconRenderers[1].ImageRUID = self.NoSkillIconRUID

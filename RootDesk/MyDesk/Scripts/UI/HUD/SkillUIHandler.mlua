@@ -14,6 +14,7 @@ script SkillUIHandler extends Component
 		if not _UtilLogic:IsNilorEmptyString(self.skillName) then
 			local skillData = _SkillDataService.Skills[self.skillName]
 			_TooltipHolder.tooltip:InitSkillTooltip(skillData)
+			_TooltipHolder.tooltip:ToggleTooltip(true)
 			_TooltipHolder.tooltip:EnableTooltipVisibility()
 		end
 	end
@@ -27,6 +28,7 @@ script SkillUIHandler extends Component
 		---------------------------------------------------------
 		if not _UtilLogic:IsNilorEmptyString(self.skillName) then
 			_TooltipHolder.tooltip:HandleDisableVisibility()
+			_TooltipHolder.tooltip:ToggleTooltip(false)
 		end
 	end
 

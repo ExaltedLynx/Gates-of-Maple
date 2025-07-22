@@ -57,13 +57,15 @@ script TooltipHandler extends Component
 	method void InitSkillTooltip(SkillData skill)
 		self.itemNameText.Text = skill.Name
 		local buffingStatStr = _StatTypeEnum:ToString(_StatTypeEnum:GetBuffStatFromWeaponType(skill.ParentWeaponType))
-		self:AppendTooltipText(string.format("Damage: %i + (%2f * %s)", skill.BaseDamage, skill.StatBuffPercent, buffingStatStr))
+		self:AppendTooltipText(string.format("Damage: %i + (%.2f * %s)", skill.BaseDamage, skill.StatBuffPercent, buffingStatStr))
 		self:AppendTooltipText("Cooldown: " .. skill.Cooldown .. " Seconds")
+		self:AdjustTooltipBGSize()
 	end
 
 	method void InitCSTooltip(string stationDesc, string stationName)
 		self.itemNameText.Text = stationName
 		self:AppendTooltipText(stationDesc)
+		self:AdjustTooltipBGSize()
 	end
 
 	@ExecSpace("ClientOnly")
@@ -106,7 +108,7 @@ script TooltipHandler extends Component
 	end
 
 	method void EnableTooltipVisibility()
-		if self.playerIsHoldingItem then 
+		if self.playerIsHoldingItem then
 			self.tooltipText.Text = ""
 			self.itemNameText.Text = ""
 			return
@@ -127,7 +129,6 @@ script TooltipHandler extends Component
 		elseif self._T.tooltipTimerID == 0 then
 			self._T.tooltipTimerID = _TimerService:SetTimerOnce(enableVisibility, 0.15)
 		end
-		
 	end
 
 	method void HandleDisableVisibility()

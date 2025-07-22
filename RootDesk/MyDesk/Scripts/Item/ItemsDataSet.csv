@@ -20,24 +20,24 @@ ScrapHelmet,Armor,Scrap Helmet,1,1,Helmet,,,"3,0,0,4","ScrapMetal,3,ScrapLeather
 ScrapChestplate,Armor,Scrap Chestplate,1,1,Chestplate,,,"4,0,0,6","ScrapMetal,5,ScrapLeather,2",Anvil,thumbnail://6a26af9fca7b43ddb5152b6dbe597b44
 ScrapLeggings,Armor,Scrap Leggings,1,1,Leggings,,,"3,0,0,4","ScrapMetal,4,ScrapLeather,2",Anvil,thumbnail://638d95e10419449b895b7163ecdec238
 ScrapBoots,Armor,Scrap Boots,1,1,Boots,,,"2,0,0,3","ScrapMetal,2,ScrapLeather,1",Anvil,thumbnail://380d0a7f13b04d28a2b17ffdb32c27f2
-T1Sword,Weapon,Scrap Sword,1,1,Weapon,14,Slash,,"ScrapMetal,3,ScrapLeather,2",Anvil,thumbnail://444f1da6365d4599a27bbfd207585856
+T1Sword,Weapon,Scrap Sword,1,1,Sword,14,Slash,,"ScrapMetal,3,ScrapLeather,2",Anvil,thumbnail://444f1da6365d4599a27bbfd207585856
 LeatherCap,Armor,Leather Cap,1,1,Helmet,,,"0,3,0,2","ScrapLeather,3",Leatherworking Bench,thumbnail://14e0915ea0db4732851ada9324463d42
 LeatherTunic,Armor,Leather Tunic,1,1,Chestplate,,,"0,5,0,4","ScrapLeather,6",Leatherworking Bench,thumbnail://de4911c0107641798c1b6609e325e259
 LeatherPants,Armor,Leather Pants,1,1,Leggings,,,"0,4,0,3","ScrapLeather,4",Leatherworking Bench,thumbnail://f526977550ce412685b6766d04765bad
 LeatherBoots,Armor,Leather Boots,1,1,Boots,,,"0,3,0,2","ScrapLeather,3",Leatherworking Bench,thumbnail://0483933a476a41159fc8a8ae57da7a0f
-T1Dagger,Weapon,Makeshift Dagger,1,1,Weapon,10,Stab,,"ScrapMetal,2,ScrapLeather,3",Anvil,thumbnail://1489702f013a4ba4a1ec080da4df17c3
+T1Dagger,Weapon,Makeshift Dagger,1,1,Dagger,10,Stab,,"ScrapMetal,2,ScrapLeather,3",Anvil,thumbnail://1489702f013a4ba4a1ec080da4df17c3
 ClothHat,Armor,Cloth Hat,1,1,Helmet,,,"0,0,4,1","GreenShroomCap,2,TatteredCloth,2",,thumbnail://741701165ff64e6b9eec7d20274cc6cb
 ClothRobe,Armor,Cloth Robe,1,1,Chestplate,,,"0,0,7,2","TatteredCloth,6",,thumbnail://9c959fec63554eb98fad1ce285c0fc83
 ClothPants,Armor,Cloth Pants,1,1,Leggings,,,"0,0,5,1","TatteredCloth,4",,thumbnail://aac30fe992b54297bb0c35fad1fabcac
 ClothShoes,Armor,Cloth Shoes,1,1,Boots,,,"0,0,4,1","GreenShroomCap,3,TatteredCloth,3",,thumbnail://022cdb2569e5416eac691fecb5141a4e
-T1Wand,Weapon,Slime Wand,1,1,Weapon,5,ManaMissile,,"RoughPlank,2,SlimeAntenna,3",,thumbnail://ceb963dae11a44d3b967d0893f4db770
+T1Wand,Weapon,Slime Wand,1,1,Wand,5,ManaMissile,,"RoughPlank,2,SlimeAntenna,3",,thumbnail://ceb963dae11a44d3b967d0893f4db770
 T2GateKey,Material,Tier 2 Gate Key,1,1,,,,,,,0f307b20b185414a84605f9ad6945926
 ,,,,,,,,,,,
 ThiefCap,Armor,Thief Cap,1,2,Helmet,,,"0,5,0,4","WornLeather,6,IronBar,1",Leatherworking Station,thumbnail://2fbeff1befa642ac93960f52a92c9270
 ThiefTunic,Armor,Thief Tunic,1,2,Chestplate,,,"0,8,0,7","WornLeather,10",Leatherworking Station,thumbnail://137c465b7e494e6da3b74b4f1d74b8e9
 ThiefPants,Armor,Thief Pants,1,2,Leggings,,,"0,6,0,5","WornLeather,8,IronBar,1",Leatherworking Station,thumbnail://b26c3d03fb8540be9fb02c130cfd63cd
 ThiefBoots,Armor,Thief Boots,1,2,Boots,,,"0,5,0,3","WornLeather,5",Leatherworking Station,thumbnail://71878ef612594284a7b43fd04b002aac
-ThiefBlade,Weapon,Thief Dagger,1,2,Weapon,15,"Stab,Gouge",,"IronBar,3,WornLeather,4",Anvil,thumbnail://2eb3e37e9e0b4c3694869cd3513f92d6
+ThiefBlade,Weapon,Thief Dagger,1,2,Dagger,15,"Stab,Gouge",,"IronBar,3,WornLeather,4",Anvil,thumbnail://2eb3e37e9e0b4c3694869cd3513f92d6
 ,,,,,,,,,,,
 T3GateKey,Material,Tier 3 Gate Key,1,2,,,,,,,660f8245249c49ca85cb20771ef539bc
 ,,,,,,,,,,,

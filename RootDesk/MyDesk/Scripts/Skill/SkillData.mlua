@@ -21,7 +21,9 @@ script SkillData
 
 	property string SfxRUID = ""
 
-	method SkillData Init(integer skillID, string name, integer parentWpnType, integer baseDmg, number statBuffPercent, number cooldown, Vector2 hitboxSize, string iconRUID, string animRUID, string sfxRUID)
+	property boolean PlayerAttached = false
+
+	method SkillData Init(integer skillID, string name, integer parentWpnType, integer baseDmg, number statBuffPercent, number cooldown, Vector2 hitboxSize, string iconRUID, string animRUID, string sfxRUID, boolean playerAttached)
 		self.SkillID = skillID
 		self.Name = name
 		self.ParentWeaponType = parentWpnType
@@ -32,6 +34,7 @@ script SkillData
 		self.IconRUID = iconRUID
 		self.AnimRUID = animRUID
 		self.SfxRUID = sfxRUID
+		self.PlayerAttached = playerAttached
 		return self
 	end
 

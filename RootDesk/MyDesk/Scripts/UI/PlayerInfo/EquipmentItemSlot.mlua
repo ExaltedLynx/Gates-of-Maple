@@ -54,7 +54,7 @@ script EquipmentItemSlot extends Component
 		end
 		---@type EquipmentItemData
 		local heldItemData = _ItemDataService.ItemTable[heldItemStack.ItemID]
-		if heldItemData.EquipmentType == self.slotEquipmentType then
+		if heldItemData.EquipmentType == self.slotEquipmentType or (_EquipmentTypeEnum:IsTypeAWeapon(heldItemData.EquipmentType) and self.slotEquipmentType == 5) then
 			--Take held item and equip it
 			if not self.isItemEquipped then
 				self:InitEquipmentSlot(heldItemData.ItemID, heldItemData.IconRUID)

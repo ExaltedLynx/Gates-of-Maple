@@ -57,7 +57,12 @@ script PlayerEquipmentHandler extends Logic
 			if equippedItemID ~= nil then
 				---@type EquipmentItemData
 				local equippedItemData = _ItemDataService.ItemTable[equippedItemID]
-				equippedItems[equippedItemData.EquipmentType] = equippedItemData
+				if _EquipmentTypeEnum:IsTypeAWeapon(equippedItemData.EquipmentType) then
+					equippedItems[5] = equippedItemData
+				else
+					equippedItems[equippedItemData.EquipmentType] = equippedItemData
+				end
+		
 			end
 		end
 		_PlayerEventDispatcher:SendOnEquipmentLoadedEvent(equippedItems, _UserService:GetUserEntityByUserId(userID))

@@ -4112,6 +4112,7 @@
                 "b": 1.0,
                 "a": 1.0
               },
+              "RaycastTarget": true,
               "Enable": true
             },
             {
@@ -4125,7 +4126,7 @@
       {
         "id": "0b25d18e-0648-4e62-a93f-d0f363224944",
         "path": "/ui/DefaultGroup/SkillView/WeaponSkill1",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.SkillUIHandler",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.SkillUIHandler,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "WeaponSkill1",
           "path": "/ui/DefaultGroup/SkillView/WeaponSkill1",
@@ -4219,6 +4220,10 @@
               "@type": "script.SkillUIHandler",
               "Enable": true,
               "skillName": ""
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
@@ -4308,6 +4313,7 @@
               "FillClockWise": false,
               "FillMethod": 4,
               "FillOrigin": 2,
+              "RaycastTarget": false,
               "Type": 3,
               "Enable": true
             },
@@ -4322,7 +4328,7 @@
       {
         "id": "e35d345e-bc96-4506-90c6-732ee6a949de",
         "path": "/ui/DefaultGroup/SkillView/WeaponSkill2",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.SkillUIHandler",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.SkillUIHandler,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "WeaponSkill2",
           "path": "/ui/DefaultGroup/SkillView/WeaponSkill2",
@@ -4416,6 +4422,10 @@
               "@type": "script.SkillUIHandler",
               "Enable": true,
               "skillName": ""
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
@@ -4516,6 +4526,7 @@
               "FillClockWise": false,
               "FillMethod": 4,
               "FillOrigin": 2,
+              "RaycastTarget": false,
               "Type": 3,
               "Enable": true
             },
@@ -4530,7 +4541,7 @@
       {
         "id": "a7601e1b-f0a3-4082-9a5e-ee0e5742280c",
         "path": "/ui/DefaultGroup/SkillView/WeaponSkill3",
-        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.SkillUIHandler",
+        "componentNames": "MOD.Core.UITransformComponent,MOD.Core.SpriteGUIRendererComponent,script.SkillUIHandler,MOD.Core.UITouchReceiveComponent",
         "jsonString": {
           "name": "WeaponSkill3",
           "path": "/ui/DefaultGroup/SkillView/WeaponSkill3",
@@ -4624,6 +4635,10 @@
               "@type": "script.SkillUIHandler",
               "Enable": true,
               "skillName": ""
+            },
+            {
+              "@type": "MOD.Core.UITouchReceiveComponent",
+              "Enable": true
             }
           ],
           "@version": 1
@@ -4724,6 +4739,7 @@
               "FillClockWise": false,
               "FillMethod": 4,
               "FillOrigin": 2,
+              "RaycastTarget": false,
               "Type": 3,
               "Enable": true
             },

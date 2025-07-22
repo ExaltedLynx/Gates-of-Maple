@@ -9,7 +9,6 @@ script StatTypeEnum extends Logic
 
 	property number Defense = 4
 
-	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		self._T.enumStrings = {"Strength", "Dexterity", "Intellect","Defense"}
 		self._T.enumValues = {}

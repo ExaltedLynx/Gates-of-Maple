@@ -9,25 +9,22 @@ script EquipmentTypeEnum extends Logic
 
 	property integer Boots = 4
 
-	property integer Weapon = 5
+	property integer Sword = 5
 
-	property integer Sword = 6
+	property integer Dagger = 6
 
-	property integer Dagger = 7
-
-	property number Wand = 8
+	property number Wand = 7
 
 	method void Init()
-		self._T.enumStrings = {"Helmet", "Chestplate", "Leggings","Boots", "Weapon", "Sword", "Dagger", "Wand"}
+		self._T.enumStrings = {"Helmet", "Chestplate", "Leggings","Boots", "Sword", "Dagger", "Wand"}
 		self._T.enumValue = {}
-		self._T.enumValue["Helmet"] = 1
-		self._T.enumValue["Chestplate"] = 2
-		self._T.enumValue["Leggings"] = 3
-		self._T.enumValue["Boots"] = 4
-		self._T.enumValue["Weapon"] = 5
-		self._T.enumValue["Sword"] = 6
-		self._T.enumValue["Dagger"] = 7
-		self._T.enumValue["Wand"] = 8
+		self._T.enumValue["Helmet"] = self.Helmet
+		self._T.enumValue["Chestplate"] = self.ChestPlate
+		self._T.enumValue["Leggings"] = self.Leggings
+		self._T.enumValue["Boots"] = self.Boots
+		self._T.enumValue["Sword"] = self.Sword
+		self._T.enumValue["Dagger"] = self.Dagger
+		self._T.enumValue["Wand"] = self.Wand
 	end
 
 	method integer FromString(string equipmentTypeStr)
@@ -46,6 +43,13 @@ script EquipmentTypeEnum extends Logic
 		else
 			return MapleAvatarItemCategory.OneHandedWeapon 
 		end
+	end
+
+	method boolean IsTypeAWeapon(integer equipmentType)
+		if equipmentType > 4 then
+			return true
+		end
+		return false
 	end
 
 end

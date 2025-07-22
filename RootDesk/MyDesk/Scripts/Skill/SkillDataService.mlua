@@ -19,8 +19,9 @@ script SkillDataService extends Logic
 			local iconRUID = skillsDataSet:GetCell(i, "IconRUID")
 			local animRUID = skillsDataSet:GetCell(i, "AnimRUID")
 			local sfxRUID = skillsDataSet:GetCell(i, "SfxRUID")
+			local playerAttached = self:ParseBooleanDataCell(skillsDataSet:GetCell(i, "PlayerAttached"))
 			
-			local skillData = SkillData():Init(i, skillName, parentWpnType, baseDmg, statBuffPercent, cooldown, hitboxSize, iconRUID, animRUID, sfxRUID)
+			local skillData = SkillData():Init(i, skillName, parentWpnType, baseDmg, statBuffPercent, cooldown, hitboxSize, iconRUID, animRUID, sfxRUID, playerAttached)
 			self.Skills[skillName] = skillData
 		end
 		for i = 1, self.rowCount, 1 do
@@ -31,6 +32,13 @@ script SkillDataService extends Logic
 	method Vector2 ParseHitboxSize(string hitBoxSizeStr)
 		local sizeTokens = _UtilLogic:Split(hitBoxSizeStr, ",")
 		return Vector2(tonumber(sizeTokens[1]), tonumber(sizeTokens[2]))
+	end
+
+	method boolean ParseBooleanDataCell(string playerAttachedStr)
+		if string.compare(playerAttachedStr, "true") then
+			return true
+		end
+		return false
 	end
 
 end

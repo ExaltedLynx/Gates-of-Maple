@@ -46,11 +46,13 @@ script BuildButtonUI extends Component
 			self.recipeItemsView:ToggleVisibility(true)
 			_CraftingUIHandler.isHoveringUI = true
 			_TooltipHolder.tooltip:InitCSTooltip(self._T.stationDesc, self._T.stationName)
+			_TooltipHolder.tooltip:ToggleTooltip(true)
 			_TooltipHolder.tooltip:EnableTooltipVisibility()
 		else
 			self.recipeItemsView:ToggleVisibility(false)
 			_CraftingUIHandler.isHoveringUI = false
 			_TooltipHolder.tooltip:HandleDisableVisibility()
+				_TooltipHolder.tooltip:ToggleTooltip(false)
 		end
 	end
 
