@@ -1,5 +1,5 @@
-﻿Name,ParentWeaponType,BaseDamage,StatBuffPercent,Cooldown,HitboxSize,PlayerAttached,IconRUID,AnimRUID,SfxRUID
-Stab,Dagger,15,0.3,3,"1.5,1",true,3efb106bddcd4b2ebf8c0cbc930840f0,fd6480f606ff42679af06c915b014d6b,078020c2e00a4bd2897ca6c1d7e1c6fb
-Slash,Sword,15,0.4,5,"1,1.5",true,1199364e56694b9fa4e277c10058609c,f0f1c8e015f14635b14ae859284c797d,44e9c1bd622c4939b4361eb5d05ed35a
-ManaMissile,Wand,20,0.25,6.5,"1.5,1.25",false,,,
-Gouge,Dagger,20,0.4,4,"1,1",true,cfd61530c77d47d98833e1f0744984fb,8f776906ae354fb6bd86ded833bc9853,592df61875b041e6bcfb6a6cb833013d
+﻿Name,ParentWeaponType,BaseDamage,StatBuffPercent,Cooldown,HitboxSize,PlayerAttached,ProjectileSpeed,ProjectileDuration,IconRUID,AnimRUID,ContactRUID,SfxRUID
+Stab,Dagger,15,0.3,3,"1.5,1",true,,,3efb106bddcd4b2ebf8c0cbc930840f0,fd6480f606ff42679af06c915b014d6b,,078020c2e00a4bd2897ca6c1d7e1c6fb
+Slash,Sword,15,0.4,5,"1,1.5",true,,,1199364e56694b9fa4e277c10058609c,f0f1c8e015f14635b14ae859284c797d,,44e9c1bd622c4939b4361eb5d05ed35a
+ManaMissile,Wand,20,0.25,6.5,"1.5,1.25",false,7,2,,7f386f5ea76a470488163e46398727a5,7fb4da03acff4b10b73e8b7e44ff1059,f62f96a678e94e91aec6173ddb8d2da5
+Gouge,Dagger,20,0.4,4,"1,1",true,,,cfd61530c77d47d98833e1f0744984fb,8f776906ae354fb6bd86ded833bc9853,,592df61875b041e6bcfb6a6cb833013d

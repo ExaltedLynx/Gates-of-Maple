@@ -1,0 +1,52 @@
+@Component
+script Projectile extends Component
+
+	@Sync
+	property number Speed = 0
+
+	@Sync
+	property number Duration = 0
+
+	@Sync
+	property string ContactAnimRUID = ""
+
+	property boolean IsFiredLeft = false
+
+	property Entity Source = nil
+
+	method void OnBeginPlay()
+		self._T.Fired = false
+	end
+
+	@ExecSpace("ServerOnly")
+	method void OnUpdate(number delta)
+		if not self._T.Fired then
+			return
+		end
+		
+		local xDelta = self.Speed * delta
+		if self.IsFiredLeft then
+			xDelta *= -1
+		end
+		self.Entity.TransformComponent:Translate(xDelta, 0)
+	end
+
+	method void Fire()
+		local destroySelf = function() self.Explode() end
+		_TimerService:SetTimerOnce(destroySelf, self.Duration)
+		self.Entity.SpriteRendererComponent.FlipX = not self.IsFiredLeft
+		self._T.Fired = true
+	end
+
+	method void OnContact()
+		local shape = BoxShape(Vector2.zero, Vector2.one, 0)
+		_ResourceService:PreloadAsync({self.ContactAnimRUID}, function() 
+				if not isvalid(self.Source) and not isvalid(self.Source.PlayerAttackHandler) then
+					return
+				end
+			end
+		)
+		
+	end
+
+end

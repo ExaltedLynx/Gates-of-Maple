@@ -7,7 +7,7 @@
   "Usage": 0,
   "UsePublish": 1,
   "UseService": 0,
-  "CoreVersion": "1.24.0.0",
+  "CoreVersion": "1.25.0.0",
   "StudioVersion": "0.1.0.0",
   "DynamicLoading": 0,
   "ContentProto": {
@@ -57,6 +57,10 @@
         {
           "Id": "d2ddeb72506f466f94d41a95ae101061",
           "Name": "CraftingStation"
+        },
+        {
+          "Id": "86c5bfaa248a4445bf3f593d49e4fb79",
+          "Name": "Projectile"
         }
       ],
       "Matrix": {
@@ -91,7 +95,8 @@
           "0639c22a20d34ec88be45b43fee3e333",
           "b1facdcb5b004e878956c20d7e4b440f",
           "47485dcfcc5d49b6b9b62fced7fa08da",
-          "d2ddeb72506f466f94d41a95ae101061"
+          "d2ddeb72506f466f94d41a95ae101061",
+          "86c5bfaa248a4445bf3f593d49e4fb79"
         ],
         "b1facdcb5b004e878956c20d7e4b440f": [
           "0639c22a20d34ec88be45b43fee3e333",
@@ -116,6 +121,9 @@
           "b1facdcb5b004e878956c20d7e4b440f",
           "47485dcfcc5d49b6b9b62fced7fa08da",
           "d2ddeb72506f466f94d41a95ae101061"
+        ],
+        "86c5bfaa248a4445bf3f593d49e4fb79": [
+          "8992acd1e8cd45838db6f10a7b41df09"
         ]
       }
     }
