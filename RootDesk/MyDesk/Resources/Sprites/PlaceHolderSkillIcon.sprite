@@ -1,0 +1,23 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "sprite://828a66fa0e404fe5be05dd3fbb4b3f6f",
+  "ContentType": "x-mod/sprite",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.25.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "upload_keyname": "92/a5/92a57ab4c7d44acab29466c6c6c83580/sprite/828a66fa0e404fe5be05dd3fbb4b3f6f/638891662273280561",
+      "upload_hash": "84CEA826B0428CB416E3A88441E92CA69D2F2010EF07B66E1F3AC32CEA7140D4",
+      "name": "PlaceHolderSkillIcon",
+      "resource_guid": "828a66fa0e404fe5be05dd3fbb4b3f6f",
+      "resource_version": "6885589352223e641b66d075"
+    }
+  }
+}

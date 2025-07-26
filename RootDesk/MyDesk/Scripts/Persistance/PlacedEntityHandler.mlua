@@ -28,7 +28,7 @@ script PlacedEntityHandler extends Logic
 			---@type string
 			local entityName = entity.CraftingStation.stationName
 			log(entityName)
-			local worldPosStr = worldPos.x .. "," .. worldPos.y .. "," .. worldPos.z
+			local worldPosStr = string.format("%i,%i,%i", worldPos.x, worldPos.y, worldPos.z)
 			entityPosTable[entityName] = worldPosStr
 		end
 		local serializedData = _HttpService:JSONEncode(entityPosTable)

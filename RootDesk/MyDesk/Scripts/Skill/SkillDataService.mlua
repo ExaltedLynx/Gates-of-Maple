@@ -21,7 +21,17 @@ script SkillDataService extends Logic
 			local sfxRUID = skillsDataSet:GetCell(i, "SfxRUID")
 			local playerAttached = self:ParseBooleanDataCell(skillsDataSet:GetCell(i, "PlayerAttached"))
 			
+			if _UtilLogic:IsNilorEmptyString(iconRUID) then
+				iconRUID = "828a66fa0e404fe5be05dd3fbb4b3f6f"
+			end
+			
 			local skillData = SkillData():Init(i, skillName, parentWpnType, baseDmg, statBuffPercent, cooldown, hitboxSize, iconRUID, animRUID, sfxRUID, playerAttached)
+			if not skillData.PlayerAttached then
+				local speed = tonumber(skillsDataSet:GetCell(i, "ProjectileSpeed"))
+				local duration = tonumber(skillsDataSet:GetCell(i, "ProjectileDuration"))
+				local contactRUID = skillsDataSet:GetCell(i, "ContactRUID")
+				skillData:InitProjectileData(speed, duration, contactRUID)
+			end
 			self.Skills[skillName] = skillData
 		end
 		for i = 1, self.rowCount, 1 do

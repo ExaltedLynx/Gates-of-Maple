@@ -14,6 +14,11 @@ script PlayerAttackHandler extends AttackComponent
 	@Sync
 	property integer currentSkillNum = 0
 
+	property string ProjectileModel = "model://f4bbab39-4fe5-4ef4-87f5-91a8acd380a8"
+
+	@Sync
+	property Vector2 ProjectileSpawnOffset = Vector2(0,0)
+
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		self._T.deltaTime = 0
@@ -57,11 +62,22 @@ script PlayerAttackHandler extends AttackComponent
 			["FlipX"] = flipX
 		}
 		
-		self:AttackFast(self.Shape, "SkillAttack", CollisionGroups.Monster)
+		if usedSkillData.PlayerAttached then
+			self:AttackFast(self.Shape, "SkillAttack", CollisionGroups.Monster)
+			_EffectService:PlayEffectAttached(usedSkillData.AnimRUID, self.Entity, animPos, 0, Vector3.one, false, options)
+		else
+			if not usedSkillData.isProjectile then
+				self:AttackFast(self.Shape, "SkillAttack", CollisionGroups.Monster)
+				_EffectService:PlayEffect(usedSkillData.AnimRUID, self.Entity, animPos, 0, Vector3.one, false, options)
+			else
+				local projectile = _SpawnService:SpawnByModelId(self.ProjectileModel, "Projectile" .. usedSkillData.Name, transform.Position, self.Entity.Parent).Projectile
+				projectile:InitProjectile(usedSkillData.ProjectileSpeed, usedSkillData.ProjectileDuration, usedSkillData.ContactRUID, playerController.LookDirectionX == -1, self.Entity, usedSkillData)
+				projectile:Fire()
+			end
+		end
+		
 		_PlayerEventDispatcher:SendOnSkillUsedEvent(usedSkillNum, usedSkillData, self.Entity)
 		self:StartSkillCooldown(self.currentSkillNum, usedSkillData.Cooldown)
-			
-		_EffectService:PlayEffectAttached(usedSkillData.AnimRUID, self.Entity, animPos, 0, Vector3.one, false, options)
 		self:PlaySkillUseSound(usedSkillData.SfxRUID)
 	end
 
@@ -182,7 +198,7 @@ script PlayerAttackHandler extends AttackComponent
 	@EventSender("Self")
 	handler HandleOnItemEquippedEvent(OnItemEquippedEvent event)
 		local equippedItem = _ItemDataService.ItemTable[event.EquippedItemID]
-		if equippedItem.EquipmentType == _EquipmentTypeEnum.Weapon then
+		if equippedItem.ItemType == _ItemTypes.Weapon then
 			self:HandleWeaponChange()
 		end
 	end
@@ -190,10 +206,9 @@ script PlayerAttackHandler extends AttackComponent
 	@ExecSpace("ServerOnly")
 	@EventSender("Self")
 	handler HandleOnItemUnequippedEvent(OnItemUnequippedEvent event)
-		if event.EquipmentType == _EquipmentTypeEnum.Weapon then
+		if _EquipmentTypeEnum:IsTypeAWeapon(event.EquipmentType) then
 			self:HandleWeaponChange()
 		end
-		
 	end
 
 	@EventSender("Self")

@@ -26,11 +26,11 @@ LeatherTunic,Armor,Leather Tunic,1,1,Chestplate,,,"0,5,0,4","ScrapLeather,6",Lea
 LeatherPants,Armor,Leather Pants,1,1,Leggings,,,"0,4,0,3","ScrapLeather,4",Leatherworking Bench,thumbnail://f526977550ce412685b6766d04765bad
 LeatherBoots,Armor,Leather Boots,1,1,Boots,,,"0,3,0,2","ScrapLeather,3",Leatherworking Bench,thumbnail://0483933a476a41159fc8a8ae57da7a0f
 T1Dagger,Weapon,Makeshift Dagger,1,1,Dagger,10,Stab,,"ScrapMetal,2,ScrapLeather,3",Anvil,thumbnail://1489702f013a4ba4a1ec080da4df17c3
-ClothHat,Armor,Cloth Hat,1,1,Helmet,,,"0,0,4,1","GreenShroomCap,2,TatteredCloth,2",,thumbnail://741701165ff64e6b9eec7d20274cc6cb
-ClothRobe,Armor,Cloth Robe,1,1,Chestplate,,,"0,0,7,2","TatteredCloth,6",,thumbnail://9c959fec63554eb98fad1ce285c0fc83
-ClothPants,Armor,Cloth Pants,1,1,Leggings,,,"0,0,5,1","TatteredCloth,4",,thumbnail://aac30fe992b54297bb0c35fad1fabcac
-ClothShoes,Armor,Cloth Shoes,1,1,Boots,,,"0,0,4,1","GreenShroomCap,3,TatteredCloth,3",,thumbnail://022cdb2569e5416eac691fecb5141a4e
-T1Wand,Weapon,Slime Wand,1,1,Wand,5,ManaMissile,,"RoughPlank,2,SlimeAntenna,3",,thumbnail://ceb963dae11a44d3b967d0893f4db770
+ClothHat,Armor,Cloth Hat,1,1,Helmet,,,"0,0,4,1","GreenShroomCap,2,TatteredCloth,2",Tailoring Table,thumbnail://741701165ff64e6b9eec7d20274cc6cb
+ClothRobe,Armor,Cloth Robe,1,1,Chestplate,,,"0,0,7,2","TatteredCloth,6",Tailoring Table,thumbnail://9c959fec63554eb98fad1ce285c0fc83
+ClothPants,Armor,Cloth Pants,1,1,Leggings,,,"0,0,5,1","TatteredCloth,4",Tailoring Table,thumbnail://aac30fe992b54297bb0c35fad1fabcac
+ClothShoes,Armor,Cloth Shoes,1,1,Boots,,,"0,0,4,1","GreenShroomCap,3,TatteredCloth,3",Tailoring Table,thumbnail://022cdb2569e5416eac691fecb5141a4e
+T1Wand,Weapon,Slime Wand,1,1,Wand,5,ManaMissile,,"RoughPlank,2,SlimeAntenna,3",Anvil,thumbnail://ceb963dae11a44d3b967d0893f4db770
 T2GateKey,Material,Tier 2 Gate Key,1,1,,,,,,,0f307b20b185414a84605f9ad6945926
 ,,,,,,,,,,,
 ThiefCap,Armor,Thief Cap,1,2,Helmet,,,"0,5,0,4","WornLeather,6,IronBar,1",Leatherworking Station,thumbnail://2fbeff1befa642ac93960f52a92c9270
