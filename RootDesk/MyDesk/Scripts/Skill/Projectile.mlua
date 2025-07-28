@@ -18,6 +18,7 @@ script Projectile extends Component
 		self._T.Fired = false
 		self._T.ProjectileTimer = 0
 		self._T.ProjectileRenderer = self.Entity.SpriteRendererComponent
+		self._T.ProjectileCollider = self.Entity.TriggerComponent
 	end
 
 	@ExecSpace("ServerOnly")
@@ -40,6 +41,7 @@ script Projectile extends Component
 		self.IsFiredLeft = isFiredLeft
 		self.Source = source
 		self._T.ProjectileRenderer.SpriteRUID = skill.AnimRUID
+		self:InitProjectileHitboxSize(skill.AnimRUID)
 		self._T.Skill = skill
 	end
 
@@ -84,6 +86,15 @@ script Projectile extends Component
 		local options = { ["FlipX"] = not self.IsFiredLeft }
 		_EffectService:PlayEffect(self.ContactAnimRUID, self.Entity, effectPos, 0, Vector3.one, false, options)
 		self.Entity:Destroy()
+	end
+
+	method void InitProjectileHitboxSize(string projectileSpriteRUID)
+		_ResourceService:PreloadAsync({self.ContactAnimRUID}, nil)
+		local animClip = _ResourceService:LoadAnimationClipAndWait(projectileSpriteRUID)
+		local firstFrameSprite = animClip.Frames[1].FrameSprite
+		local colliderWidth = (firstFrameSprite.Width / 100) * 0.25 --100 pixels is the size of one "unit" in the scene
+		local colliderHeight = (firstFrameSprite.Height / 100) * 0.5
+		self._T.ProjectileCollider.BoxSize = Vector2(colliderWidth, colliderHeight)
 	end
 
 	@EventSender("Self")

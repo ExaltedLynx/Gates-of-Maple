@@ -16,8 +16,9 @@ script PlayerAttackHandler extends AttackComponent
 
 	property string ProjectileModel = "model://f4bbab39-4fe5-4ef4-87f5-91a8acd380a8"
 
-	@Sync
 	property Vector3 ProjectileSpawnOffset = Vector3(0.5,0.5,0)
+
+	property number PunchDamage = 6
 
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
@@ -85,17 +86,18 @@ script PlayerAttackHandler extends AttackComponent
 		
 		---@type SkillData
 		local usedSkill = self.currentSkills[self.currentSkillNum]
+		
+		local finalDamage = self.PunchDamage
 		if attackInfo == "NormalAttack" then
 			local currWeapon = self.Entity.PlayerEquipment:GetEquippedWeapon()
 			if currWeapon ~= nil then
-				return currWeapon.BaseDamage
-			else
-				return 6
+				finalDamage = currWeapon.BaseDamage
 			end
-		else --Skill attack
-			local finalDamage = usedSkill.BaseDamage + (attacker.PlayerStats:GetBuffStatFromWeaponType(usedSkill.ParentWeaponType) * usedSkill.StatBuffPercent)
-			return finalDamage
+		elseif attackInfo == "SkillAttack" then
+			finalDamage = usedSkill.BaseDamage + (attacker.PlayerStats:GetBuffStatFromWeaponType(usedSkill.ParentWeaponType) * usedSkill.StatBuffPercent)
 		end
+		self.currentSkillNum = 0
+		return finalDamage
 	end
 
 	method boolean CalcCritical(Entity attacker, Entity defender, string attackInfo)
@@ -227,7 +229,6 @@ script PlayerAttackHandler extends AttackComponent
 		---------------------------------------------------------
 		if self.attackInProgress and event.PrevStateName == "ATTACK_WAIT" or event.PrevStateName == "IDLE" then
 			self.attackInProgress = false
-			self.currentSkillNum = 0
 		end
 	end
 
