@@ -16,6 +16,8 @@ script Projectile extends Component
 
 	method void OnBeginPlay()
 		self._T.Fired = false
+		self._T.ProjectileTimer = 0
+		self._T.ProjectileRenderer = self.Entity.SpriteRendererComponent
 	end
 
 	@ExecSpace("ServerOnly")
@@ -37,17 +39,21 @@ script Projectile extends Component
 		self.ContactAnimRUID = contactAnimRUID
 		self.IsFiredLeft = isFiredLeft
 		self.Source = source
+		self._T.ProjectileRenderer.SpriteRUID = skill.AnimRUID
 		self._T.Skill = skill
 	end
 
 	method void Fire()
 		local destroySelf = function() self:HandleNoCollisionDestroy() end
-		_TimerService:SetTimerOnce(destroySelf, self.Duration)
+		self._T.ProjectileTimer = _TimerService:SetTimerOnce(destroySelf, self.Duration)
 		self.Entity.SpriteRendererComponent.FlipX = not self.IsFiredLeft
 		self._T.Fired = true
 	end
 
 	method void OnContact()
+		if self._T.ProjectileTimer > 0 then
+			_TimerService:ClearTimer(self._T.ProjectileTimer)
+		end
 		_ResourceService:PreloadAsync({self.ContactAnimRUID}, function()
 			if not isvalid(self.Source) and not isvalid(self.Source.PlayerAttackHandler) then
 				return

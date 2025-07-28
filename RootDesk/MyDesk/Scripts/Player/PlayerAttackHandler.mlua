@@ -17,7 +17,7 @@ script PlayerAttackHandler extends AttackComponent
 	property string ProjectileModel = "model://f4bbab39-4fe5-4ef4-87f5-91a8acd380a8"
 
 	@Sync
-	property Vector2 ProjectileSpawnOffset = Vector2(0,0)
+	property Vector3 ProjectileSpawnOffset = Vector3(0.5,0.5,0)
 
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
@@ -62,17 +62,16 @@ script PlayerAttackHandler extends AttackComponent
 			["FlipX"] = flipX
 		}
 		
-		if usedSkillData.PlayerAttached then
-			self:AttackFast(self.Shape, "SkillAttack", CollisionGroups.Monster)
-			_EffectService:PlayEffectAttached(usedSkillData.AnimRUID, self.Entity, animPos, 0, Vector3.one, false, options)
+		if usedSkillData.isProjectile then
+			local projectile = _SpawnService:SpawnByModelId(self.ProjectileModel, "Projectile" .. usedSkillData.Name, transform.WorldPosition + self.ProjectileSpawnOffset, self.Entity.Parent).Projectile
+			projectile:InitProjectile(usedSkillData.ProjectileSpeed, usedSkillData.ProjectileDuration, usedSkillData.ContactRUID, playerController.LookDirectionX == -1, self.Entity, usedSkillData)
+			projectile:Fire()
 		else
-			if not usedSkillData.isProjectile then
-				self:AttackFast(self.Shape, "SkillAttack", CollisionGroups.Monster)
+			self:AttackFast(self.Shape, "SkillAttack", CollisionGroups.Monster)
+			if not usedSkillData.PlayerAttached then
 				_EffectService:PlayEffect(usedSkillData.AnimRUID, self.Entity, animPos, 0, Vector3.one, false, options)
 			else
-				local projectile = _SpawnService:SpawnByModelId(self.ProjectileModel, "Projectile" .. usedSkillData.Name, transform.Position, self.Entity.Parent).Projectile
-				projectile:InitProjectile(usedSkillData.ProjectileSpeed, usedSkillData.ProjectileDuration, usedSkillData.ContactRUID, playerController.LookDirectionX == -1, self.Entity, usedSkillData)
-				projectile:Fire()
+				_EffectService:PlayEffectAttached(usedSkillData.AnimRUID, self.Entity, animPos, 0, Vector3.one, false, options)
 			end
 		end
 		

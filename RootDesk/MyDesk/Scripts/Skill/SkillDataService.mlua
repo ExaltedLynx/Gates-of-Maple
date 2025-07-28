@@ -45,7 +45,7 @@ script SkillDataService extends Logic
 	end
 
 	method boolean ParseBooleanDataCell(string playerAttachedStr)
-		if string.compare(playerAttachedStr, "true") then
+		if playerAttachedStr == "true" then
 			return true
 		end
 		return false
