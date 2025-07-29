@@ -22,14 +22,20 @@ script Player extends Component
 	@Sync
 	property number interactRadius = 1
 
+	@Sync
+	property CraftingStation NearestCraftingStation = nil
+
 	@ExecSpace("ServerOnly")
 	method void OnBeginPlay()
 		self.IsDevMode = false
 		self.Inventory = self.Entity.Inventory
 		self.playerComp = self.Entity.PlayerComponent 
 		_InventoryEventDispatcher:Init(self.Entity)
+		self._T.playerPhysSimulator = _CollisionService:GetSimulator(self.Entity)
+		self._T.prevNearestStation = nil
 		self._T.regenInterval = 2
 		self._T.regenTimer = 0
+		self:BeginPlayClient()
 	end
 
 	@ExecSpace("ServerOnly")
@@ -41,6 +47,20 @@ script Player extends Component
 				self.playerComp.Hp += self.healthRegenAmount
 				self.playerComp.Hp = math.min(self.playerComp.MaxHp, self.playerComp.Hp)
 			end
+			
+			if self.Entity.StateComponent.CurrentStateName == "MOVE" then
+				self.NearestCraftingStation = self:FindClosestCraftingStation()
+				
+				if self._T.prevNearestStation ~= nil then
+					self._T.prevNearestStation:DisableInteractOutline()
+					self._T.prevNearestStation = nil
+				end
+				
+				if self.NearestCraftingStation ~= nil then
+					self.NearestCraftingStation:EnableInteractOutline()
+					self._T.prevNearestStation = self.NearestCraftingStation
+				end
+			end 
 		end
 		
 	end
@@ -64,9 +84,8 @@ script Player extends Component
 	end
 
 	method CraftingStation FindClosestCraftingStation()
-		local physSimulator = _CollisionService:GetSimulator(self.Entity)
 		local overlaps = {}
-		local overlapCount = physSimulator:OverlapCircleAllFast("CraftingStation", self.Entity.TransformComponent.WorldPosition:ToVector2(), self.interactRadius, overlaps)
+		local overlapCount = self._T.playerPhysSimulator:OverlapCircleAllFast("CraftingStation", self.Entity.TransformComponent.WorldPosition:ToVector2(), self.interactRadius, overlaps)
 		
 		if overlapCount == 0 then return nil end
 		
@@ -85,6 +104,12 @@ script Player extends Component
 	@ExecSpace("Client")
 	method void ToggleMovementComponent()
 		self.Entity.MovementComponent.Enable = not self.Entity.MovementComponent.Enable 
+	end
+
+	@ExecSpace("Client")
+	method void BeginPlayClient()
+		self._T.playerPhysSimulator = _CollisionService:GetSimulator(self.Entity)
+		self._T.prevNearestStation = nil
 	end
 
 	@EventSender("Self")

@@ -1,0 +1,12 @@
+@Logic
+script MaterialRefs extends Logic
+
+	@Sync
+	property string OutlineMatID = ""
+
+	@ExecSpace("ServerOnly")
+	method void OnBeginPlay()
+		self.OutlineMatID = _EntryService:GetMaterialIdByName("OutlineMat")
+	end
+
+end

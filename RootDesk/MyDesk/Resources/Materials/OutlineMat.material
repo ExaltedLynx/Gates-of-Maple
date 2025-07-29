@@ -1,0 +1,31 @@
+{
+  "Id": "",
+  "GameId": "",
+  "EntryKey": "material://08b174a7-e6ec-4528-a873-c1e2af164cb0",
+  "ContentType": "x-mod/material",
+  "Content": "",
+  "Usage": 0,
+  "UsePublish": 1,
+  "UseService": 0,
+  "CoreVersion": "1.25.0.0",
+  "StudioVersion": "0.1.0.0",
+  "DynamicLoading": 0,
+  "ContentProto": {
+    "Use": "Json",
+    "Json": {
+      "name": "OutlineMat",
+      "id": "08b174a7-e6ec-4528-a873-c1e2af164cb0",
+      "shadertype": "InnerOutline",
+      "AlphaCut": 0.25,
+      "OutlineColor": {
+        "r": 0.9238281,
+        "g": 0.9238281,
+        "b": 0.9238281,
+        "a": 1.0
+      },
+      "Thickness": 0.01,
+      "IsUIMaterial": false,
+      "RequiresUIStencilStateChange": false
+    }
+  }
+}

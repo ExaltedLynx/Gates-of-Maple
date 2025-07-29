@@ -53,7 +53,7 @@ script UIInputManager extends Logic
 			end
 			
 		elseif key == KeyboardKey.E and self:IsTheSameOrNoUIOpen(_UITypeEnum.Crafting) then
-			local csComp = player.Player:FindClosestCraftingStation()
+			local csComp = player.Player.NearestCraftingStation
 			if csComp == nil then return end
 			self.CraftingUI:SetEnable(not self.CraftingUI.Enable)
 			if self.CraftingUI.Enable then

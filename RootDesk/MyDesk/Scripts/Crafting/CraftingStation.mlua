@@ -13,9 +13,21 @@ script CraftingStation extends Component
 
 	property table craftableItems = {}
 
+	property any NewValue1 = nil
+
 	@ExecSpace("ServerOnly")
 	method void SetCraftableItems()
 		self.craftableItems = _ItemDataService.csCraftableItems[self.stationName]
+	end
+
+	@ExecSpace("Server")
+	method void EnableInteractOutline()
+		self.Entity.SpriteRendererComponent:ChangeMaterial(_MaterialRefs.OutlineMatID)
+	end
+
+	@ExecSpace("Server")
+	method void DisableInteractOutline()
+		self.Entity.SpriteRendererComponent:ChangeMaterial(nil)
 	end
 
 	@ExecSpace("ServerOnly")
@@ -25,6 +37,7 @@ script CraftingStation extends Component
 		_CraftingHelper:TryConsumeRecipeFromInventory(recipeItems, event.Player)
 		self:SetCraftableItems()
 		self.Entity:RemoveComponent(PlaceableEntity)
+		self._T.SpriteRenderer = self.Entity.SpriteRendererComponent
 	end
 
 	@EventSender("Logic", "EntityEventDispatcher")
